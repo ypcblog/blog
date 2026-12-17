@@ -10,7 +10,7 @@
 | Hexo | 8.x（`package.json`），hexo-cli 4.3.2，node 22.20.0 |
 | 源码仓库 | https://github.com/ypcblog/blog （公开，`main` 分支 = Hexo 源码） |
 | 托管 | Cloudflare Workers 静态资源，项目名 `agentblog` |
-| 目录约定 | `source/_posts/` 放文章，`source/images/` 放图片 |
+| 目录约定 | `source/_posts/` 放文章，`source/img/posts/` 放旧图（新图上传图床，见 §2 图片） |
 | 站点信息 | `_config.yml`（title / author / language / timezone / url） |
 | 主题 | 安知鱼 anzhiyu v1.7.1（themes/anzhiyu，已删 .git 直接入库；主题配置在根目录 `_config.anzhiyu.yml`） |
 | 对外网址 | https://www.520blog.top （canonical）；`520blog.top` 也直接通了（AAAA 100:: 代理 + Worker 路由） |
@@ -69,9 +69,21 @@ hexo new page about          # 生成 source/about/index.md
 - `author` 作者，`language: zh-CN`，`timezone: Asia/Shanghai`
 - `url` 必须是**正式访问的域名**（https 开头、末尾不带 `/`），改完要重新 push
 
-### 图片
+### 图片（CloudFlare-ImgBed 图床，2026-12-17 起）
 
-放进 `source/images/`，文章里写 `![说明](/images/xxx.png)`。
+图床：`https://image.kytx.top`（CloudFlare-ImgBed，部署在另一个 CF 账户，存储走 R2 渠道 `R2_env`）。
+
+```bash
+~/blog/scripts/imgbed-upload.sh <本地图片> [目录，默认 blog/YYYY/MM] [命名 origin|default|index|short，默认 origin]
+# 输出形如 https://image.kytx.top/file/blog/2026/12/build-hexo-blog-cloudflare-cover.jpg
+```
+
+- 凭据：`~/.config/imgbed/url`、`~/.config/imgbed/token`（600，**绝不进仓库**）
+- 文章里直接 `![](返回的链接)`，front-matter `cover:` 也可直接填链接
+- 目录 = 脚本第 2 参数（如 `blog/hexo-cloudflare`）；命名 = 第 3 参数：`origin` 原文件名 / `default` 前缀_原名 / `index` 时间戳 / `short` 短链
+- 实测 2026-12-17：`POST /upload?uploadFolder=blog/2026/12&uploadNameType=origin&returnFormat=full&responseFormat=object` → `{"src":"…"}`，下载 200、251550B、sha256 与本地一致
+- 删错图：`curl -H "Authorization: Bearer $(cat ~/.config/imgbed/token)" "https://image.kytx.top/api/manage/delete/<目录>/<文件名>"`
+- 接口文档：https://cfbed.sanyue.de/api/upload.html ；旧的仓库内图片（`source/img/posts/`）仍可用，新图统一走图床
 
 ## 3. Cloudflare 构建配置备忘（Workers Builds）
 
@@ -116,4 +128,4 @@ hexo new page about          # 生成 source/about/index.md
 写/改/发博客走 skill `blog-writing`（定主题→调研→搜集→整理→润色排版配图→发布）。
 排版/配图来自 https://github.com/JimLiu/baoyu-skills ，文风/大纲/SEO/核查来自 https://github.com/AgriciDaniel/claude-blog （均 MIT）。
 
-图片生成后端：sub2（`https://sub2api.kytx.top/v1`，`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）；Hermes `image_gen` 已配（provider openai），`baoyu-image-gen` 用 `--provider openai --model gpt-image-2.6-flare` + `OPENAI_BASE_URL`/`OPENAI_API_KEY=$SUB2API_API_KEY`。
+图片生成后端：sub2（`https://sub2api.kytx.top/v1`，`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）；出图后 `~/blog/scripts/imgbed-upload.sh` 传图床拿外链；Hermes `image_gen` 已配（provider openai），`baoyu-image-gen` 用 `--provider openai --model gpt-image-2.6-flare` + `OPENAI_BASE_URL`/`OPENAI_API_KEY=$SUB2API_API_KEY`。
