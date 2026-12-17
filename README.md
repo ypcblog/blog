@@ -12,7 +12,7 @@
 | 托管 | Cloudflare Workers 静态资源，项目名 `agentblog` |
 | 目录约定 | `source/_posts/` 放文章，`source/images/` 放图片 |
 | 站点信息 | `_config.yml`（title / author / language / timezone / url） |
-| 主题 | 默认 landscape（以后可换安知鱼，见原文章 No.2） |
+| 主题 | 安知鱼 anzhiyu v1.7.1（themes/anzhiyu，已删 .git 直接入库；主题配置在根目录 `_config.anzhiyu.yml`） |
 | 对外网址 | https://www.520blog.top （canonical）；`520blog.top` 也直接通了（AAAA 100:: 代理 + Worker 路由） |
 | Cloudflare | 账号 `Ypc1218@gmail.com's Account`（id ca37ce9aad63d38c199e54ccfd7014ba）；zone `520blog.top` id 7c9d7213057dba27620d263b24d18d42；API 令牌在 `~/.config/cloudflare/token`（chmod 600，不进仓库/备份） |
 
@@ -109,4 +109,4 @@ hexo new page about          # 生成 source/about/index.md
 - [x] Cloudflare：根目录清空 + API 令牌 → 部署成功
 - [x] 绑自定义域 www.520blog.top，`_config.yml` 的 `url` 已改
 - [x] apex `520blog.top`：AAAA 100:: 代理记录 + Worker 路由 `520blog.top/*` → agentblog（2026-12-17）
-- [ ] 换安知鱼主题：按 docs/anzhiyu.md 第 7 节做
+- [x] 换安知鱼主题（2026-12-17，本地搜索/字数统计/标签/分类/关于页已建）

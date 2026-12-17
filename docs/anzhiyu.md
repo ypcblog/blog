@@ -1,7 +1,7 @@
 # 安知鱼主题使用手册（hexo-theme-anzhiyu）
 
 > 整理日期：2026-12-17。来源：项目 README（GitHub main 分支，版本 1.7.1）+ 官方文档 https://docs.anheyu.com/ + 教程文章 No.2。
-> 本站尚未安装，按「7. 本站落地步骤」执行即可。
+> **本站已安装（2026-12-17，v1.7.1）**：已做第 7 节 1–11 步；改过的配置见第 9 节。
 
 ## 0. 项目信息
 
@@ -244,3 +244,20 @@ npm install hexo-wordcount --save
 - 全局配置：https://docs.anheyu.com/global/base.html ｜ https://docs.anheyu.com/global/extra.html
 - FAQ：https://docs.anheyu.com/FAQ.html
 - 教程：https://blog.cmliussss.com/p/HexoBlogNo2/
+
+## 9. 本站已改配置记录（2026-12-17 安装时）
+
+在 `_config.anzhiyu.yml` 里改过的地方（其余全是主题默认）：
+
+- `menu`：文章（隧道 /archives/、分类 /categories/、标签 /tags/）、关于（关于本人 /about/）
+- `social`：GitHub → https://github.com/ypcblog
+- `local_search.enable: true`、`preload: false`（配 hexo-generator-search + `_config.yml` 的 `search:` 段）
+- `wordcount.enable: true`（配 hexo-wordcount）
+- `home_top.enable: false`（默认内容是作者的，等确定站点栏目前再开）
+- `reward.enable: false`（默认是作者收款码）
+- `post_copyright.location` 清空（原默认"长沙"）
+- `footer.owner.since: 2026`
+- 页面：`source/tags/index.md`（type tags）、`source/categories/index.md`（type categories）、`source/about/index.md`（type about）
+- `_config.yml`：`theme: anzhiyu`，末尾加 `search:` 段
+- 已装依赖：hexo-renderer-pug、hexo-renderer-stylus、hexo-generator-search、hexo-wordcount
+- 仍未动：avatar 还是主题默认图；网站副标题/描述、首页顶图、评论系统、访问统计都还是默认/未配
