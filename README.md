@@ -100,9 +100,13 @@ hexo new page about          # 生成 source/about/index.md
 - 检查远端有没有收到：
   `curl -s https://api.github.com/repos/ypcblog/blog/commits?per_page=1 | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['commit']['message'])"`
 
+## 5.1 主题美化
+
+安知鱼主题手册见 [docs/anzhiyu.md](docs/anzhiyu.md)（安装、页面 type、front-matter、配置速查、坑、落地步骤）。
+
 ## 6. 待办
 
 - [x] Cloudflare：根目录清空 + API 令牌 → 部署成功
 - [x] 绑自定义域 www.520blog.top，`_config.yml` 的 `url` 已改
 - [x] apex `520blog.top`：AAAA 100:: 代理记录 + Worker 路由 `520blog.top/*` → agentblog（2026-12-17）
-- [ ] 可选：换安知鱼主题（原文 No.2，docs.anheyu.com）
+- [ ] 换安知鱼主题：按 docs/anzhiyu.md 第 7 节做

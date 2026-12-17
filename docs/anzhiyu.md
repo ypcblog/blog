@@ -1,0 +1,246 @@
+# 安知鱼主题使用手册（hexo-theme-anzhiyu）
+
+> 整理日期：2026-12-17。来源：项目 README（GitHub main 分支，版本 1.7.1）+ 官方文档 https://docs.anheyu.com/ + 教程文章 No.2。
+> 本站尚未安装，按「7. 本站落地步骤」执行即可。
+
+## 0. 项目信息
+
+- 仓库：https://github.com/anzhiyu-c/hexo-theme-anzhiyu （`main` = 稳定版，`dev` = 测试版）
+- 文档：https://docs.anheyu.com/ ｜ 预览：https://hexo.anheyu.com/
+- 简介：基于 hexo-theme-butterfly 修改的 Hexo 主题，功能多（pjax、暗色模式、本地搜索、评论、AI 摘要、音乐、相册、朋友圈、即刻等）
+- 协议：GPL-3.0 ｜ 要求：Hexo ≥ 5.3.0，Node ≥ 10.13.0（本站 Hexo 8 / Node 22，满足）
+- 主题配置：`themes/anzhiyu/_config.yml` 有 1300 多行注释，是权威配置说明；官方文档是它的配套讲解。
+
+## 1. 安装（官方三种方式）
+
+### 方式一：Git 克隆（推荐，教程也用这个）
+
+```bash
+cd /home/hermes/blog
+git clone -b main https://github.com/anzhiyu-c/hexo-theme-anzhiyu.git themes/anzhiyu
+npm install hexo-renderer-pug hexo-renderer-stylus --save
+```
+
+> 安装插件失败时可换镜像：`--registry=http://registry.npmmirror.com`
+
+### 方式二：下载 Release 压缩包，解压到 `themes/` 并命名 `anzhiyu`
+### 方式三：`npm i hexo-theme-anzhiyu`（Hexo 5+，主题在 node_modules，不生成 themes 目录）
+
+### 启用主题
+
+`_config.yml`（站点配置）里改：
+
+```yaml
+theme: anzhiyu
+```
+
+### 覆盖配置（重要）
+
+```bash
+cp -rf ./themes/anzhiyu/_config.yml ./_config.anzhiyu.yml
+```
+
+之后**所有主题配置只改根目录的 `_config.anzhiyu.yml`**，不动 themes 里的文件。
+
+规则：
+- `_config.anzhiyu.yml` 里存在的键优先级高于主题自带 `_config.yml`；改 `_config.yml` 里同名键无效
+- 想覆盖为空也要保留主键（如 `key:` 留空），不能直接删键
+- 每次升级主题后，对比 `themes/anzhiyu/_config.yml` 的新增/更名键，手动同步到 `_config.anzhiyu.yml`（release 说明里一般会给 diff）
+- 验证覆盖是否生效：`hexo g --debug`
+
+### 本地看效果
+
+```bash
+hexo clean && hexo generate && hexo server     # http://localhost:4000
+```
+
+### 我们的特殊情况（Cloudflare Workers 构建）
+
+博客源码在 GitHub，线上由 CF 拉仓库构建，所以 **`themes/anzhiyu` 必须进 Git 仓库**，否则线上构建会找不到主题。
+
+做法：克隆后删掉 `themes/anzhiyu/.git`，把主题文件当普通文件提交：
+
+```bash
+rm -rf themes/anzhiyu/.git
+```
+
+（`themes/anzhiyu` 里带 `.git` 的话，外层仓库会把它当子模块，只记录一个空壳指针。）
+
+## 2. 升级主题
+
+- Git 方式：先把 `themes/anzhiyu` 改名备份 → 重新 clone 新版本（再删 `.git`）→ 对比新旧 `_config.yml` 差异改 `_config.anzhiyu.yml`
+- npm 方式：`npm update --save hexo-theme-anzhiyu`
+- 全量：删掉 `themes/anzhiyu` 重新安装
+- 版本号规则：X=大重构（必看文档）、Y=有大变更（可能改配置）、Z=修 bug（无需动作）
+
+## 3. 页面（type）一览
+
+新建页面命令都是 `hexo new page <名字>`，然后编辑 `source/<名字>/index.md` 的 front-matter 加 `type`：
+
+| 页面 | 路径 | type | 备注 |
+| --- | --- | --- | --- |
+| 标签 | `source/tags/index.md` | `"tags"` | 建议 `comments: false`、`top_img: false` |
+| 分类 | `source/categories/index.md` | `"categories"` | 建议 `aside: false`、`top_img: false` |
+| 404 | 无需建页面 | — | 主题配置 `error_404.enable: true`；本地看 `http://localhost:4000/404.html` |
+| 友链 | `source/link/index.md` | `"link"` | 另有 `linkPageTop` 配置 |
+| 留言板 | `source/comments/index.md` | 用 `envelope_comment`（主题配置） | 见 docs `page/message` |
+| 关于 | `source/about/index.md` | `"about"` | |
+| 音乐馆 | `source/music/index.md` | `"music"` | 需配 `nav_music`/`music_page_default` |
+| 相册 | `source/album/index.md` | `"album"` | 详情页 type: `"album_detail"` |
+| 朋友圈 | `source/fcircle/index.md` | `"fcircle"` | 需 `friends_vue` + 后端 API |
+| 即刻 | `source/essay/index.md` | `"essay"` | |
+| 我的装备 | `source/equipment/index.md` | `"equipment"` | |
+| 追番 | `source/bangumis/index.md` | — | 需 `hexo-bilibili-bangumi` 插件 |
+
+文档对应地址：`https://docs.anheyu.com/page/<名字>.html`（tags/classify/404/links/message/about/music/album/fcircle/essay/equipment/bilibili）。
+
+## 4. Front-matter
+
+### 文章（Post）
+
+| 字段 | 说明 |
+| --- | --- |
+| title / date | 必需 |
+| updated | 更新日期 |
+| tags / categories / keywords / description | 标签、分类、关键词、摘要 |
+| top_img | 文章顶部图 |
+| cover | 缩略图（未设 top_img 时用；可 false/留空） |
+| comments | 是否显示评论（默认 true） |
+| toc / toc_number / toc_style_simple | 目录开关/编号/简洁 |
+| copyright 等 | 版权模块：`copyright_author`、`copyright_author_href`、`copyright_url`、`copyright_info` |
+| mathjax / katex | 按需加载数学公式（主题配置 per_page: false 时才需写） |
+| aplayer | 加载音乐播放器 |
+| highlight_shrink | 代码框是否折叠 |
+| aside | 是否显示侧边栏 |
+| swiper_index | 首页轮播图，数字越小越靠前 |
+| top_group_index | 首页右侧卡片组，数字越小越靠前 |
+| ai | 文章 AI 摘要 |
+| main_color | 文章主色，6 位十六进制如 `#3e5658` |
+
+### 页面（Page）
+
+`title`、`date`、`type`（必需，见上表）、`updated`、`comments`、`description`、`keywords`、`top_img`、`mathjax`、`katex`、`aside`、`aplayer`、`highlight_shrink`、`top_single_background`。
+
+## 5. 常用配置速查（都在 `_config.anzhiyu.yml`）
+
+### 菜单 menu
+
+```yaml
+menu:
+  文章:
+    隧道: /archives/ || anzhiyu-icon-box-archive
+    分类: /categories/ || anzhiyu-icon-shapes
+    标签: /tags/ || anzhiyu-icon-tags
+  友链:
+    友人帐: /link/ || anzhiyu-icon-link
+    朋友圈: /fcircle/ || anzhiyu-icon-artstation
+    留言板: /comments/ || anzhiyu-icon-envelope
+```
+
+格式：`路径 || 图标名`，图标可省。菜单文字随意改。
+
+### 其它常用键
+
+| 键 | 作用 |
+| --- | --- |
+| `nav` | 顶部导航（enable/clock/travelling/menu） |
+| `social` | 社交图标：`名称: 链接 || 图标` |
+| `avatar` | 头像 img、effect |
+| `favicon` | 站点图标 |
+| `index_img` / `default_top_img` / `disable_top_img` | 首页大图、默认顶图、全局关顶图 |
+| `cover` | 文章封面开关、位置、default_cover |
+| `home_top` | 首页顶部文字/分类卡片/轮播/横幅 |
+| `post_meta` | 首页与文章页的日期/分类/标签等显示 |
+| `index_post_content` | 首页摘要（1=description，2=混合，3=自动截断，false=不显示） |
+| `toc` | 目录（post/page/number/expand/style_simple） |
+| `post_copyright` | 版权模块（作者、协议、链接、位置） |
+| `reward` | 打赏二维码 |
+| `wordcount` | 字数统计（需 `npm i hexo-wordcount`，否则报 `wordcount is not a function`） |
+| `local_search` | 本地搜索开关/preload/CDN |
+| `algolia_search` / `docsearch` | 在线搜索 |
+| `mathjax` / `katex` | 数学公式 |
+| `comments` | 评论系统（valine/waline/twikoo/artalk/giscus 等） |
+| `footer` | 页脚内容 |
+| `theme_color` | 主题色/配色 |
+| `sidebar` | 侧边栏卡片 |
+| `pjax` | 页面无刷新切换（可关） |
+| `pwa` | 离线缓存（可关） |
+| `diytitle` | 标签页卖萌标题（可关） |
+| `rightClickMenu` | 自定义右键菜单（可关） |
+| `console` | 控制台打印（可关） |
+| `error_404` | 404 页（enable/subtitle/background） |
+| `CDN` | `internal_provider` / `third_party_provider`（默认 local / cbd） |
+
+完整清单看 `_config.anzhiyu.yml` 的注释，或 https://docs.anheyu.com/global/base.html、`/global/extra.html`。
+
+### 开启本地搜索（多两步）
+
+```bash
+npm install hexo-generator-search --save
+```
+
+站点 `_config.yml` 加：
+
+```yaml
+search:
+  path: search.xml
+  field: post
+  content: true
+```
+
+主题 `_config.anzhiyu.yml`：
+
+```yaml
+local_search:
+  enable: true
+  preload: false
+  CDN:
+```
+
+（主题用 `config.search.path` 拼搜索文件地址，插件不装=搜索没数据。）
+
+### 字数统计
+
+```bash
+npm install hexo-wordcount --save
+```
+
+主题配置 `wordcount.enable: true`。
+
+### 首页轮播 / 推荐卡片
+
+文章 front-matter 加 `swiper_index: 1`、`top_group_index: 1`（数字越小越靠前）即可。
+
+## 6. 常见坑（FAQ 精华）
+
+- `wordcount is not a function` → 没装 `hexo-wordcount`
+- 页面字体偏大 → 主题按 16 寸 Mac 110% 缩放开发，Ctrl+- 缩浏览器即可
+- 改顶部图 → 改 `index_img`（支持 `"background: url() top / cover no-repeat"` 写法）
+- 不用 Pjax / PWA / 控制台打印 / 右键菜单 / 卖萌标题 → 对应 `pjax.enable`、`pwa.enable`、`console.enable`、`rightClickMenu.enable`、`diytitle.enable` 设 false
+- CDN 慢 → 改底部 `CDN:` 节
+- 想加 canonical 等 meta → 主题配置 `inject` 字段
+- 每次 `hexo g` / `hexo s` 前先 `hexo clean`；本地结果以 `hexo s` 为准，线上异常先排缓存
+
+## 7. 本站落地步骤（待执行）
+
+1. `cd ~/blog`
+2. `git clone -b main https://github.com/anzhiyu-c/hexo-theme-anzhiyu.git themes/anzhiyu`
+3. `rm -rf themes/anzhiyu/.git`
+4. `npm install hexo-renderer-pug hexo-renderer-stylus --save`
+5. `_config.yml` → `theme: anzhiyu`；并加 `search:` 段
+6. `npm install hexo-generator-search hexo-wordcount --save`
+7. `cp -rf ./themes/anzhiyu/_config.yml ./_config.anzhiyu.yml`
+8. 改 `_config.anzhiyu.yml`：作者/头像/菜单/语言、开 `local_search`、`wordcount`、`error_404`，关掉不需要的
+9. 建页面：`hexo new page tags`（type: tags）、`hexo new page categories`（type: categories）；按需 about/link 等
+10. `hexo clean && hexo generate` 本地过一遍，`hexo server` 看效果
+11. `git add -A && git commit && git push` → CF 自动构建
+12. 上线后检查 `https://www.520blog.top/`
+
+## 8. 链接
+
+- 项目：https://github.com/anzhiyu-c/hexo-theme-anzhiyu
+- 文档：https://docs.anheyu.com/ ，安装：https://docs.anheyu.com/initall.html
+- front-matter：https://docs.anheyu.com/page/front-matter.html
+- 全局配置：https://docs.anheyu.com/global/base.html ｜ https://docs.anheyu.com/global/extra.html
+- FAQ：https://docs.anheyu.com/FAQ.html
+- 教程：https://blog.cmliussss.com/p/HexoBlogNo2/
