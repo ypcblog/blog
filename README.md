@@ -71,19 +71,24 @@ hexo new page about          # 生成 source/about/index.md
 
 ### 图片（CloudFlare-ImgBed 图床，2026-12-17 起）
 
-图床：`https://image.kytx.top`（CloudFlare-ImgBed，部署在另一个 CF 账户，存储走 R2 渠道 `R2_env`）。
+图床：`https://image.kytx.top`（CloudFlare-ImgBed，另一个 CF 账户部署，R2 渠道 `R2_env`）。
+
+**目录约定（固定）**
+- 根目录 `520blog/` → 每篇文章一个子目录（用**文章标题文字**，中文+字母+数字+`-`，不带空格/标点）
+  - 例：`520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/`
+- 图片命名：`图一-<意思>`、`图二-<意思>`… 与正文图注「图 N」一一对应；封面叫 `封面-<短标题>`
 
 ```bash
-~/blog/scripts/imgbed-upload.sh <本地图片> [目录，默认 blog/YYYY/MM] [命名 origin|default|index|short，默认 origin]
-# 输出形如 https://image.kytx.top/file/blog/2026/12/build-hexo-blog-cloudflare-cover.jpg
+~/blog/scripts/imgbed-upload.sh <本地图片> "<文章名>" "<图片名(不含扩展名)>"
+# 例：~/blog/scripts/imgbed-upload.sh a.jpg "0元搭Hexo博客-GitHub-Cloudflare-Workers全流程" "图一-技术选型"
+# → https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图一-技术选型.jpg
 ```
 
 - 凭据：`~/.config/imgbed/url`、`~/.config/imgbed/token`（600，**绝不进仓库**）
-- 文章里直接 `![](返回的链接)`，front-matter `cover:` 也可直接填链接
-- 目录 = 脚本第 2 参数（如 `blog/hexo-cloudflare`）；命名 = 第 3 参数：`origin` 原文件名 / `default` 前缀_原名 / `index` 时间戳 / `short` 短链
-- 实测 2026-12-17：`POST /upload?uploadFolder=blog/2026/12&uploadNameType=origin&returnFormat=full&responseFormat=object` → `{"src":"…"}`，下载 200、251550B、sha256 与本地一致
+- 脚本会先把文章名/图片名规整成 中文+字母+数字+`-`（图床服务端会把空格、`：`、`+`、`()` 等自动换成 `_`，所以务必用规整后的名字，别带标点）
+- 文章里 `![](返回链接)`、front-matter `cover:` 直接填链接；图床返回 200、`cache-control` 30 天
 - 删错图：`curl -H "Authorization: Bearer $(cat ~/.config/imgbed/token)" "https://image.kytx.top/api/manage/delete/<目录>/<文件名>"`
-- 接口文档：https://cfbed.sanyue.de/api/upload.html ；旧的仓库内图片（`source/img/posts/`）仍可用，新图统一走图床
+- 接口文档：https://cfbed.sanyue.de/api/upload.html ；`source/img/posts/` 旧图留作备份，新图统一走图床
 
 ## 3. Cloudflare 构建配置备忘（Workers Builds）
 
