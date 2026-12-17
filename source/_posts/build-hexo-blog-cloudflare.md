@@ -9,7 +9,7 @@ description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码
 cover: /img/default_cover.jpg
 swiper_index: 1
 top_group_index: 1
-ai: true
+ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管，全程零成本不用买服务器,从域名解析到安知鱼主题美化的全套步骤,今天踩过的坑都整理成了速查表，照着抄就能搭出一样的小站"
 ---
 
 这篇不是转载，是今天从零搭这个站的全过程记录：用了什么、怎么做的、哪儿卡住了。前半段跟着 CMLiussss 的 Hexo 教程（No.1 建站、No.2 安知鱼主题）走，后半段基本是自己摸索，把踩过的坑都记下来了，下次（或者你要搭的时候）照着抄就行 😄
@@ -145,7 +145,7 @@ tags:
 categories:
 description:
 cover:
-ai: true            # 文章顶部 AI 摘要，写 ai: true 才显示
+ai:                 # 文章 AI 摘要：英文逗号隔开的几句短语，随机抽一句显示（不是 true/false）
 swiper_index:       # 首页轮播排序，数字越小越靠前；不填就不进轮播
 top_group_index:    # 首页推荐卡片排序
 main_color:         # 文章主色（这版主题读的是 main_color，不是 background）

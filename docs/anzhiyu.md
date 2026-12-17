@@ -272,7 +272,7 @@ npm install hexo-wordcount --save
 - `toc`、`post_copyright`、`related_post`：默认已开
 - 动效：`preloader`（默认）、`canvas_nest`（粒子连线星空）、`click_heart`（点击爱心）
 - `mermaid`、`pangu`
-- `post_head_ai_description`：gptName 改 agentblog；文章 front-matter 写 `ai: true` 才显示（scaffolds/post.md 默认已带）
+- `post_head_ai_description`：gptName 改 agentblog；**`ai` 不是布尔，是摘要文案**：写英文逗号分隔的几句短语，本地模式随机抽一句显示，留空则不显示摘要框（scaffolds/post.md 已留空+注释）
 - 阅读体验：`translate`（繁简）、`readmode`、`centerConsole`（中控台）默认已开
 - 统计：`cloudflare_analytics: 7437767be4bf4d7dabf7da5f1bd9f9b3`（RUM 站点由 API 建，host=www.520blog.top）
 - 页面：`source/link/index.md`（type link，`source/_data/link.yml` 已建但 link_list 空）、`source/fcircle/index.md`（type fcircle，暂空）
@@ -295,7 +295,7 @@ npm install hexo-wordcount --save
 `scaffolds/post.md` 现在是完整 front-matter：
 title / date / updated / tags / categories / keywords / description / top_img / comments / cover /
 toc / toc_number / toc_style_simple / copyright*（4 个）/ highlight_shrink / aside /
-ai（默认 true）/ swiper_index / top_group_index / main_color
+ai（摘要文案，英文逗号分隔短句；留空不显示）/ swiper_index / top_group_index / main_color
 
 与用户给的模板的差异（有意改的）：
 - `cover` 留空（原模板填的是别人的图床图 `img.090227.xyz/...`，会每篇都挂别人图）
@@ -325,3 +325,9 @@ ai（默认 true）/ swiper_index / top_group_index / main_color
 ```
 
 （`.code-block` 的 `::before` 保留 macOS 红黄绿三点点缀，`::after` 的水印已删。）
+
+## 12. 2026-12-17 第三轮修正（AI 摘要字段 / 主题遗留内容）
+
+- **`ai` 字段本来就该填摘要文字**，不是布尔：`ai_abstract.js` 里 `postAI = page.ai` 再 `split(",")` 随机抽一句。填 `ai: true` 页面会显示成「true」。已改：文章里填 3 句英文逗号分隔的短语；scaffold 留空+注释。
+- 一并关掉/换掉的作者遗留：`nav_music.enable: false`（之前默认加载了作者的网易云歌单，页面底部有播放器）、`aside.card_weixin.enable: false`（作者微信二维码）、`preloader.avatar` → `/img/avatar.svg`、`home_top.banner` 换成自家（tips 空、title agentblog、image /img/default_cover.jpg、link /）、`error_404.background` 清空。
+- 代码块样式：`source/js/code-block-copy.js` 会把 `#article-container figure.highlight` 在浏览器端升级成 `.code-block`（mac 三点、标题居中 `520blog.top`、右上 📋 复制按钮、shell 加 `$`），文章里照旧写 ``` 围栏即可；`pjax:complete` 后会重跑。

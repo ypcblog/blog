@@ -19,7 +19,7 @@ copyright_url:
 copyright_info:
 highlight_shrink:
 aside:
-ai: true
+ai:                # 文章 AI 摘要：逗号(英文)分隔的几句话，本地模式随机抽一句显示；留空则不显示
 swiper_index:
 top_group_index:
 main_color:
