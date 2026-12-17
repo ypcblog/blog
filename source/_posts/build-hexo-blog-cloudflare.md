@@ -83,6 +83,11 @@ Cloudflare 后台照这样填：
 
 保存后它就会拉仓库、构建、部署。**之后每次 `git push`，CF 都会自动重新构建上线。**
 
+![Cloudflare 构建三件套：根目录留空、构建命令 hexo generate、部署命令 npx wrangler deploy](/img/posts/build-hexo-blog-cloudflare-illus-cloudflare-config.jpg)
+
+*图 2：Cloudflare 构建三件套——根目录留空，别填 `/public`。*
+
+
 ### ⚠️ 这里踩的坑
 
 1. **根目录填 `/public` → 报 `Cloning repository... Failed: root directory not found`**
@@ -96,6 +101,11 @@ Cloudflare 后台照这样填：
 2. Workers 项目 → 设置 → 域和路由 → 添加自定义域（比如 `www.example.com`），CF 会自动加一条 proxied 的 `AAAA 100::` 记录。
 3. 想让不带 www 的裸域也能打开：给裸域也加一条 proxied 的 `AAAA 100::` 记录，再加一条 Worker 路由 `<裸域>/*` → 你的 Worker（也可以在 CF 后台的「域和路由」里直接添加自定义域）。我用 API 验证过，这条路由方式可行。
 4. 最后把 `_config.yml` 的 `url` 改成正式地址，push，等 CF 重建完，页面里的 canonical/链接就都是新域名了。
+
+![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](/img/posts/build-hexo-blog-cloudflare-illus-domain-flow.jpg)
+
+*图 3：域名从注册商到访客的四步——都走根路径。*
+
 
 > 💡 小提示：域名刚改完 DNS，本机可能有缓存（`Could not resolve host`），用 DoH（`https://cloudflare-dns.com/dns-query?name=域名&type=A`）查一下实际解析，或者给 curl 加 `--resolve`，别误判成没配好。
 >
@@ -128,6 +138,11 @@ search:
 - `local_search.enable: true`、`wordcount.enable: true`
 - 页面：`hexo new page tags` → 改 front-matter 加 `type: "tags"`；`categories` 页加 `type: "categories"`；关于页 `type: "about"`；友链页 `type: "link"`（数据放 `source/_data/link.yml`）；朋友圈 `type: "fcircle"`
 - 首页顶部块（`home_top`）、轮播（`home_top.swiper`）、`nav`、各种特效都在 `_config.anzhiyu.yml` 里，有注释，看一眼就懂
+
+![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](/img/posts/build-hexo-blog-cloudflare-illus-anzhiyu-steps.jpg)
+
+*图 4：安知鱼主题安装 5 步，第 2 步删 `.git` 最关键。*
+
 
 ### ⚠️ 主题这边的坑
 
