@@ -330,4 +330,4 @@ ai（摘要文案，英文逗号分隔短句；留空不显示）/ swiper_index 
 
 - **`ai` 字段本来就该填摘要文字**，不是布尔：`ai_abstract.js` 里 `postAI = page.ai` 再 `split(",")` 随机抽一句。填 `ai: true` 页面会显示成「true」。已改：文章里填 3 句英文逗号分隔的短语；scaffold 留空+注释。
 - 一并关掉/换掉的作者遗留：`nav_music.enable: false`（之前默认加载了作者的网易云歌单，页面底部有播放器）、`aside.card_weixin.enable: false`（作者微信二维码）、`preloader.avatar` → `/img/avatar.svg`、`home_top.banner` 换成自家（tips 空、title agentblog、image /img/default_cover.jpg、link /）、`error_404.background` 清空。
-- 代码块样式：`source/js/code-block-copy.js` 会把 `#article-container figure.highlight` 在浏览器端升级成 `.code-block`（mac 三点、标题居中 `520blog.top`、右上 📋 复制按钮、shell 加 `$`），文章里照旧写 ``` 围栏即可；`pjax:complete` 后会重跑。
+- 代码块样式：`source/js/code-block-copy.js` 会把 `#article-container figure.highlight` 在浏览器端升级成 `.code-block`（mac 三点、标题居中 `www.520blog.top`、右上 📋 复制按钮、shell 加 `$`），文章里照旧写 ``` 围栏即可；`pjax:complete` 后会重跑。

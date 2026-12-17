@@ -45,7 +45,7 @@
               #1b1b1b;
 }
 .code-block::after {
-  content: '520blog.top';
+  content: 'www.520blog.top';
   position: absolute;
   top: 12px;
   left: 50%;
