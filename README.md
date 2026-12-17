@@ -94,7 +94,7 @@ hexo new page about          # 生成 source/about/index.md
 
 - Git 存储库：`ypcblog/blog`，生产分支 `main`
 - **根目录：留空**（它是构建时的工作目录，不是输出目录）
-- 构建命令：`hexo generate`（依赖自动装）
+- 构建命令：`npm run build`（= package.json 的 `build` 脚本 → `hexo generate`；依赖自动装）
 - 部署命令：`npx wrangler deploy`
 - `wrangler.toml`：`name = "agentblog"`，`assets = { directory = "./public" }`
 - 绑自定义域名：Workers → agentblog → 设置 → 域和路由 → 添加自定义域；DNS 在 CF 时记录自动加
