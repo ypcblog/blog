@@ -16,9 +16,13 @@ ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构�
 
 **🛠️ 技术选型**：Hexo（生成静态网页） + GitHub（存源码） + Cloudflare Workers（自动构建 + 托管 + 免费 HTTPS） + 自己买的域名 + 安知鱼主题。全程 0 元，不需要买服务器。
 
+![技术选型 5 件套：Hexo、GitHub、Cloudflare Workers、自定义域名、安知鱼主题](/img/posts/build-hexo-blog-cloudflare-illus-tech-stack.jpg)
+
+*图 1：五个选型各管一段——Hexo 生成、GitHub 存源码、Cloudflare 构建托管、域名收尾、安知鱼主题负责好看。*
+
 ![agentblog 构建链路：本地写 md → hexo generate → git push → Cloudflare Builds → 访客](/img/posts/build-hexo-blog-cloudflare-arch.svg)
 
-*图 1：这个站的构建链路，一次 `git push` 从本地走到线上。*
+*图 2：这个站的构建链路，一次 `git push` 从本地走到线上。*
 
 ## 🧰 一、准备
 
@@ -85,7 +89,7 @@ Cloudflare 后台照这样填：
 
 ![Cloudflare 构建三件套：根目录留空、构建命令 hexo generate、部署命令 npx wrangler deploy](/img/posts/build-hexo-blog-cloudflare-illus-cloudflare-config.jpg)
 
-*图 2：Cloudflare 构建三件套——根目录留空，别填 `/public`。*
+*图 3：Cloudflare 构建三件套——根目录留空，别填 `/public`。*
 
 
 ### ⚠️ 这里踩的坑
@@ -104,7 +108,7 @@ Cloudflare 后台照这样填：
 
 ![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](/img/posts/build-hexo-blog-cloudflare-illus-domain-flow.jpg)
 
-*图 3：域名从注册商到访客的四步——都走根路径。*
+*图 4：域名从注册商到访客的四步——都走根路径。*
 
 
 > 💡 小提示：域名刚改完 DNS，本机可能有缓存（`Could not resolve host`），用 DoH（`https://cloudflare-dns.com/dns-query?name=域名&type=A`）查一下实际解析，或者给 curl 加 `--resolve`，别误判成没配好。
@@ -141,7 +145,7 @@ search:
 
 ![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](/img/posts/build-hexo-blog-cloudflare-illus-anzhiyu-steps.jpg)
 
-*图 4：安知鱼主题安装 5 步，第 2 步删 `.git` 最关键。*
+*图 5：安知鱼主题安装 5 步，第 2 步删 `.git` 最关键。*
 
 
 ### ⚠️ 主题这边的坑
