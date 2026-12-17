@@ -6,7 +6,7 @@ tags: [Hexo, Cloudflare, 建站实录, 避坑]
 categories: 建站
 keywords: Hexo, Cloudflare Workers, 安知鱼, 静态博客, 博客搭建
 description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码、Cloudflare Workers Builds 自动部署，顺带记下今天一路踩过的坑。
-cover: /img/posts/build-hexo-blog-cloudflare-cover.jpg
+cover: https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/封面-0元搭Hexo博客.jpg
 swiper_index: 1
 top_group_index: 1
 ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管，全程零成本不用买服务器,从域名解析到安知鱼主题美化的全套步骤,今天踩过的坑都整理成了速查表，照着抄就能搭出一样的小站"
@@ -16,11 +16,11 @@ ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构�
 
 **🛠️ 技术选型**：Hexo（生成静态网页） + GitHub（存源码） + Cloudflare Workers（自动构建 + 托管 + 免费 HTTPS） + 自己买的域名 + 安知鱼主题。全程 0 元，不需要买服务器。
 
-![技术选型 5 件套：Hexo、GitHub、Cloudflare Workers、自定义域名、安知鱼主题](/img/posts/build-hexo-blog-cloudflare-illus-tech-stack.jpg)
+![技术选型 5 件套：Hexo、GitHub、Cloudflare Workers、自定义域名、安知鱼主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图一-技术选型.jpg)
 
 *图 1：五个选型各管一段——Hexo 生成、GitHub 存源码、Cloudflare 构建托管、域名收尾、安知鱼主题负责好看。*
 
-![agentblog 构建链路：本地写 md → hexo generate → git push → Cloudflare Builds → 访客](/img/posts/build-hexo-blog-cloudflare-arch.svg)
+![agentblog 构建链路：本地写 md → hexo generate → git push → Cloudflare Builds → 访客](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图二-架构链路.png)
 
 *图 2：这个站的构建链路，一次 `git push` 从本地走到线上。*
 
@@ -87,7 +87,7 @@ Cloudflare 后台照这样填：
 
 保存后它就会拉仓库、构建、部署。**之后每次 `git push`，CF 都会自动重新构建上线。**
 
-![Cloudflare 构建三件套：根目录留空、构建命令 hexo generate、部署命令 npx wrangler deploy](/img/posts/build-hexo-blog-cloudflare-illus-cloudflare-config.jpg)
+![Cloudflare 构建三件套：根目录留空、构建命令 hexo generate、部署命令 npx wrangler deploy](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图三-Cloudflare构建三件套.jpg)
 
 *图 3：Cloudflare 构建三件套——根目录留空，别填 `/public`。*
 
@@ -106,7 +106,7 @@ Cloudflare 后台照这样填：
 3. 想让不带 www 的裸域也能打开：给裸域也加一条 proxied 的 `AAAA 100::` 记录，再加一条 Worker 路由 `<裸域>/*` → 你的 Worker（也可以在 CF 后台的「域和路由」里直接添加自定义域）。我用 API 验证过，这条路由方式可行。
 4. 最后把 `_config.yml` 的 `url` 改成正式地址，push，等 CF 重建完，页面里的 canonical/链接就都是新域名了。
 
-![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](/img/posts/build-hexo-blog-cloudflare-illus-domain-flow.jpg)
+![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图四-域名四步.jpg)
 
 *图 4：域名从注册商到访客的四步——都走根路径。*
 
@@ -143,7 +143,7 @@ search:
 - 页面：`hexo new page tags` → 改 front-matter 加 `type: "tags"`；`categories` 页加 `type: "categories"`；关于页 `type: "about"`；友链页 `type: "link"`（数据放 `source/_data/link.yml`）；朋友圈 `type: "fcircle"`
 - 首页顶部块（`home_top`）、轮播（`home_top.swiper`）、`nav`、各种特效都在 `_config.anzhiyu.yml` 里，有注释，看一眼就懂
 
-![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](/img/posts/build-hexo-blog-cloudflare-illus-anzhiyu-steps.jpg)
+![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图五-安知鱼安装5步.jpg)
 
 *图 5：安知鱼主题安装 5 步，第 2 步删 `.git` 最关键。*
 
