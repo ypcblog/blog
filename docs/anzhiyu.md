@@ -289,3 +289,38 @@ npm install hexo-wordcount --save
 - [ ] 用户头像图、站点副标题与描述（`_config.yml` 的 subtitle/description）
 - [ ] 朋友圈后端（friends_vue.apiurl；注意 vue_js 也指向 elemecdn，需本地化）
 - [ ] home_top 文案换成用户自己的、加分类卡片（`home_top.category`，需先有对应分类）
+
+## 11. 文章模板（scaffolds/post.md，2026-12-17 按用户提供的模板改）
+
+`scaffolds/post.md` 现在是完整 front-matter：
+title / date / updated / tags / categories / keywords / description / top_img / comments / cover /
+toc / toc_number / toc_style_simple / copyright*（4 个）/ highlight_shrink / aside /
+ai（默认 true）/ swiper_index / top_group_index / main_color
+
+与用户给的模板的差异（有意改的）：
+- `cover` 留空（原模板填的是别人的图床图 `img.090227.xyz/...`，会每篇都挂别人图）
+- `ai` 默认 true（开了 AI 摘要）
+- `main_color` 替代原模板的 `background`：这版主题 post 主色读的是 `page.main_color`（head/config_site.pug 的 postMainColor）
+- 去掉了 `top:`：主题本身不排序 top，需要额外装 hexo-generator-topindex 才生效，当前没装
+- 去掉 `mathjax` / `katex` / `aplayer`（我们没开数学公式，音乐馆没开）
+- `swiper_index` / `top_group_index` 留空（不默认把每篇文章都塞进轮播/推荐，需要时自己填 1、2…）
+
+### 模板后半段的两个 HTML 组件
+
+原模板里的 `.video-container`（16:9 视频）和 `.code-block`（带复制按钮的代码块）没放进 scaffold，
+而是把它们的 CSS/JS 全局化一次（放在 `source/css/custom.css`、`source/js/code-block-copy.js`，
+通过 `_config.anzhiyu.yml` 的 `inject.head` / `inject.bottom` 引入；原模板里的 `kytx.top` 水印已去掉）。
+
+文章里要用时直接写：
+
+```html
+<!-- 视频 -->
+<div class="video-container">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BVxxxx" allowfullscreen></iframe>
+</div>
+
+<!-- 可复制块：data-code 是点了复制的内容，标签中间是显示的内容 -->
+<div class="code-block" data-code="要复制的原始内容"><span class="prompt">$</span> 显示的内容</div>
+```
+
+（`.code-block` 的 `::before` 保留 macOS 红黄绿三点点缀，`::after` 的水印已删。）
