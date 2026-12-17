@@ -121,6 +121,8 @@ hexo new page about          # 生成 source/about/index.md
 
 安知鱼主题手册见 [docs/anzhiyu.md](docs/anzhiyu.md)（安装、页面 type、front-matter、配置速查、坑、落地步骤）。
 
+正文强调规范：行内 code = 浅蓝小标签（`rgba(66,90,239,.10)` 底 / `#2f4ad8` 字 / 字重 500），加粗 = 主题蓝 `var(--anzhiyu-lighttext)`；别用浅灰 code（不显眼）也别回到全蓝底白字（太密）。密度阈值和检查脚本见 skill `blog-writing` §4 3.5 → `scripts/typography_density.py`；改 `custom.css` 记得给 inject 链接换 `?v=`。
+
 ## 6. 待办
 
 - [x] Cloudflare：根目录清空 + API 令牌 → 部署成功
