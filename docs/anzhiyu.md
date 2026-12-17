@@ -261,3 +261,31 @@ npm install hexo-wordcount --save
 - `_config.yml`：`theme: anzhiyu`，末尾加 `search:` 段
 - 已装依赖：hexo-renderer-pug、hexo-renderer-stylus、hexo-generator-search、hexo-wordcount
 - 仍未动：avatar 还是主题默认图；网站副标题/描述、首页顶图、评论系统、访问统计都还是默认/未配
+
+## 10. 本站已开/已关功能（2026-12-17 第二轮，按用户逐项选择）
+
+已开（在 `_config.anzhiyu.yml` 里改成 enable: true / enable 默认值）：
+- `nav`：enable true、clock true；nav.menu 两项：网页（博客首页 /、GitHub）→ 项目（本站源码）
+- `home_top`：enable true（因为轮播挂在里面）；title=agentblog、subTitle 空、siteText=www.520blog.top、category: []；
+  `home_top.swiper.enable: true`，swiper css/js 已本地化到 `source/libs/swiper/`（原 elemecdn 地址本机拉不到）
+- `cover`：默认已开（文章设了 cover 才显示；hello-world 用了 `/img/default_cover.jpg` 并加 swiper_index/top_group_index 作演示）
+- `toc`、`post_copyright`、`related_post`：默认已开
+- 动效：`preloader`（默认）、`canvas_nest`（粒子连线星空）、`click_heart`（点击爱心）
+- `mermaid`、`pangu`
+- `post_head_ai_description`：gptName 改 agentblog；文章 front-matter 写 `ai: true` 才显示（scaffolds/post.md 默认已带）
+- 阅读体验：`translate`（繁简）、`readmode`、`centerConsole`（中控台）默认已开
+- 统计：`cloudflare_analytics: 7437767be4bf4d7dabf7da5f1bd9f9b3`（RUM 站点由 API 建，host=www.520blog.top）
+- 页面：`source/link/index.md`（type link，`source/_data/link.yml` 已建但 link_list 空）、`source/fcircle/index.md`（type fcircle，暂空）
+- 占位头像：`avatar.img: /img/avatar.svg`（自绘渐变 A，替换掉主题作者的图）；等用户给图再换
+
+已关 / 未开：
+- `reward`、`author_status`（先放着）、`mathjax` / `katex`（不要）、`fireworks`（不要）、`peoplecanvas`（关，否则首页顶部不显示文字）
+- `comments`：用户选了 twikoo 但部署方式先放着 → `comments.use` 仍为空、`twikoo.envId` 空
+- `friends_vue`（朋友圈后端）：先放着，页面建好但没开，开了也是空
+- `darkmode` 等其余默认项未动
+
+待办：
+- [ ] twikoo 后端（若以后要做：可选 CF Workers+D1 / 腾讯云开发 / Vercel）
+- [ ] 用户头像图、站点副标题与描述（`_config.yml` 的 subtitle/description）
+- [ ] 朋友圈后端（friends_vue.apiurl；注意 vue_js 也指向 elemecdn，需本地化）
+- [ ] home_top 文案换成用户自己的、加分类卡片（`home_top.category`，需先有对应分类）
