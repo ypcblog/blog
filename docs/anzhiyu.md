@@ -307,7 +307,8 @@ ai（默认 true）/ swiper_index / top_group_index / main_color
 
 ### 模板后半段的两个 HTML 组件
 
-原模板里的 `.video-container`（16:9 视频）和 `.code-block`（带复制按钮的代码块）没放进 scaffold，
+`scaffolds/post.md` 末尾保留了 `.video-container` 视频占位（用户要求，以后可能要放视频）；
+`.code-block`（带复制按钮的代码块）没放进 scaffold，
 而是把它们的 CSS/JS 全局化一次（放在 `source/css/custom.css`、`source/js/code-block-copy.js`，
 通过 `_config.anzhiyu.yml` 的 `inject.head` / `inject.bottom` 引入；原模板里的 `kytx.top` 水印已去掉）。
 
