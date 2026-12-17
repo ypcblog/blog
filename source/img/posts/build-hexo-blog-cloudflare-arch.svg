@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 460">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --text: #ffffff;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(8,51,68,0.4);
+      --color-primary-stroke: #22d3ee;
+      --color-secondary-fill: rgba(6,78,59,0.4);
+      --color-secondary-stroke: #34d399;
+      --color-tertiary-fill: rgba(76,29,149,0.4);
+      --color-tertiary-stroke: #a78bfa;
+      --color-accent-fill: rgba(120,53,15,0.3);
+      --color-accent-stroke: #fbbf24;
+      --color-highlight-fill: rgba(59,130,246,0.3);
+      --color-highlight-stroke: #60a5fa;
+    }
+    text { font-family: 'JetBrains Mono', 'Noto Sans SC', 'PingFang SC', 'DejaVu Sans Mono', monospace; }
+  </style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <text x="40" y="44" fill="var(--text)" font-size="16" font-weight="700">agentblog 构建链路</text>
+  <text x="40" y="64" fill="var(--text-muted)" font-size="9">Hexo · GitHub · Cloudflare Workers · 安知鱼主题</text>
+
+  <rect x="30" y="100" width="480" height="290" rx="12" fill="none" stroke="var(--color-accent-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="42" y="116" fill="var(--color-accent-stroke)" font-size="9" font-weight="600">本地 ~/blog</text>
+  <rect x="750" y="100" width="490" height="290" rx="12" fill="none" stroke="var(--color-accent-stroke)" stroke-width="1" stroke-dasharray="8,4"/>
+  <text x="762" y="116" fill="var(--color-accent-stroke)" font-size="9" font-weight="600">Cloudflare</text>
+
+  <rect x="50" y="120" width="200" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="50" y="120" width="200" height="70" rx="6" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+  <text x="150" y="152" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">本地写作</text>
+  <text x="150" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">~/blog/source/_posts</text>
+
+  <rect x="290" y="120" width="200" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="290" y="120" width="200" height="70" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="390" y="152" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">hexo generate</text>
+  <text x="390" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">生成 public/ 静态页</text>
+
+  <rect x="530" y="120" width="200" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="530" y="120" width="200" height="70" rx="6" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+  <text x="630" y="152" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">GitHub 仓库</text>
+  <text x="630" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">ypcblog/blog · main</text>
+
+  <rect x="770" y="120" width="200" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="770" y="120" width="200" height="70" rx="6" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+  <text x="870" y="152" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">Cloudflare Builds</text>
+  <text x="870" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">npm ci → hexo g → deploy</text>
+
+  <rect x="1010" y="120" width="200" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="1010" y="120" width="200" height="70" rx="6" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.5"/>
+  <text x="1110" y="152" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">访客访问</text>
+  <text x="1110" y="171" fill="var(--text-muted)" font-size="9" text-anchor="middle">www.520blog.top</text>
+
+  <line x1="250" y1="155" x2="284" y2="155" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="155" x2="524" y2="155" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="730" y1="155" x2="764" y2="155" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="970" y1="155" x2="1004" y2="155" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="280" y="300" width="220" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="280" y="300" width="220" height="70" rx="6" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+  <text x="390" y="331" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">安知鱼主题</text>
+  <text x="390" y="350" fill="var(--text-muted)" font-size="9" text-anchor="middle">themes/anzhiyu · _config.anzhiyu.yml</text>
+
+  <rect x="1000" y="300" width="220" height="70" rx="6" fill="var(--mask)"/>
+  <rect x="1000" y="300" width="220" height="70" rx="6" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+  <text x="1110" y="331" fill="var(--text)" font-size="12" font-weight="600" text-anchor="middle">Cloudflare DNS</text>
+  <text x="1110" y="350" fill="var(--text-muted)" font-size="9" text-anchor="middle">NS 托管 · AAAA 100:: · Worker 路由</text>
+
+  <line x1="390" y1="296" x2="390" y2="194" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="398" y="250" fill="var(--text-muted)" font-size="8">主题与配置</text>
+  <line x1="1110" y1="296" x2="1110" y2="194" stroke="var(--arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1118" y="250" fill="var(--text-muted)" font-size="8">自定义域解析</text>
+
+  <text x="40" y="428" fill="var(--text-muted)" font-size="8">本地预览：hexo clean &amp;&amp; hexo generate &amp;&amp; hexo server -p 4010　｜　git push 触发 Cloudflare 自动重建（约 1–2 分钟）</text>
+</svg>

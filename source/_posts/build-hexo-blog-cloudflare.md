@@ -1,5 +1,5 @@
 ---
-title: 从零搭一个 Hexo 博客：GitHub + Cloudflare Workers + 安知鱼主题（实录与踩坑）
+title: 0 元搭 Hexo 博客：GitHub + Cloudflare Workers 全流程（附踩坑表）
 date: 2026-12-17 19:40:00
 updated:
 tags: [Hexo, Cloudflare, 建站实录, 避坑]
@@ -15,6 +15,10 @@ ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构�
 这篇不是转载，是今天从零搭这个站的全过程记录：用了什么、怎么做的、哪儿卡住了。前半段跟着 CMLiussss 的 Hexo 教程（No.1 建站、No.2 安知鱼主题）走，后半段基本是自己摸索，把踩过的坑都记下来了，下次（或者你要搭的时候）照着抄就行 😄
 
 **🛠️ 技术选型**：Hexo（生成静态网页） + GitHub（存源码） + Cloudflare Workers（自动构建 + 托管 + 免费 HTTPS） + 自己买的域名 + 安知鱼主题。全程 0 元，不需要买服务器。
+
+![agentblog 构建链路：本地写 md → hexo generate → git push → Cloudflare Builds → 访客](/img/posts/build-hexo-blog-cloudflare-arch.svg)
+
+*图 1：这个站的构建链路，一次 `git push` 从本地走到线上。*
 
 ## 🧰 一、准备
 
@@ -77,7 +81,7 @@ Cloudflare 后台照这样填：
 - **构建命令**：`hexo generate`（CF 会自动装 npm 依赖）
 - **部署命令**：`npx wrangler deploy`
 
-保存后它就会拉仓库、构建、部署。之后每次 `git push`，CF 都会自动重新构建上线。
+保存后它就会拉仓库、构建、部署。**之后每次 `git push`，CF 都会自动重新构建上线。**
 
 ### ⚠️ 这里踩的坑
 
