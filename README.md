@@ -85,7 +85,7 @@ hexo new page about          # 生成 source/about/index.md
 ```
 
 - 凭据：`~/.config/imgbed/url`、`~/.config/imgbed/token`（600，**绝不进仓库**）
-- 脚本会先把文章名/图片名规整成 中文+字母+数字+`-`（图床服务端会把空格、`：`、`+`、`()` 等自动换成 `_`，所以务必用规整后的名字，别带标点）
+- 脚本会先把文章名/图片名规整成 中文+字母+数字+`-`（图床服务端会替换空格、`+`、半角括号/冒号等字符，所以务必用脚本规整后的名字，别带标点）
 - 文章里 `![](返回链接)`、front-matter `cover:` 直接填链接；图床返回 200、`cache-control` 30 天
 - 删错图：`curl -H "Authorization: Bearer $(cat ~/.config/imgbed/token)" "https://image.kytx.top/api/manage/delete/<目录>/<文件名>"`
 - 接口文档：https://cfbed.sanyue.de/api/upload.html ；`source/img/posts/` 旧图留作备份，新图统一走图床
