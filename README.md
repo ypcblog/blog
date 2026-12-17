@@ -1,0 +1,106 @@
+# agentblog 操作手册
+
+> 源码目录：`/home/hermes/blog`（在 500G 盘 /dev/vdb1 上）。
+> 链路就一句话：写 md → 生成网页 → `git push` → Cloudflare 自动构建上线。
+
+## 1. 现状
+
+| 项 | 值 |
+| --- | --- |
+| Hexo | 8.x（`package.json`），hexo-cli 4.3.2，node 22.20.0 |
+| 源码仓库 | https://github.com/ypcblog/blog （公开，`main` 分支 = Hexo 源码） |
+| 托管 | Cloudflare Workers 静态资源，项目名 `agentblog` |
+| 目录约定 | `source/_posts/` 放文章，`source/images/` 放图片 |
+| 站点信息 | `_config.yml`（title / author / language / timezone / url） |
+| 主题 | 默认 landscape（以后可换安知鱼，见原文章 No.2） |
+| 对外网址 | 待定（域名还没接） |
+
+## 2. 日常操作
+
+### 写一篇新文章
+
+```bash
+cd /home/hermes/blog
+hexo new "文章标题"          # 生成 source/_posts/文章标题.md
+```
+
+编辑生成的文件，开头是 front-matter：
+
+```yaml
+---
+title: 文章标题
+date: 2026-12-17 18:00:00
+tags: [标签1, 标签2]
+categories: 分类
+description: 一句话摘要
+---
+```
+
+本地预览：
+
+```bash
+hexo clean && hexo generate && hexo server   # 打开 http://localhost:4000
+```
+
+### 发布上线
+
+```bash
+cd /home/hermes/blog
+hexo clean && hexo generate
+git add -A && git commit -m "post: 文章标题"
+git push
+```
+
+推完等 1–2 分钟 Cloudflare 自动构建（日志：CF 后台 → Workers → agentblog → 部署）。
+**不用 `hexo d` / `hexo deploy`**，GitHub 只当代码仓库。
+
+### 新建独立页面（关于 / 友链）
+
+```bash
+hexo new page about          # 生成 source/about/index.md
+```
+
+### 改站点信息
+
+编辑 `_config.yml`：
+
+- `title` 站名，`subtitle` 副标题，`description` 描述，`keywords` 关键词
+- `author` 作者，`language: zh-CN`，`timezone: Asia/Shanghai`
+- `url` 必须是**正式访问的域名**（https 开头、末尾不带 `/`），改完要重新 push
+
+### 图片
+
+放进 `source/images/`，文章里写 `![说明](/images/xxx.png)`。
+
+## 3. Cloudflare 构建配置备忘（Workers Builds）
+
+- Git 存储库：`ypcblog/blog`，生产分支 `main`
+- **根目录：留空**（它是构建时的工作目录，不是输出目录）
+- 构建命令：`hexo generate`（依赖自动装）
+- 部署命令：`npx wrangler deploy`
+- `wrangler.toml`：`name = "agentblog"`，`assets = { directory = "./public" }`
+- 绑自定义域名：Workers → agentblog → 设置 → 域和路由 → 添加自定义域；DNS 在 CF 时记录自动加
+- 坑：根目录填 `/public` 会报 `Failed: root directory not found`（public 是生成的、被 .gitignore 排除，不在仓库里）
+- 坑：提示"API 令牌不可用"→ 点"创建新令牌"或重新连接仓库
+
+## 4. 为什么不启用 GitHub Pages
+
+仓库叫 `blog`，不叫 `ypcblog.github.io`。GitHub Pages 只能挂在 `ypcblog.github.io/blog/` 子路径下，
+以后自定义域名绑到 Cloudflare 是在根路径，两边路径对不上（改名成 `ypcblog.github.io` 才没这问题）。
+所以不开，GitHub 只存代码。
+
+## 5. 本机 / 账号要点
+
+- 仓库内 git 身份：`ypcblog` / `ypcblog@users.noreply.github.com`
+- SSH 私钥：`~/.ssh/id_ed25519_hexo`（公钥已加到 GitHub 账号 ypcblog）
+- 本机系统 ssh 配置有权限 bug，git 已全局设置：
+  `core.sshCommand = ssh -F /dev/null -i /home/hermes/.ssh/id_ed25519_hexo -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new`
+- `public/`、`node_modules/` 被 `.gitignore` 排除；**源码只在 `main` 分支**，push 即备份到 GitHub
+- 检查远端有没有收到：
+  `curl -s https://api.github.com/repos/ypcblog/blog/commits?per_page=1 | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['commit']['message'])"`
+
+## 6. 待办
+
+- [ ] Cloudflare：根目录清空 + 处理 API 令牌 → 重试部署，拿到线上地址
+- [ ] 告诉域名、DNS 在哪家 → 绑自定义域 → 改 `_config.yml` 的 `url` → push
+- [ ] 可选：换安知鱼主题（原文 No.2，docs.anheyu.com）
