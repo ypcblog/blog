@@ -110,3 +110,8 @@ hexo new page about          # 生成 source/about/index.md
 - [x] 绑自定义域 www.520blog.top，`_config.yml` 的 `url` 已改
 - [x] apex `520blog.top`：AAAA 100:: 代理记录 + Worker 路由 `520blog.top/*` → agentblog（2026-12-17）
 - [x] 换安知鱼主题（2026-12-17，本地搜索/字数统计/标签/分类/关于页已建）
+
+## 写文章用的 skill（2026-12-17）
+
+写/改/发博客走 skill `blog-writing`（定主题→调研→搜集→整理→润色排版配图→发布）。
+排版/配图来自 https://github.com/JimLiu/baoyu-skills ，文风/大纲/SEO/核查来自 https://github.com/AgriciDaniel/claude-blog （均 MIT）。
