@@ -13,7 +13,7 @@
 | 目录约定 | `source/_posts/` 放文章，`source/images/` 放图片 |
 | 站点信息 | `_config.yml`（title / author / language / timezone / url） |
 | 主题 | 默认 landscape（以后可换安知鱼，见原文章 No.2） |
-| 对外网址 | 待定（域名还没接） |
+| 对外网址 | https://www.520blog.top （DNS 在 Cloudflare；apex 520blog.top 还没解析） |
 
 ## 2. 日常操作
 
@@ -101,6 +101,7 @@ hexo new page about          # 生成 source/about/index.md
 
 ## 6. 待办
 
-- [ ] Cloudflare：根目录清空 + 处理 API 令牌 → 重试部署，拿到线上地址
-- [ ] 告诉域名、DNS 在哪家 → 绑自定义域 → 改 `_config.yml` 的 `url` → push
+- [x] Cloudflare：根目录清空 + API 令牌 → 部署成功
+- [x] 绑自定义域 www.520blog.top，`_config.yml` 的 `url` 已改
+- [ ] apex `520blog.top` 还没解析：Workers → agentblog → 域和路由 → 添加自定义域 520blog.top（或做 301 跳 www）
 - [ ] 可选：换安知鱼主题（原文 No.2，docs.anheyu.com）
