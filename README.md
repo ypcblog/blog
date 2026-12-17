@@ -13,7 +13,8 @@
 | 目录约定 | `source/_posts/` 放文章，`source/images/` 放图片 |
 | 站点信息 | `_config.yml`（title / author / language / timezone / url） |
 | 主题 | 默认 landscape（以后可换安知鱼，见原文章 No.2） |
-| 对外网址 | https://www.520blog.top （DNS 在 Cloudflare；apex 520blog.top 还没解析） |
+| 对外网址 | https://www.520blog.top （canonical）；`520blog.top` 也直接通了（AAAA 100:: 代理 + Worker 路由） |
+| Cloudflare | 账号 `Ypc1218@gmail.com's Account`（id ca37ce9aad63d38c199e54ccfd7014ba）；zone `520blog.top` id 7c9d7213057dba27620d263b24d18d42；API 令牌在 `~/.config/cloudflare/token`（chmod 600，不进仓库/备份） |
 
 ## 2. 日常操作
 
@@ -103,5 +104,5 @@ hexo new page about          # 生成 source/about/index.md
 
 - [x] Cloudflare：根目录清空 + API 令牌 → 部署成功
 - [x] 绑自定义域 www.520blog.top，`_config.yml` 的 `url` 已改
-- [ ] apex `520blog.top` 还没解析：Workers → agentblog → 域和路由 → 添加自定义域 520blog.top（或做 301 跳 www）
+- [x] apex `520blog.top`：AAAA 100:: 代理记录 + Worker 路由 `520blog.top/*` → agentblog（2026-12-17）
 - [ ] 可选：换安知鱼主题（原文 No.2，docs.anheyu.com）
