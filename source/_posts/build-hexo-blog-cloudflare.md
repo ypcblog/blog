@@ -6,7 +6,7 @@ tags: [Hexo, Cloudflare, 建站实录, 避坑]
 categories: 建站
 keywords: Hexo, Cloudflare Workers, 安知鱼, 静态博客, 博客搭建
 description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码、Cloudflare Workers Builds 自动部署，顺带记下今天一路踩过的坑。
-cover: /img/default_cover.jpg
+cover: /img/posts/build-hexo-blog-cloudflare-cover.jpg
 swiper_index: 1
 top_group_index: 1
 ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管，全程零成本不用买服务器,从域名解析到安知鱼主题美化的全套步骤,今天踩过的坑都整理成了速查表，照着抄就能搭出一样的小站"

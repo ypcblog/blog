@@ -115,3 +115,5 @@ hexo new page about          # 生成 source/about/index.md
 
 写/改/发博客走 skill `blog-writing`（定主题→调研→搜集→整理→润色排版配图→发布）。
 排版/配图来自 https://github.com/JimLiu/baoyu-skills ，文风/大纲/SEO/核查来自 https://github.com/AgriciDaniel/claude-blog （均 MIT）。
+
+图片生成后端：sub2（`https://sub2api.kytx.top/v1`，`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）；Hermes `image_gen` 已配（provider openai），`baoyu-image-gen` 用 `--provider openai --model gpt-image-2.6-flare` + `OPENAI_BASE_URL`/`OPENAI_API_KEY=$SUB2API_API_KEY`。
