@@ -15,7 +15,7 @@ ai: "没有公网 IP 的机器也能被公网访问：用 Cloudflare Tunnel 建�
 
 这篇拿一台 MUSE 上的机器为例，把部署过程走一遍，顺手在 8080 端口搭了个带密码保护的运维大屏。中间遇到的两个坑——DNS SRV 解析失败、UDP 被封——也一起记下来。
 
-![Tunnel 链路：公网用户访问域名 → Cloudflare 边缘 → cloudflared 主动出站连接 → 内网机器 localhost:8080](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图一-Tunnel链路.webp)
+![Tunnel 链路：公网用户访问域名 → Cloudflare 边缘 → cloudflared 主动出站连接 → 内网机器 localhost:8080](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图一-Tunnel链路-说明图版.webp)
 
 *图 1：不需要入站端口——内网机器主动连 Cloudflare，公网请求再被转发回来。*
 
@@ -185,7 +185,7 @@ class H(BaseHTTPRequestHandler):
 - **服务状态**：关键进程是否存活
 - **多机管理**：通过 SSH 把另一台 VPS 的状态也接进来一起看
 
-![运维大屏示意：毛玻璃卡片、CPU/内存/磁盘环形图、服务状态、多机管理、密码保护](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图二-运维大屏.webp)
+![运维大屏示意：毛玻璃卡片、CPU/内存/磁盘环形图、服务状态、多机管理、密码保护](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图二-运维大屏-说明图版.webp)
 
 *图 2：大屏效果示意（非实际截图）——毛玻璃卡片、资源环形图、服务状态和多机列表。*
 

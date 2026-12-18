@@ -16,13 +16,13 @@ ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构�
 
 **🛠️ 技术选型**：Hexo（生成静态网页） + GitHub（存源码） + Cloudflare Workers（自动构建 + 托管 + 免费 HTTPS） + 自己买的域名 + 安知鱼主题。全程 0 元，不需要买服务器。
 
-![技术选型 5 件套：Hexo、GitHub、Cloudflare Workers、自定义域名、安知鱼主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图一-技术选型.jpg)
+![技术选型 5 件套：Hexo、GitHub、Cloudflare Workers、自定义域名、安知鱼主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图一-技术选型-说明图版.webp)
 
 *图 1：五个选型各管一段——Hexo 生成、GitHub 存源码、Cloudflare 构建托管、域名收尾、安知鱼主题负责好看。*
 
-![agentblog 构建链路：本地写 md → hexo generate → git push → Cloudflare Builds → 访客](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图二-架构链路.png)
+![agentblog 构建链路：本地写 md → git push → Cloudflare 触发构建 → hexo generate → 访客](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图二-架构链路-说明图版.webp)
 
-*图 2：这个站的构建链路，一次 `git push` 从本地走到线上。*
+*图 2：一次 `git push` 触发 Cloudflare 构建，跑 `hexo generate` 生成网页后上线。*
 
 ## 🧰 一、准备
 
@@ -87,7 +87,7 @@ Cloudflare 后台照这样填：
 
 保存后它就会拉仓库、构建、部署。之后每次 push，CF 都会自动重新构建上线。
 
-![Cloudflare 构建三件套：根目录留空、构建命令 npm run build、部署命令 npx wrangler deploy](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图三-构建三件套.jpg)
+![Cloudflare 构建三件套：根目录留空、构建命令 npm run build、部署命令 npx wrangler deploy](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图三-构建三件套-说明图版.webp)
 
 *图 3：Cloudflare 构建三件套——根目录留空，别填 `/public`。*
 
@@ -106,7 +106,7 @@ Cloudflare 后台照这样填：
 3. 想让不带 www 的裸域也能打开：给裸域也加一条 proxied 的 AAAA 100:: 记录，再加一条 Worker 路由（裸域/* → 你的 Worker）；也可以在 CF 后台「域和路由」直接添加自定义域。我用 API 验证过，这条路由方式可行。
 4. 最后把 `_config.yml` 的 url 改成正式地址，push，等 CF 重建完，页面里的 canonical/链接就都是新域名了。
 
-![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图四-域名四步.jpg)
+![域名接入 Cloudflare 流程：注册商改 NS → Cloudflare DNS → 自定义域 → 访客访问](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图四-域名四步-说明图版.webp)
 
 *图 4：域名从注册商到访客的四步——都走根路径。*
 
@@ -143,7 +143,7 @@ search:
 - 页面：用 `hexo new page` 建页面，front-matter 的 type 填 tags / categories / about / link / fcircle；友链数据放 `source/_data/link.yml`
 - 首页顶部块、轮播、导航、各种特效都在 `_config.anzhiyu.yml` 里，有注释，看一眼就懂
 
-![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图五-安知鱼安装5步.jpg)
+![安知鱼主题安装 5 步：clone → 删 .git → 装渲染器 → 覆盖配置 → 启用主题](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图五-安知鱼安装5步-说明图版.webp)
 
 *图 5：安知鱼主题安装 5 步，第 2 步删 `.git` 最关键。*
 
@@ -161,7 +161,7 @@ search:
 
 博客有了图以后，直接塞进 GitHub 仓库会让仓库越来越胖，还拖慢构建。我又在**另一个 Cloudflare 账号**上搭了 [CloudFlare-ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)，图存在它的 R2 里，统一走 `https://image.kytx.top`，博客仓库只留图片链接。
 
-![图床上传链路：imgbed-upload.sh → ImgBed /upload → Cloudflare R2（cfr2/R2_env）→ image.kytx.top → 博客文章](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图六-图床配置链路.webp)
+![图床上传链路：imgbed-upload.sh → ImgBed /upload → Cloudflare R2（cfr2/R2_env）→ image.kytx.top → 博客文章](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图六-图床配置链路-说明图版.webp)
 
 *图 6：一张图从本地到博客的路径——上传脚本、ImgBed 接口、R2、图床域名、Markdown 链接。*
 
