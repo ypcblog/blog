@@ -6,7 +6,7 @@ tags: [Hexo, Cloudflare, 建站实录, 避坑]
 categories: 建站
 keywords: Hexo, Cloudflare Workers, 安知鱼, 静态博客, 博客搭建, CloudFlare-ImgBed, 图床
 description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码、Cloudflare Workers Builds 自动部署，再把配图搬进 CloudFlare-ImgBed 图床，顺带记下今天一路踩过的坑。
-cover: https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/封面-0元搭Hexo博客.webp
+cover: https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/封面-零元搭Hexo博客-贴纸教程版.webp
 swiper_index: 1
 top_group_index: 1
 ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管,从域名解析、安知鱼主题到 CloudFlare-ImgBed 图床的步骤,踩过的坑整理成了速查表，照着抄就能搭出一样的小站"
