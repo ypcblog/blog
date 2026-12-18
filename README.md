@@ -147,4 +147,5 @@ hexo new page about          # 生成 source/about/index.md
 - 特效全部保留（宇宙粒子、点击爱心、canvas 线条、pace 预加载、天气小部件、控制台彩蛋、音乐注入、二维码）：曾为提速关闭，用户反对后已恢复；恢复所需插件（dark.js、pace、progress_bar、APlayer/Meting、canvas-nest、click-heart、pangu、accesskey）也都放本地，只有 qweather 天气脚本仍走外站。
 - `source/_headers` + `scripts/copy-headers.js` 给静态资源加长缓存（`pluginsSrc` 30 天 immutable、`js/css` 1 天、`libs/img` 7 天）；Cloudflare Workers 静态资源原生支持。
 - 封面/图一换 WebP（1200/1600 宽，q82），首页封面合计从 ~1.2MB 降到 ~380KB。以后新图直接出 WebP 上传，文件名不要和旧图同名（图床 30 天缓存不覆盖）。
-- 文章项目表 Star 排序；Hermes cron `44ab065415ed`（每周一 06:00，`~/.hermes/scripts/update_project_stars.py`，无变化静默）自动核对 75 个项目的 Star，变了就重排并 push。
+- 文章项目表 Star 排序；Hermes cron `44ab065415ed`（每周一 06:00，`~/.hermes/scripts/update_project_stars.py`，无变化静默）自动核对 122 个项目的 Star，变了就重排并 push。
+- 项目/Skill 合集文章不设每类数量上限，同类交叉比较后保留；2026-12-18 扩到 122 个开源项目、53 个 Skills（11 类）。
