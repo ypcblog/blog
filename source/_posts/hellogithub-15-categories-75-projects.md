@@ -1,9 +1,9 @@
 ---
 title: HelloGitHub 精选：15 类 122 个开源项目
 date: 2026-12-18 09:30:00
-tags: [开源, HelloGitHub, 工具推荐, 项目合集]
+tags: [开源, HelloGitHub, 工具推荐, 项目合集, Cloudflare]
 categories: 开源精选
-keywords: HelloGitHub, 开源项目, 自托管, AI 工具, 效率工具, 项目推荐
+keywords: HelloGitHub, 开源项目, 自托管, Cloudflare Pages, Cloudflare Workers, AI 工具, 效率工具, 项目推荐
 description: 从 HelloGitHub 历史月刊的 4305 个开源项目里精选 122 个，按功能分成 15 类，同类交叉比较后留下更值得装的；每类一张表，附标签、Star、竞品对比和部署建议。
 cover: https://image.kytx.top/file/520blog/HelloGitHub精选-15类75个开源项目/封面-HelloGitHub精选-122.webp
 swiper_index: 2
@@ -23,6 +23,10 @@ GitHub 上的开源项目太多，真到要装一个的时候，反而不知道�
 
 **怎么用**：每个分类一张表，同类项目放在一起横向比；表里的标签可以点，点开能看到所有带这个标签的项目（跨分类）。不想逐个看，直接翻到最后「先装哪几个」。
 
+**「自托管」和「Cloudflare」不是一回事**：自托管是项目跑在你自己的机器上——电脑、VPS、NAS 或 Docker，自己管服务和数据。Cloudflare 标签表示这个项目能从 GitHub 构建后托管到 Cloudflare Pages 或 Workers，不用自己养服务器。能让 CF 托管的只是其中一部分，标了的才适合直接点 CF；带数据库或常驻后端的项目，多数还是得有自己的服务器。
+
+现在带 Cloudflare 标签的有 5 个：NextChat、IT-Tools、Excalidraw 是纯前端，用 Pages 就能放；RSSHub 能跑 Workers，但免费套餐每请求只有很短的 CPU 时间，量大要付费；Cloud Mail 走 Workers + D1 + 邮件路由，按它的部署文档配。
+
 ## 一、AI 助手
 
 把模型接进聊天软件、装进桌面，或者做成能干活的智能体。
@@ -33,7 +37,7 @@ GitHub 上的开源项目太多，真到要装一个的时候，反而不知道�
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | 29.7 万 | [AI 助手](#tag-ai-助手) · [Agent](#tag-agent) · [开发框架](#tag-开发框架) | DeepSeek 官方开源的插件化 Agent 框架，自带 Web 界面 | 比 LangChain 那类框架更偏完整 Agent 运行时；但出得晚，第三方插件还少 | ✅ 想自建 Agent 服务的团队 |
 | [Hermes Agent](https://github.com/nousresearch/hermes-agent) | 27.4 万 | [AI 助手](#tag-ai-助手) · [自托管](#tag-自托管) · [Agent](#tag-agent) | 带技能库和长期记忆的 Agent，跨会话记住你的习惯 | 比 OpenClaw 更强调技能沉淀和记忆；但偏长期养成，不想折腾规则会嫌重 | ✅ 长期用、愿意养技能 |
 | [Pi](https://github.com/earendil-works/pi) | 12.8 万 | [AI 助手](#tag-ai-助手) · [Agent](#tag-agent) · [开发框架](#tag-开发框架) | 搭 Agent 的极简工具箱，OpenClaw 就是基于它做的 | 比直接拿 OpenClaw 轻，适合自己拼；但只是底座，聊天、记忆、授权都得自己接 | 🤔 给开发者二次开发 |
-| [NextChat](https://github.com/chatgptnextweb/nextchat) | 8.9 万 | [AI 助手](#tag-ai-助手) · [自托管](#tag-自托管) · [多平台](#tag-多平台) | 开源 ChatGPT 网页版，填 API Key 就能用，支持一键部署 Vercel | 比 OpenClaw 轻，只做聊天不做本机执行；功能没它多 | ✅ 只要个私人聊天页 |
+| [NextChat](https://github.com/chatgptnextweb/nextchat) | 8.9 万 | [AI 助手](#tag-ai-助手) · [自托管](#tag-自托管) · [多平台](#tag-多平台) · [Cloudflare](#tag-cloudflare) | 开源 ChatGPT 网页版，填 API Key 就能用，支持一键部署 Vercel | 比 OpenClaw 轻，只做聊天不做本机执行；功能没它多 | ✅ 只要个私人聊天页 |
 | [AIRI](https://github.com/moeru-ai/airi) | 5.2 万 | [AI 助手](#tag-ai-助手) · [自托管](#tag-自托管) · [多平台](#tag-多平台) | 开源 AI 虚拟伴侣，可自托管，支持文字和语音聊天 | 比 Jan、OpenClaw 更偏陪伴和角色扮演，干活能力弱 | 🤔 想要虚拟桌宠 |
 | [LocalAI](https://github.com/mudler/localai) | 5.1 万 | [本地模型](#tag-本地模型) · [自托管](#tag-自托管) · [AI 助手](#tag-ai-助手) | 本地跑模型的一站式服务，带 OpenAI 兼容 API 和聊天界面 | 比 Ollama 多一层对话界面和 API；但配置重，推理性能和生态不如 vLLM | 🤔 想要本地 API 加界面 |
 | [Jan](https://github.com/janhq/jan) | 4.7 万 | [AI 助手](#tag-ai-助手) · [本地模型](#tag-本地模型) · [桌面端](#tag-桌面端) | 本地模型和在线 API 都能接的桌面聊天客户端 | 比 Ollama 自带界面更像成品，可切在线模型；但多 Agent 和自动化不如 OpenClaw | ✅ 只想要个干净本地聊天窗 |
@@ -152,7 +156,7 @@ AI 绘图、UI 设计和录屏直播。
 | --- | --- | --- | --- | --- | --- |
 | [Stable Diffusion WebUI](https://github.com/automatic1111/stable-diffusion-webui) | 16.5 万 | [AI 绘图](#tag-ai-绘图) · [本地模型](#tag-本地模型) · [自托管](#tag-自托管) | 老牌 Stable Diffusion WebUI，插件和模型多 | 上手直观、教程多；但界面重，复杂流程不如 ComfyUI 灵活 | 🤔 有老插件依赖再用 |
 | [ComfyUI](https://github.com/comfy-org/comfyui) | 15.2 万 | [AI 绘图](#tag-ai-绘图) · [本地模型](#tag-本地模型) · [自托管](#tag-自托管) | 节点拼工作流的 Stable Diffusion 界面，生成流程能存能复用 | 比 WebUI 可控、工作流能复现；但学习曲线陡，插件冲突常要修 | ✅ 认真玩 AI 绘图 |
-| [Excalidraw](https://github.com/excalidraw/excalidraw) | 13.8 万 | [设计](#tag-设计) · [自托管](#tag-自托管) · [团队协作](#tag-团队协作) | 手绘风白板，画流程图、架构图和草图，支持协作 | 比 draw.io 更自由、有手绘感；但正式工程图和精确对齐弱一些 | ✅ 画草图、流程图 |
+| [Excalidraw](https://github.com/excalidraw/excalidraw) | 13.8 万 | [设计](#tag-设计) · [自托管](#tag-自托管) · [团队协作](#tag-团队协作) · [Cloudflare](#tag-cloudflare) | 手绘风白板，画流程图、架构图和草图，支持协作 | 比 draw.io 更自由、有手绘感；但正式工程图和精确对齐弱一些 | ✅ 画草图、流程图 |
 | [OBS Studio](https://github.com/obsproject/obs-studio) | 8.1 万 | [视频](#tag-视频) · [录屏](#tag-录屏) · [跨平台](#tag-跨平台) | 免费开源的录屏和直播软件，场景、源、插件齐全 | 免费里最强，插件多；但设置项多，低配机器推流会卡 | ✅ 录屏直播 |
 | [Remotion](https://github.com/remotion-dev/remotion) | 8.0 万 | [视频](#tag-视频) · [动画](#tag-动画) · [开发框架](#tag-开发框架) | 用 React 代码写视频，组件化、可批量生成 | 比传统剪辑更适合模板化批量出片；但不会前端和 React 入门难 | ✅ 程序化做视频 |
 | [Penpot](https://github.com/penpot/penpot) | 6.4 万 | [设计](#tag-设计) · [自托管](#tag-自托管) · [团队协作](#tag-团队协作) | 开源的 Figma 替代，做 UI、原型和多人协作 | 比 Figma 省钱、可自托管；但组件生态和性能还有差距 | ✅ 团队、自托管设计 |
@@ -185,8 +189,8 @@ PDF、在线小工具、RSS 和自动化。
 | [NocoDB](https://github.com/nocodb/nocodb) | 6.6 万 | [自托管](#tag-自托管) · [数据库](#tag-数据库) · [Docker](#tag-docker) | 把数据库变成 Airtable 式表格，带表单、看板、API | 比 Excel 多人协作好，直接接 SQL；但高级权限、自动化要企业版或自己补 | ✅ 小团队数据管理 |
 | [Plane](https://github.com/makeplane/plane) | 6.4 万 | [团队协作](#tag-团队协作) · [自托管](#tag-自托管) · [效率](#tag-效率) | 开源 Jira 和 Linear 替代：Issue、迭代、看板、路线图 | 比 Jira 轻、能自托管；但插件和流程定制没 Jira 深 | ✅ 小团队项目管理 |
 | [Huginn](https://github.com/huginn/huginn) | 5.1 万 | [自动化](#tag-自动化) · [自托管](#tag-自托管) · [效率](#tag-效率) | 自托管自动化：监控网页、天气、消息，再按规则触发动作 | 比 n8n 宅、完全自控；但部署和写规则偏 Ruby 开发，连接器少 | 🤔 想玩自托管自动化 |
-| [RSSHub](https://github.com/diygod/rsshub) | 4.8 万 | [RSS](#tag-rss) · [自托管](#tag-自托管) · [效率](#tag-效率) | 给没有 RSS 的网站生成订阅源，源库非常大 | 比等网站官方 RSS 强，规则社区维护；但目标站一改版或风控就可能失效 | ✅ 重度 RSS 用户 |
-| [IT-Tools](https://github.com/corentinth/it-tools) | 4.2 万 | [开发工具](#tag-开发工具) · [效率](#tag-效率) · [自托管](#tag-自托管) | 开发者常用的编码、哈希、正则、时间戳、换算工具合集 | 比到处找小网站快，能自托管；但都是单点小工具，专业需求还得专门软件 | ✅ 自用开发速查 |
+| [RSSHub](https://github.com/diygod/rsshub) | 4.8 万 | [RSS](#tag-rss) · [自托管](#tag-自托管) · [效率](#tag-效率) · [Cloudflare](#tag-cloudflare) | 给没有 RSS 的网站生成订阅源，源库非常大 | 比等网站官方 RSS 强，规则社区维护；但目标站一改版或风控就可能失效 | ✅ 重度 RSS 用户 |
+| [IT-Tools](https://github.com/corentinth/it-tools) | 4.2 万 | [开发工具](#tag-开发工具) · [效率](#tag-效率) · [自托管](#tag-自托管) · [Cloudflare](#tag-cloudflare) | 开发者常用的编码、哈希、正则、时间戳、换算工具合集 | 比到处找小网站快，能自托管；但都是单点小工具，专业需求还得专门软件 | ✅ 自用开发速查 |
 | [Focalboard](https://github.com/mattermost-community/focalboard) | 2.7 万 | [团队协作](#tag-团队协作) · [自托管](#tag-自托管) · [效率](#tag-效率) | Trello 和 Notion 式看板、表格和日历，团队协作 | 比 Plane 更轻、更像便签看板；但功能和维护活跃度不如 Plane | 🤔 轻量看板 |
 
 ## 十二、笔记知识
@@ -231,7 +235,7 @@ Windows 效率套件、截图、安卓控制、视频转码。
 | [Rocket.Chat](https://github.com/rocketchat/rocket.chat) | 4.7 万 | [自托管](#tag-自托管) · [团队 IM](#tag-团队-im) · [团队协作](#tag-团队协作) | 自托管 Slack：频道、私聊、文件、音视频集成 | 比 Slack 省钱、能自托管；但比 Mattermost 吃资源，企业功能分版本 | ✅ 团队要替代 Slack |
 | [Mattermost](https://github.com/mattermost/mattermost) | 4.0 万 | [自托管](#tag-自托管) · [团队 IM](#tag-团队-im) · [团队协作](#tag-团队协作) | Go 写的团队聊天，频道、文件、搜索、多端齐全 | 比 Rocket.Chat 轻、部署简单；但界面和插件生态没那么花 | ✅ 轻量自建 IM |
 | [ntfy](https://github.com/binwiederhier/ntfy) | 3.6 万 | [推送](#tag-推送) · [自托管](#tag-自托管) · [跨平台](#tag-跨平台) | 用 PUT 或 POST 就能推通知，官方有 Android 和 iOS 客户端 | 比 Gotify 更适合脚本和监控告警，iOS 也有客户端；但 iOS 推送走中继，自建要配 | ✅ 脚本、CI 通知 |
-| [Cloud Mail](https://github.com/maillab/cloud-mail) | 1.7 万 | [自托管](#tag-自托管) · [多平台](#tag-多平台) · [轻量](#tag-轻量) | 基于 Cloudflare 的轻量邮箱，一个域名就能收发 | 比自建 Postfix、Dovecot 省服务器；但依赖 CF Email Routing 和域名 | 🤔 个人小邮箱 |
+| [Cloud Mail](https://github.com/maillab/cloud-mail) | 1.7 万 | [自托管](#tag-自托管) · [多平台](#tag-多平台) · [轻量](#tag-轻量) · [Cloudflare](#tag-cloudflare) | 基于 Cloudflare 的轻量邮箱，一个域名就能收发 | 比自建 Postfix、Dovecot 省服务器；但依赖 CF Email Routing 和域名 | 🤔 个人小邮箱 |
 | [Gotify](https://github.com/gotify/server) | 1.7 万 | [推送](#tag-推送) · [自托管](#tag-自托管) · [开发工具](#tag-开发工具) | 自托管推送：REST API 发消息，Web 和 Android 实时收 | 比邮件、短信直接，部署一个二进制就行；但客户端生态小，主要靠 Android | ✅ 自用告警推送 |
 | [PushDeer](https://github.com/easychen/pushdeer) | 5.0k | [推送](#tag-推送) · [自托管](#tag-自托管) · [轻量](#tag-轻量) | 无 App 推送：HTTP 发消息，微信和客户端收 | 比 Gotify、ntfy 多了微信通道，国内用着方便；但更新慢、客户端少 | 🤔 国内通知 |
 
