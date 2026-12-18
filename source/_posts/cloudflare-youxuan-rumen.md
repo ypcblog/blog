@@ -5,7 +5,7 @@ tags: [Cloudflare, 优选, CDN, DNS, 教程]
 categories: [建站]
 keywords: Cloudflare 优选, 自定义主机名, 分线路解析, 阿里云 DNS, 教程
 description: 零基础也能跟着做的 Cloudflare 优选教程：搞懂原理，用自定义主机名 + 分地区 DNS 把访问接到更快的节点。
-cover: https://image.kytx.top/file/520blog/菜鸟教程-零基础Cloudflare优选教程/封面-零基础Cloudflare优选.webp
+cover: https://image.kytx.top/file/520blog/菜鸟教程-零基础Cloudflare优选教程/封面-零基础Cloudflare优选-贴纸版.webp
 ai: "Cloudflare 高峰期慢得没法看,用自定义主机名加分地区解析,把访问引到优选节点,这篇零基础教程手把手带你配完"
 ---
 

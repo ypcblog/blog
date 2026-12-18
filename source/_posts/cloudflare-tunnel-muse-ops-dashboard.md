@@ -5,7 +5,7 @@ tags: [Cloudflare Tunnel, 内网穿透, 运维, 自建服务]
 categories: [建站]
 keywords: Cloudflare Tunnel, cloudflared, 内网穿透, 无公网 IP, 运维大屏, macOS 液态玻璃
 description: 用 Cloudflare Tunnel 把没有公网 IP 的机器暴露到公网，顺手搭一个带密码保护的运维大屏；附 DNS SRV 失败与 UDP 被封两个坑的解法。
-cover: https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/封面-CloudflareTunnel实战.webp
+cover: https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/封面-CloudflareTunnel实战-贴纸版.webp
 swiper_index: 4
 top_group_index: 4
 ai: "没有公网 IP 的机器也能被公网访问：用 Cloudflare Tunnel 建一条出站隧道,从建隧道、装 cloudflared 到自建带密码的液态玻璃运维大屏,顺手记下 DNS SRV 走不通和 UDP 被封这两个坑"
