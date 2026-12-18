@@ -23,7 +23,7 @@ GitHub 上的开源项目太多，真到要装一个的时候，反而不知道�
 
 **怎么用**：每个分类一张表，同类项目放在一起横向比；表里的标签可以点，点开能看到所有带这个标签的项目（跨分类）。不想逐个看，直接翻到最后「先装哪几个」。
 
-**「自托管」和「Cloudflare」不是一回事**：自托管是项目跑在你自己的机器上——电脑、VPS、NAS 或 Docker，自己管服务和数据。Cloudflare 标签表示这个项目能从 GitHub 构建后托管到 Cloudflare Pages 或 Workers，不用自己养服务器。能让 CF 托管的只是其中一部分，标了的才适合直接点 CF；带数据库或常驻后端的项目，多数还是得有自己的服务器。
+**「自托管」和「Cloudflare」不是一回事**：自托管是项目由你自己部署、自己管实例——电脑、VPS、NAS、Docker，或者你自己的 Cloudflare 账号；不等于必须有自己的服务器，也不等于就是 Cloudflare。Cloudflare 标签表示这个项目能从 GitHub 构建后托管到 Cloudflare Pages 或 Workers，不用自己维护机器。能让 CF 托管的只是其中一部分，标了的才适合直接点 CF；带数据库或常驻后端的项目，多数还是得有自己的服务器。
 
 现在带 Cloudflare 标签的有 5 个：NextChat、IT-Tools、Excalidraw 是纯前端，用 Pages 就能放；RSSHub 能跑 Workers，但免费套餐每请求只有很短的 CPU 时间，量大要付费；Cloud Mail 走 Workers + D1 + 邮件路由，按它的部署文档配。
 
