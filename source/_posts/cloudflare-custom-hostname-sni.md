@@ -5,7 +5,7 @@ tags: [Cloudflare, 优选, Nginx, SNI, 自定义主机名, CDN]
 categories: [建站]
 keywords: Cloudflare 优选, 自定义主机名, Nginx SNI, 单域名优选, CDN 分流, Nginx 反向代理
 description: 用 Cloudflare 自定义主机名给单个域名做优选，再靠 Nginx 的 SNI 和 host 两层筛选藏住源站：原理、配置、坑一次讲清。
-cover: https://image.kytx.top/file/520blog/Cloudflare自定义主机名单域名优选与Nginx-SNI分流/封面-自定义主机名SNI分流.jpg
+cover: https://image.kytx.top/file/520blog/Cloudflare自定义主机名单域名优选与Nginx-SNI分流/封面-自定义主机名SNI分流.webp
 ai: "Cloudflare 自定义主机名配 Nginx SNI 分流,隐藏源站的同时还能走优选节点,从原理到配置一篇看懂单域名优选"
 ---
 

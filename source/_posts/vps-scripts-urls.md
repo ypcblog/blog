@@ -5,7 +5,7 @@ tags: [VPS, 脚本, 工具, IP检测]
 categories: [VPS]
 keywords: VPS 常用命令, 3X-ui, sing-box, warp, 流媒体检测, 融合怪, IP 纯净度
 description: VPS 开箱速查：初始化装包、BBR、3X-ui / sing-box 一键脚本，流媒体与延迟检测，warp 和 IP 纯净度检测站。
-cover: https://image.kytx.top/file/520blog/VPS常用脚本及网址/封面-VPS常用脚本及网址.jpg
+cover: https://image.kytx.top/file/520blog/VPS常用脚本及网址/封面-VPS常用脚本及网址.webp
 ai: "VPS 到手先装基础包和 BBR,再贴几条一键脚本,流媒体解锁、融合怪、IP 纯净度检测全都有,收藏这一篇就够"
 ---
 
