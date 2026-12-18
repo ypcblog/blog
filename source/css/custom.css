@@ -151,11 +151,12 @@ body.ptag-open { overflow: hidden; }
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 5vh 16px 6vh;
+  padding: 4vh 16px;
+  align-items: center;
   background: rgba(4, 8, 18, 0.72);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  overflow-y: auto;
+  overflow: hidden;
 }
 .ptag-modal {
   width: min(980px, 100%);
@@ -165,6 +166,10 @@ body.ptag-open { overflow: hidden; }
   border-radius: 16px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   padding: 20px 22px 12px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 [data-theme="dark"] .ptag-modal {
   background: #151c2e;
@@ -198,7 +203,10 @@ body.ptag-open { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 12px;
-  padding: 14px 0 8px;
+  padding: 14px 4px 8px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
 }
 .ptag-card {
   border: 1px solid rgba(127, 140, 180, 0.24);
@@ -236,7 +244,7 @@ body.ptag-open { overflow: hidden; }
 .ptag-empty { grid-column: 1 / -1; color: #94a3b8; padding: 20px 0; }
 .ptag-foot { padding: 8px 0 4px; font-size: 12px; color: #94a3b8; text-align: center; }
 @media (max-width: 640px) {
-  .ptag-overlay { padding: 0; }
-  .ptag-modal { border-radius: 0; min-height: 100vh; padding: 16px 14px 10px; }
+  .ptag-overlay { padding: 0; align-items: stretch; }
+  .ptag-modal { border-radius: 0; max-height: 100dvh; height: 100dvh; padding: 16px 14px 10px; }
   .ptag-head h3 { font-size: 22px; }
 }
