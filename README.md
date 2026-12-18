@@ -149,3 +149,7 @@ hexo new page about          # 生成 source/about/index.md
 - 封面/图一换 WebP（1200/1600 宽，q82），首页封面合计从 ~1.2MB 降到 ~380KB。以后新图直接出 WebP 上传，文件名不要和旧图同名（图床 30 天缓存不覆盖）。
 - 文章项目表 Star 排序；Hermes cron `44ab065415ed`（每周一 06:00，`~/.hermes/scripts/update_project_stars.py`，无变化静默）自动核对 122 个项目的 Star，变了就重排并 push。
 - 项目/Skill 合集文章不设每类数量上限，同类交叉比较后保留；2026-12-18 扩到 122 个开源项目、53 个 Skills（11 类）。
+
+## 新文章记录
+
+- 2026-12-18：发布 `cloudflare-saas-custom-origin-preferred-domain`（Cloudflare 免费多回源：SaaS 自定义源站 + 优选域名）。总结 CF for SaaS 自定义源站（免费 100 个主机名、每个主机名可单独指定 custom origin）与 Workers/Pages 优选域名步骤；配图 8 张（部分取自 CMLiussss 教程，图片已转存本站图床）；含 Mermaid 链路图和 8 条踩坑清单。
