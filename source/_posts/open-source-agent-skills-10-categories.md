@@ -5,7 +5,7 @@ tags: [Agent Skills, AI 编程, Claude Code, 开源, 工具推荐]
 categories: 开源精选
 keywords: Agent Skills, Claude Code, Codex, Cursor, SKILL.md, AI 编程, 技能包
 description: 给 Claude Code、Codex、Cursor 这类 AI 编程助手用的开源 Agent Skills 合集：11 类 53 个，同类交叉比较后留下值得装的。
-cover: https://image.kytx.top/file/520blog/开源Agent-Skills精选-10类44个技能包/封面-开源AgentSkills-技能包大集.webp
+cover: https://image.kytx.top/file/520blog/开源Agent-Skills精选-10类44个技能包/封面-AgentSkills-贴纸版.webp
 swiper_index: 3
 top_group_index: 3
 ai: "从官方合集、编程工作流、前端设计到视频和写作，收录 53 个开源 Agent Skills,按用途分成 11 类，同类交叉比较后留下值得装的,教你 Skill 怎么工作、怎么装，再附一张表挑着装"

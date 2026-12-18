@@ -5,7 +5,7 @@ tags: [开源, HelloGitHub, 工具推荐, 项目合集, Cloudflare]
 categories: 开源精选
 keywords: HelloGitHub, 开源项目, 自托管, Cloudflare Pages, Cloudflare Workers, AI 工具, 效率工具, 项目推荐
 description: 从 HelloGitHub 历史月刊的 4305 个开源项目里精选 122 个，按功能分成 15 类，同类交叉比较后留下更值得装的；每类一张表，附标签、Star、竞品对比和部署建议。
-cover: https://image.kytx.top/file/520blog/HelloGitHub精选-15类75个开源项目/封面-GitHub精选-开源大集.webp
+cover: https://image.kytx.top/file/520blog/HelloGitHub精选-15类75个开源项目/封面-GitHub精选-贴纸版.webp
 swiper_index: 2
 top_group_index: 2
 ai: "从 HelloGitHub 历史月刊里精选 122 个开源项目,按功能分成 15 类，同类交叉比较后留下更值得装的,每类一张表，带标签、Star、竞品对比和部署建议"

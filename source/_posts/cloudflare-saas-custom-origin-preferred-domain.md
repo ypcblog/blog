@@ -5,7 +5,7 @@ tags: [Cloudflare, SaaS, 自定义源站, Workers, Pages, 优选域名]
 categories: [建站]
 keywords: Cloudflare for SaaS, 自定义源站, 多回源, 自定义主机名, Workers 优选域名, Pages 优选域名
 description: "Cloudflare for SaaS 免费版现在能给每个自定义主机名单独指定源站；再配合 Workers 和 Pages 的优选域名，多源站和国内线路可以分开处理。这篇把两套做法的步骤、验证和容易踩的坑讲清楚。"
-cover: https://image.kytx.top/file/520blog/Cloudflare免费多回源-SaaS自定义源站与优选域名/封面-Cloudflare免费多回源.webp
+cover: https://image.kytx.top/file/520blog/Cloudflare免费多回源-SaaS自定义源站与优选域名/封面-Cloudflare多回源-贴纸版.webp
 ai: "Cloudflare for SaaS 把自定义源站下放到免费版,每个自定义主机名都能单独回源;Workers 和 Pages 也能用优选域名分线路,这篇把两套配置、验证方法和踩坑点一次讲清"
 ---
 
