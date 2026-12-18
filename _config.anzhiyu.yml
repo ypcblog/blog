@@ -10,7 +10,7 @@ menu:
 nav:
   enable: true
   travelling: false
-  clock: false
+  clock: true
   menu:
     - title: 网页
       item:
@@ -232,7 +232,13 @@ post_copyright:
 # Sponsor/reward
 reward:
   enable: false
-  QR_code: []
+  QR_code:
+    - img: /img/reward/qrcode-wechat.png
+      link:
+      text: 微信
+    - img: /img/reward/qrcode-alipay.png
+      link:
+      text: 支付宝
 
 # Post edit
 # Easily browse and edit blog source code online.
@@ -672,7 +678,7 @@ canvas_fluttering_ribbon:
 # canvas_nest
 # https://github.com/hustcc/canvas-nest.js
 canvas_nest:
-  enable: false
+  enable: true
   color: "0,0,255" #color of lines, default: '0,0,0'; RGB values: (R,G,B).(note: use ',' to separate.)
   opacity: 0.7 # the opacity of line (0~1), default: 0.5.
   zIndex: -1 # z-index property of the background, default: -1.
@@ -695,7 +701,7 @@ fireworks:
 
 # Mouse click effects: Heart symbol (鼠标点击效果: 爱心)
 click_heart:
-  enable: false
+  enable: true
   mobile: false
 
 # Mouse click effects: words (鼠标点击效果: 文字)
@@ -764,7 +770,7 @@ subtitle:
 
 # Loading Animation (加载动画)
 preloader:
-  enable: false
+  enable: true
   # source
   # 1. fullpage-loading
   # 2. pace (progress bar)
@@ -974,7 +980,7 @@ pjax:
 
 # Inject the css and script (aplayer/meting)
 aplayerInject:
-  enable: false
+  enable: true
   per_page: true
 
 # Snackbar (Toast Notification 弹窗)
@@ -994,7 +1000,7 @@ instantpage: true
 # https://github.com/vinta/pangu.js
 # Insert a space between Chinese character and English character (中英文之间添加空格)
 pangu:
-  enable: false
+  enable: true
   field: site # site/post
 
 # Lazyload (图片懒加载)
@@ -1056,7 +1062,7 @@ friends_vue:
 
 # 深色模式粒子效果canvas
 universe:
-  enable: false
+  enable: true
 
 # 页面卡片顶部气泡升起效果
 bubble:
@@ -1064,7 +1070,7 @@ bubble:
 
 #  控制台打印信息
 console:
-  enable: false
+  enable: true
 
 # 51a统计配置
 LA:
@@ -1178,7 +1184,7 @@ shortcutKey:
 
 # 无障碍优化（在首页按下「shift + ?」以查看效果）
 accesskey:
-  enable: false
+  enable: true
 
 # 友情链接顶部相关配置
 linkPageTop:
