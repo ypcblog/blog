@@ -1,15 +1,15 @@
 ---
 title: 0 元搭 Hexo 博客：GitHub + Cloudflare Workers 全流程（附踩坑表）
 date: 2026-12-17 19:40:00
-updated:
+updated: 2026-12-18 10:00:00
 tags: [Hexo, Cloudflare, 建站实录, 避坑]
 categories: 建站
-keywords: Hexo, Cloudflare Workers, 安知鱼, 静态博客, 博客搭建
-description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码、Cloudflare Workers Builds 自动部署，顺带记下今天一路踩过的坑。
+keywords: Hexo, Cloudflare Workers, 安知鱼, 静态博客, 博客搭建, CloudFlare-ImgBed, 图床
+description: 从买域名到上线一个安知鱼主题博客：GitHub 存源码、Cloudflare Workers Builds 自动部署，再把配图搬进 CloudFlare-ImgBed 图床，顺带记下今天一路踩过的坑。
 cover: https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/封面-0元搭Hexo博客.webp
 swiper_index: 1
 top_group_index: 1
-ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管，全程零成本不用买服务器,从域名解析到安知鱼主题美化的全套步骤,今天踩过的坑都整理成了速查表，照着抄就能搭出一样的小站"
+ai: "Hexo 生成静态网页，GitHub 存源码，Cloudflare Workers 自动构建托管,从域名解析、安知鱼主题到 CloudFlare-ImgBed 图床的步骤,踩过的坑整理成了速查表，照着抄就能搭出一样的小站"
 ---
 
 这篇不是转载，是今天从零搭这个站的全过程记录：用了什么、怎么做的、哪儿卡住了。前半段跟着 CMLiussss 的 Hexo 教程（No.1 建站、No.2 安知鱼主题）走，后半段基本是自己摸索，把踩过的坑都记下来了，下次（或者你要搭的时候）照着抄就行 😄
@@ -157,7 +157,71 @@ search:
 7. **改了 `_config.anzhiyu.yml` 以后，开着的 hexo server 可能不重读配置**——直接看新生成的 public/index.html 或重启 server 再确认。
 8. **覆盖配置的规则**：`_config.anzhiyu.yml` 里的键优先于主题自带的那份；想把某键覆盖为空也要保留主键（比如 key 留空）；升级主题后对比新旧配置同步新增/改名的键。
 
-## 🧩 六、文章模板和两个小组件
+## 🖼️ 六、图床：配图放 CloudFlare-ImgBed
+
+博客有了图以后，直接塞进 GitHub 仓库会让仓库越来越胖，还拖慢构建。我又在**另一个 Cloudflare 账号**上搭了 [CloudFlare-ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)，图存在它的 R2 里，统一走 `https://image.kytx.top`，博客仓库只留图片链接。
+
+![图床上传链路：imgbed-upload.sh → ImgBed /upload → Cloudflare R2（cfr2/R2_env）→ image.kytx.top → 博客文章](https://image.kytx.top/file/520blog/0元搭Hexo博客-GitHub-Cloudflare-Workers全流程/图六-图床配置链路.webp)
+
+*图 6：一张图从本地到博客的路径——上传脚本、ImgBed 接口、R2、图床域名、Markdown 链接。*
+
+### 1. 另一个 CF 账号里准备 R2 和 ImgBed
+
+- 在另一个 Cloudflare 账号里建一个 R2 bucket，再建一个能读写这个 bucket 的 API 令牌。
+- 按 CloudFlare-ImgBed 仓库 README 把它部署到 Cloudflare Pages/Workers（或 Docker），给它绑一个自定义域名，比如 `image.kytx.top`。
+- 进 ImgBed 后台添加存储渠道：渠道选 R2（`cfr2`），渠道名填 `R2_env`，再填 R2 的 Account ID、Bucket、Access Key、Secret Key。
+- 在后台生成一个 API Token（要有上传和删除权限），记下来。图床地址和 token 存在本机 `~/.config/imgbed/{url,token}`，权限设 600，**别进仓库**。
+
+### 2. 上传接口和目录 / 命名
+
+上传接口是 `POST /upload`，目录、命名方式、返回格式都用查询参数控制：
+
+```bash
+curl -X POST "https://image.kytx.top/upload?uploadChannel=cfr2&channelName=R2_env&uploadFolder=520blog%2F<文章名>&uploadNameType=origin&returnFormat=full&responseFormat=object" \
+  -H "Authorization: Bearer $TOKEN" \
+  -F "file=@cover.webp"
+```
+
+- uploadFolder 是相对根目录的路径，我定的是 `520blog/<文章标题>/`，每篇文章一个目录。
+- uploadNameType 可选 origin（原名）、default（前缀_原名）、index（时间戳）、short（短链），这里用 origin。
+- 返回 JSON 里的 `src` 就是图片 URL，直接贴到 Markdown 和 front-matter 的 cover 里。
+
+博客图片统一这样命名：`图一-<意思>.webp`、`图二-<意思>.webp`，和正文的「图 N」对应；封面叫 `封面-<短标题>.webp`。
+
+### 3. 上传脚本
+
+每次手敲 curl 麻烦，我包了一个脚本，放在仓库外 `~/tools/imgbed-upload.sh`：
+
+```bash
+~/tools/imgbed-upload.sh cover.webp "0元搭Hexo博客-GitHub-Cloudflare-Workers全流程" "封面-0元搭Hexo博客"
+# 输出 https://image.kytx.top/file/520blog/.../封面-0元搭Hexo博客.webp
+```
+
+脚本会先把文章名和图片名里的空格、半角括号、冒号之类替换成 `-`——ImgBed 服务端也会自动替换目录名，不统一的话目录会对不上。
+
+### 4. 文章里怎么用
+
+front-matter 的 cover 和正文图片都写图床返回的 URL：
+
+```yaml
+cover: https://image.kytx.top/file/520blog/<文章名>/封面-<短标题>.webp
+```
+
+```markdown
+![图片说明](https://image.kytx.top/file/520blog/<文章名>/图一-<意思>.webp)
+
+*图 1：一句话解释。*
+```
+
+封面现在统一用 WebP（1200px 宽），正文图也用 WebP（1600px 宽）；同样画面从 250KB 左右降到 60–90KB，加载快一截。
+
+### 5. 图床的坑
+
+- **同名覆盖不生效**：图床走 CDN 缓存 30 天，本站 CF 令牌没有清理缓存权限。删了旧图再传同名文件，URL 还是旧图（HTTP 200，但内容还是旧的）。换图就换个新文件名，比如叫「图三-构建三件套-新.jpg」，再改文章链接；上传后比一下大小或 sha256。
+- **脚本别放进博客仓库的 scripts 目录**：Hexo 会把 scripts 目录下所有文件当 JS 加载，一个 shell 脚本就能让 hexo generate 报 Script load failed。放 ~/tools/ 最省心。
+- **后台的「智能设置」不是生图**：只是上传后给图片打标签（要配模型 Key 和部署环境变量 `AI_CONFIG_SECRET`）。真想生图还是走绘图 API，生成完再上传。
+
+## 🧩 七、文章模板和两个小组件
 
 `scaffolds/post.md` 可以做成完整 front-matter，`hexo new` 出来的文章就自带字段：
 
@@ -184,7 +248,7 @@ main_color:         # 文章主色（这版主题读的是 main_color，不是 b
 <div class="code-block" data-code="点击后复制的内容"><span class="prompt">$</span> 屏幕上显示的文字</div>
 ```
 
-## 🔍 七、踩坑速查表
+## 🔍 八、踩坑速查表
 
 | 症状 | 原因 / 解法 |
 | --- | --- |
@@ -197,12 +261,15 @@ main_color:         # 文章主色（这版主题读的是 main_color，不是 b
 | 搜索没结果 | 只开了主题的 `local_search`，没装 `hexo-generator-search` 也没写 `search:` 段 |
 | 本地预览正常、线上没更新 | Cloudflare 构建要等 1–2 分钟；还可能遇到缓存，访问时加个 `?t=随机数` |
 | 主题样式/脚本加载不出来 | 主题默认 CDN 在你这儿不通，把文件下到 `source/` 用本地路径 |
+| 图床上传后线上还是旧图 | 30 天缓存，同名重传不覆盖；换新文件名再改链接，上传后比 sha256 |
+| `Script load failed: scripts/imgbed-upload.sh` | Hexo 把 `scripts/` 下所有文件当 JS 加载；上传脚本放 `~/tools/` |
+| 图床「智能设置」报 AI_CONFIG_SECRET | 它只是给图片打标签，不是生图；先在部署环境配 ≥32 字符的密钥 |
 
-## 📌 八、现在的状态和下一步
+## 📌 九、现在的状态和下一步
 
-现在这个站：Hexo + 安知鱼主题，GitHub 存源码，Cloudflare 自动构建，`www.520blog.top` 走自定义域，裸域也能开；本地搜索、字数统计、AI 摘要、目录、版权声明、相关文章、粒子背景、点击爱心等已经开了；评论（Twikoo）和朋友圈页的后端还没搭，先留空。
+现在这个站：Hexo + 安知鱼主题，GitHub 存源码，Cloudflare 自动构建，`www.520blog.top` 走自定义域，裸域也能开；本地搜索、字数统计、AI 摘要、目录、版权声明、相关文章等已经开了；图床（CloudFlare-ImgBed + R2）也搭好了，配图统一走 `image.kytx.top`；评论（Twikoo）和朋友圈页的后端还没搭，先留空。
 
-以后再慢慢补：评论后端、自己的头像和文案、图床、换封面图。
+以后再慢慢补：评论后端、自己的头像和文案、换封面图。
 
 ## 🔗 参考
 
