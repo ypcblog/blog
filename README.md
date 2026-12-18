@@ -140,3 +140,11 @@ hexo new page about          # 生成 source/about/index.md
 ## 文章内项目标签筛选（2026-12-18）
 
 `source/js/project-tags.js` 已全局注入（`_config.anzhiyu.yml` 的 `inject.bottom`）。文章里的表格只要表头含「对比竞品」、第 3 列是标签链接 `[标签](#tag-xxx)`，点击标签就会弹出筛选层列出全部同标签项目（纯前端 DOM 统计，无需后端）。样式在 `source/css/custom.css` 的 `.ptag-*`（`?v=20261218b`）；标签词表要跨项目复用，否则点开只有一个项目。
+
+## 性能（2026-12-18）
+
+- 主题第三方脚本本地化：`CDN.third_party_provider: local`，文件在 `source/pluginsSrc/`（按 `themes/anzhiyu/plugins.yml` 的 name/file 下载），`_config.yml` 的 `skip_render` 含 `pluginsSrc/**`；硬编码的 `qrcode.min.js` 也改本地。
+- 关掉了宇宙粒子、点击爱心、canvas 线条、pace 预加载、天气小部件、控制台彩蛋、音乐注入等不用的主题特效（`_config.anzhiyu.yml` 对应 enable=false；`reward.QR_code` 要在 root + theme `_config.yml` 都清空）。
+- `source/_headers` + `scripts/copy-headers.js` 给静态资源加长缓存（`pluginsSrc` 30 天 immutable、`js/css` 1 天、`libs/img` 7 天）；Cloudflare Workers 静态资源原生支持。
+- 封面/图一换 WebP（1200/1600 宽，q82），首页封面合计从 ~1.2MB 降到 ~380KB。以后新图直接出 WebP 上传，文件名不要和旧图同名（图床 30 天缓存不覆盖）。
+- 文章项目表 Star 排序；Hermes cron `44ab065415ed`（每周一 06:00，`~/.hermes/scripts/update_project_stars.py`，无变化静默）自动核对 75 个项目的 Star，变了就重排并 push。
