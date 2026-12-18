@@ -185,7 +185,7 @@ class H(BaseHTTPRequestHandler):
 - **服务状态**：关键进程是否存活
 - **多机管理**：通过 SSH 把另一台 VPS 的状态也接进来一起看
 
-![运维大屏示意：毛玻璃卡片、CPU/内存/磁盘环形图、服务状态、多机管理、密码保护](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图二-运维大屏-说明图版.webp)
+![运维大屏示意：毛玻璃卡片、CPU/内存/磁盘环形图、服务状态、多机管理、密码保护](https://image.kytx.top/file/520blog/Cloudflare-Tunnel实战-无公网IP内网穿透与运维大屏/图二-运维大屏-说明图版-v2.webp)
 
 *图 2：大屏效果示意（非实际截图）——毛玻璃卡片、资源环形图、服务状态和多机列表。*
 
