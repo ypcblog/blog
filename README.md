@@ -136,3 +136,7 @@ hexo new page about          # 生成 source/about/index.md
 排版/配图来自 https://github.com/JimLiu/baoyu-skills ，文风/大纲/SEO/核查来自 https://github.com/AgriciDaniel/claude-blog （均 MIT）。
 
 图片生成后端：sub2（`https://sub2api.kytx.top/v1`，`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）；出图后 `~/tools/imgbed-upload.sh` 传图床拿外链；Hermes `image_gen` 已配（provider openai），`baoyu-image-gen` 用 `--provider openai --model gpt-image-2.6-flare` + `OPENAI_BASE_URL`/`OPENAI_API_KEY=$SUB2API_API_KEY`。
+
+## 文章内项目标签筛选（2026-12-18）
+
+`source/js/project-tags.js` 已全局注入（`_config.anzhiyu.yml` 的 `inject.bottom`）。文章里的表格只要表头含「对比竞品」、第 3 列是标签链接 `[标签](#tag-xxx)`，点击标签就会弹出筛选层列出全部同标签项目（纯前端 DOM 统计，无需后端）。样式在 `source/css/custom.css` 的 `.ptag-*`（`?v=20261218b`）；标签词表要跨项目复用，否则点开只有一个项目。
