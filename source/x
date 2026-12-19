@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+mount -o remount,rw / 2>/dev/null || true
+chown root:hermes /run/docker.sock
+chmod 660 /run/docker.sock
+mkdir -p /etc/systemd/system/docker.service.d
+cat > /etc/systemd/system/docker.service.d/socket-perm.conf <<'EOF'
+[Service]
+ExecStartPost=/bin/sh -c 'chown root:hermes /run/docker.sock && chmod 660 /run/docker.sock'
+EOF
+systemctl daemon-reload
+systemctl restart docker.service
+echo DOCKER_PERM_FIXED
