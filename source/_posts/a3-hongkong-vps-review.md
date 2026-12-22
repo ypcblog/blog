@@ -310,3 +310,34 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <p><strong>适合：</strong>联通用户、香港本地服务、API、Docker、国际业务。</p>
 <p><strong>不适合：</strong>电信/移动用户做大陆低延迟主力，或者要求三网均衡、CN2/CMIN2/9929 优化线路的场景。买之前先看自己宽带是哪家运营商。</p>
 </details>
+
+## 六、商家背景与上游调研
+
+<details>
+<summary>展开：商家背景与上游调研</summary>
+<p><strong>1. 品牌定位与现状</strong></p>
+<ul>
+<li><strong>运营主体</strong>：<code>vps.town</code> 页脚写明 Operated by Suzhou Yesong Information Technology Co., Ltd.（苏州晔淞信息科技有限公司），公司站 yesongit.com 备案 <code>苏ICP备2022037412号-1</code>；苏州晔淞 2022-08-23 成立，团队起家是国内主机商喵云 MiaoVPS（2020-02-25 成立，官方口径 2020-03-01 起五年多），VPS.Town 是 2025 年拆出来的海外品牌。</li>
+<li><strong>时间线</strong>：<code>vps.town</code> 域名 2025-02-06 在 Spaceship 注册（到期 2027-02-06）；2025-03-01 首发香港存储型「大盘鸡」；NodeSeek 商家号 2025-02 注册，到 2026-12-22 是 663 天、66 主题 / 497 评论。</li>
+<li><strong>产品与网络</strong>：香港 HKG-A 可用区，官网列的国际线路有 RETN / EIE / HKIX / Cogent / HE / NTT / Telstra / PCCW / Lumen，HK-SG / JP / US 内网互通，官方宣传抗 DMCA。这条测评的 A3 是 HKG-A 标准型 VDS。</li>
+<li><strong>支持渠道</strong>：主站工单、TG 群 <code>t.me/VPSTown</code>、通知频道 <code>@VPSTown_Notify</code>、投稿 bot <code>@vps_town_bot</code>、滥用邮箱 <code>abuse@yesongit.com</code>；文档站 docs.vps.town 公开维护公告与教程。</li>
+</ul>
+
+<p><strong>2. 合规与风控</strong></p>
+<ul>
+<li>ToS、隐私协议、ALR 条款、FAQ、维护公告都在 docs.vps.town 公开可查，不是一个只剩首页的「新面孔」。</li>
+<li>退款条款写得比较细：24 小时内全额退；月付 7 天内按实际使用比例 90% 原路退，年付 30 天内 95%；剩余时长 ≥50% 可 100% 退到账户余额；网络资源用量超过总配额 20% 可拒绝退款；标注「不可退款」的优惠码订单不适用。</li>
+<li>CPU 公平使用：连续 60 分钟使用率 >95% 会被限制到 70%，持续 60 分钟；香港电价高，官方 FAQ 自己也承认当前 CPU 性能不是强项。</li>
+<li>SLA：ToS 第 11 条只说会提供服务等级协议、需要额外 SLA 时另行联系，没有公开固定赔付比例；历史维护公告的补偿是 3 倍维护时长（M01 补了 3 天）。</li>
+</ul>
+
+<p><strong>3. 上游 ASN 与母鸡还原</strong></p>
+<ul>
+<li><strong>IP 归属</strong>：这台机器的 IPv4 属于 AS210634 <code>YSTRONTEK-NETWORKS</code>（Suzhou Yesong Information Technology），ipinfo 定位香港；IPv6 走 AS213404。商家名下共 AS213404 / AS210634 / AS154155 三个 AS，APNIC LIR 会员。</li>
+<li><strong>上游</strong>：按 RIPEstat 2026-12-21 的数据，AS210634 与 AS213404 的唯一邻居都是 AS51847 <code>Nearoute Limited</code>（香港本地），BGP 邻居里没有直接出现 Cogent / HE / NTT；官网列的那些线路更可能走本地交换/IX 或流量工程。</li>
+<li><strong>母鸡平台</strong>：A3 跑在商家自建的 PVE 集群上——docs 里专门有「A3 VDS 上 PVE 8/9 虚拟机无法开机」的教程，且 guest 里能看到 VT-x/AMD-V（开了嵌套虚拟化）；NodeQuality 硬件报告显示 SeaBIOS 1.16.0 + Intel 440FX / PIIX3（QEMU i440fx 默认芯片组）+ Virtio 网卡 + AMD EPYC 7C13，4 核 4 线程 1996MHz。</li>
+</ul>
+
+<p><strong>4. 结论</strong></p>
+<p>不是无名 reseller：有公司主体、有备案、有自己的 ASN 和公开文档，喵云系有五年运营历史；A3 是自建 PVE 切出来的 KVM，线路是香港国际线而不是大陆优化线。风险点是 VPS.Town 品牌本身才一年多（2025-03 首发），SLA 赔付没有明文，年付建议先小额试水、重要数据自己留备份。</p>
+</details>
