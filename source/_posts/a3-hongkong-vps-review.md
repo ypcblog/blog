@@ -1,7 +1,7 @@
 ---
 title: VPS.Town HKG-A3 实测：4 核 EPYC，磁盘能打但三网偏科
 date: 2026-12-22 09:45:00
-updated: 2026-12-22 11:10:00
+updated: 2026-12-22 11:30:00
 tags: [香港VPS, VPS测评, EPYC, VPS.Town, 网络测试]
 categories: [VPS测评]
 keywords: VPS.Town, HKG-A3, VDS.4H8G.标准型.HKG-A3, EPYC 7C13, 香港服务器测评, TcpQuality, NodeQuality
@@ -24,8 +24,10 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 - **适合**：联通用户、香港本地服务、API、国际业务；**不适合**：电信/移动用户做低延迟主力，或者冲着“三网优化/CN2/CMIN2”来的人。
 - **没覆盖**：晚高峰、IPv6 回程、NodeQuality 的 NetQuality/回程段。
 
+## 一、测试信息与套餐
+
 <details>
-<summary>一、测试信息与套餐</summary>
+<summary>展开：测试信息与套餐</summary>
 <table>
 <tr><th>项目</th><th>实测信息</th></tr>
 <tr><td>商家 / 机房</td><td>VPS.Town · HKG-A3（香港）</td></tr>
@@ -39,8 +41,11 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </table>
 </details>
 
+## 二、系统、CPU、内存与磁盘 I/O
+
 <details>
-<summary>二、系统、CPU 与虚拟化</summary>
+<summary>展开：系统、CPU、内存与磁盘 I/O</summary>
+<p><strong>系统、CPU 与虚拟化</strong></p>
 <table>
 <tr><th>项目</th><th>实测</th></tr>
 <tr><td>CPU</td><td>AMD EPYC 7C13 64-Core Processor，4 vCPU</td></tr>
@@ -51,10 +56,8 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <tr><td>拥塞控制</td><td><code>bbr</code></td></tr>
 <tr><td>负载 / Steal</td><td>load 0.22–0.54，vmstat 采样 <code>st=0</code></td></tr>
 </table>
-</details>
 
-<details>
-<summary>三、CPU、内存与加密性能</summary>
+<p><strong>CPU、内存与加密性能</strong></p>
 <table>
 <tr><th>测试</th><th>结果</th></tr>
 <tr><td>Sysbench CPU（单线程）</td><td>本机 3124 events/s；NodeQuality 单核 3102 / 多核 11912</td></tr>
@@ -65,10 +68,8 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <tr><td>OpenSSL ChaCha20-Poly1305（16KB）</td><td>约 2,001.6 MB/s</td></tr>
 </table>
 <p>CPU 有 AES-NI，AES-GCM 实测明显快于 ChaCha20；不需要为了加密性能特意切 ChaCha20。4 核 EPYC 7C13 的单核和内存带宽对香港轻量业务、API、Docker 够用。</p>
-</details>
 
-<details>
-<summary>四、磁盘 I/O</summary>
+<p><strong>磁盘 I/O</strong></p>
 <table>
 <tr><th>测试</th><th>读</th><th>写</th></tr>
 <tr><td>本机 fio 4K 随机混合（50/50）</td><td>4017 IOPS / 15.7MiB/s</td><td>4024 IOPS / 15.7MiB/s</td></tr>
@@ -79,10 +80,16 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <tr><td>NodeQuality FIO 1M Q8</td><td>1553MB/s / 1.6k IOPS</td><td>2639MB/s / 2.6k IOPS</td></tr>
 </table>
 <p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4k–17k IOPS、1M 能到 1.6–2.6GB/s，实际不是机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题。建站、Docker、小数据库都可以。</p>
+
+<p><strong>NodeQuality 硬件与 IP 质量完整报告：</strong></p>
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png" alt="NodeQuality 硬件与 IP 质量报告" style="max-width:100%;height:auto;"></p>
+<p>NodeQuality 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code></p>
 </details>
 
+## 三、网络线路与三网实测
+
 <details>
-<summary>五、网络线路与三网实测</summary>
+<summary>展开：网络线路与三网实测</summary>
 <table>
 <tr><th>目标</th><th>结果</th></tr>
 <tr><td>ping 1.1.1.1</td><td>avg 0.809ms，0% loss</td></tr>
@@ -101,10 +108,20 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <tr><td>移动</td><td>31 个省全部 failed（-1ms / 100%），当前 IPv4 回程基本不可用</td></tr>
 </table>
 <p>mtr 的 IPv4 路径里，访问 www.189.cn 经过 AS51847 → NTT（AS2914，新加坡节点）→ AS4134（202.97.66.30，约 130ms）→ 36.99.250.116（约 156ms）；结论是：<strong>联通方向能看，电信/移动不是优化线路。</strong></p>
+
+<p><strong>TcpQuality IPv4 回程：</strong></p>
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图二-TcpQuality-IPv4回程.png" alt="TcpQuality IPv4 回程" style="max-width:100%;height:auto;"></p>
+
+<p><strong>TcpQuality IPv4 大包回程 / UDP 回程：</strong></p>
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图三-TcpQuality-IPv4大包回程.png" alt="TcpQuality IPv4 大包回程" style="max-width:100%;height:auto;"></p>
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图四-TcpQuality-UDP回程.png" alt="TcpQuality UDP 回程" style="max-width:100%;height:auto;"></p>
+<p>TcpQuality 报告：<code>https://tcpquality.ibsgss.uk/r/51RwVskg0U</code></p>
 </details>
 
+## 四、IP 质量、解锁与端口
+
 <details>
-<summary>六、IP 质量、解锁与端口</summary>
+<summary>展开：IP 质量、解锁与端口</summary>
 <ul>
 <li>IPv4：154.19.43.*，香港，AS210634 Suzhou Yesong Information Technology；IP 类型为广播 IP。</li>
 <li>IPv6：2a14:67c1:a040:1::e74，ipwho.is 显示香港，AS213404 YesongIT-HKG-A。</li>
@@ -114,8 +131,10 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </ul>
 </details>
 
+## 五、评分与适合谁
+
 <details>
-<summary>七、评分与适合谁</summary>
+<summary>展开：评分与适合谁</summary>
 <table>
 <tr><th>维度</th><th>分数</th><th>依据</th></tr>
 <tr><td>CPU / 加密</td><td>4.5 / 5</td><td>EPYC 7C13 四核，Sysbench 单核 3102，GB5 单核 884，AES-NI 正常</td></tr>
@@ -129,47 +148,4 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </table>
 <p><strong>适合：</strong>联通用户、香港本地服务、API、Docker、国际业务。</p>
 <p><strong>不适合：</strong>电信/移动用户做大陆低延迟主力，或者要求三网均衡、CN2/CMIN2/9929 优化线路的场景。买之前先看自己宽带是哪家运营商。</p>
-</details>
-
-<details>
-<summary>八、测试方法与复现命令</summary>
-<pre><code># 基础信息
-lscpu; free -m; swapon --show; lsblk -d -o NAME,SIZE,ROTA,MODEL,TRAN
-cat /proc/sys/net/ipv4/tcp_congestion_control
-
-# CPU / 内存 / 加密
-sysbench cpu --threads=1 --time=10 run
-sysbench memory --threads=1 --memory-block-size=1M --memory-total-size=10G --time=5 run
-openssl speed -evp aes-128-gcm -seconds 3
-openssl speed -evp chacha20-poly1305 -seconds 3
-
-# 磁盘（限时，文件已删除）
-fio --name=rand4k --filename=/var/tmp/fio.bin --size=512M --rw=randrw --rwmixread=50 --bs=4k --iodepth=16 --numjobs=1 --runtime=8 --time_based --group_reporting
-
-# NodeQuality：跳过 BGP/回程段（y/y/n/n）
-printf "y\ny\nn\nn\n" | TERM=xterm bash /tmp/nodequality.sh -4
-# TcpQuality
-TERM=xterm bash /tmp/tcpquality.sh -v4
-
-# 网络
-ping -4 -c 10 1.1.1.1
-mtr -4 -rwz -c 5 -m 16 www.189.cn
-curl -o /dev/null -w '%{speed_download} B/s\n' 'https://speed.cloudflare.com/__down?bytes=50000000'</code></pre>
-<p>原始输出在测试机 <code>/root/vps-test/</code>；NodeQuality 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code>；TcpQuality 报告：<code>https://tcpquality.ibsgss.uk/r/51RwVskg0U</code>。</p>
-</details>
-
-<details>
-<summary>九、NodeQuality / TcpQuality 结果图</summary>
-
-<p><strong>NodeQuality 硬件 + IP 质量完整报告：</strong></p>
-<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png" alt="NodeQuality 硬件与 IP 质量报告" style="max-width:100%;height:auto;"></p>
-
-<p><strong>TcpQuality IPv4 回程：</strong></p>
-<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图二-TcpQuality-IPv4回程.png" alt="TcpQuality IPv4 回程" style="max-width:100%;height:auto;"></p>
-
-<p><strong>TcpQuality IPv4 大包回程 / UDP 回程：</strong></p>
-<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图三-TcpQuality-IPv4大包回程.png" alt="TcpQuality IPv4 大包回程" style="max-width:100%;height:auto;"></p>
-
-<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图四-TcpQuality-UDP回程.png" alt="TcpQuality UDP 回程" style="max-width:100%;height:auto;"></p>
-
 </details>
