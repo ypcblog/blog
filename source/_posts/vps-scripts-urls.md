@@ -2,7 +2,7 @@
 title: "VPS 常用脚本及网址"
 date: 2026-12-17 22:22:00
 tags: [脚本, 工具, IP检测, BBR]
-categories: [VPS]
+categories: [开源精选]
 keywords: VPS 常用命令, 3X-ui, sing-box, warp, 流媒体检测, 融合怪, IP 纯净度, ufw, BBR
 description: VPS 开箱速查：初始化装包、BBR、3X-ui / sing-box 一键脚本，流媒体与延迟检测，warp 和 IP 纯净度检测站；附五模块速查表和容易错的地方。
 cover: https://image.kytx.top/file/520blog/VPS常用脚本及网址/封面-VPS常用脚本-贴纸版.webp
