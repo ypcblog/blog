@@ -11,9 +11,24 @@ toc: true
 ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随机约 4–6 千 IOPS，年付 424 元；TcpQuality 显示联通回程很好，但电信 163 多数省份重传 28–52%，移动 31 省全部 failed，不是三网均衡线路"
 ---
 
-这台 A3 是 VPS.Town 的 HKG-A3，套餐为 VDS.4H8G.标准型.HKG-A3：4 核 EPYC 7C13、12GB 内存（8G 免费升杯）、240GB 磁盘、3Gbps 共享带宽、4TB 月流量（双向计费），**年付 424 元，无优惠码**（约 35.3 元/月）。测试时间是 2026-12-22 上午 09:03–10:59 CST，属于闲时，**没有覆盖晚高峰 20:00–23:00**。
+本次测评机器为 **VPS.Town HKG-A3**（香港），套餐为 VDS.4H8G.标准型.HKG-A3。
 
-这轮测试补跑了 **NodeQuality** 和 **TcpQuality**；NodeQuality 里跳过 BGP/回程段（bgp.tools 对脚本 UA 有验证码限制，nexttrace 并发重试会卡很久），线路部分交给 TcpQuality。测试 IP 已打码为 `154.19.43.*`。
+<table class="vps-plan">
+<tr><th>项目</th><th>VDS.4H8G.标准型.HKG-A3</th></tr>
+<tr><td>CPU</td><td>4 核 AMD EPYC 7C13</td></tr>
+<tr><td>内存</td><td>12 GB RAM（8G 免费升杯）</td></tr>
+<tr><td>硬盘</td><td>240 GB SSD</td></tr>
+<tr><td>带宽</td><td>3 Gbps（共享）</td></tr>
+<tr><td>流量</td><td>4TB(双向)/月</td></tr>
+<tr><td>IPv4</td><td>1</td></tr>
+<tr><td>IPv6</td><td>1</td></tr>
+<tr><td>价格</td><td>424 元/年（约 35.3 元/月）</td></tr>
+<tr><td>AFF 购买</td><td></td></tr>
+<tr><td>直接购买</td><td><a href="https://vps.town/cart?fid=3&amp;gid=3" target="_blank" rel="noopener">vps.town</a></td></tr>
+<tr><td>优惠码</td><td>无</td></tr>
+</table>
+
+测试时间是 2026-12-22 上午 09:03–10:59 CST，属于闲时，**没有覆盖晚高峰 20:00–23:00**。这轮测试补跑了 NodeQuality 和 TcpQuality；NodeQuality 里跳过 BGP/回程段（bgp.tools 对脚本 UA 有验证码限制，nexttrace 并发重试会卡很久），线路部分交给 TcpQuality。测试 IP 已打码为 `154.19.43.*`。
 
 ## 先说结论
 
@@ -24,20 +39,16 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 - **适合**：联通用户、香港本地服务、API、国际业务；**不适合**：电信/移动用户做低延迟主力，或者冲着“三网优化/CN2/CMIN2”来的人。
 - **没覆盖**：晚高峰、IPv6 回程、NodeQuality 的 NetQuality/回程段。
 
-## 一、测试信息与套餐
+## 一、测试信息
 
 <details>
-<summary>展开：测试信息与套餐</summary>
+<summary>展开：测试信息</summary>
 <table>
 <tr><th>项目</th><th>实测信息</th></tr>
-<tr><td>商家 / 机房</td><td>VPS.Town · HKG-A3（香港）</td></tr>
-<tr><td>套餐</td><td>VDS.4H8G.标准型.HKG-A3</td></tr>
-<tr><td>配置</td><td>4 vCPU AMD EPYC 7C13、12GB RAM（8G 免费升杯）、240GB 磁盘、3Gbps 共享、4TB/月双向流量</td></tr>
-<tr><td>价格 / 优惠码</td><td>年付 424 元（约 35.3 元/月）；无优惠码</td></tr>
-<tr><td>测试时间</td><td>2026-12-22 09:03–10:59 CST（闲时）</td></tr>
 <tr><td>系统</td><td>Debian GNU/Linux 13 (trixie)，内核 6.12.38+deb13-cloud-amd64；KVM</td></tr>
 <tr><td>网络</td><td>IPv4 + IPv6，BBR 已开启</td></tr>
-<tr><td>未覆盖</td><td>晚高峰 20:00–23:00、IPv6 回程</td></tr>
+<tr><td>测试脚本</td><td>NodeQuality（硬件 + IP）、TcpQuality（IPv4）</td></tr>
+<tr><td>未覆盖</td><td>晚高峰 20:00–23:00、IPv6 回程、NodeQuality 的 BGP/回程段</td></tr>
 </table>
 </details>
 
@@ -98,7 +109,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 .tq-report table.tq-table.tq-udp{width:85% !important;table-layout:fixed;margin:0 auto !important;}
 .tq-report .tq-table.tq-udp th,.tq-report .tq-table.tq-udp td{padding:2px 8px !important;text-align:center !important;}
 .tq-report .tq-table.tq-udp th:nth-child(n+2),.tq-report .tq-table.tq-udp td:nth-child(n+2){text-align:center !important;}
-.tq-report .tq-table th{color:#75b8a6 !important;font-weight:400 !important;text-align:right;padding:1px 5px !important;border:0 !important;background:transparent !important;white-space:nowrap;}
+.tq-report .tq-table th{color:#75b8a6 !important;font-weight:700 !important;text-align:right;padding:1px 5px !important;border:0 !important;background:transparent !important;white-space:nowrap;}
 .tq-report .tq-table td{text-align:right;padding:1px 5px !important;border:0 !important;background:transparent !important;white-space:nowrap;color:#d8d2b8;}
 .tq-report .tq-table th:first-child,.tq-report .tq-table td:first-child{text-align:left;}
 .tq-report table.tq-table:not(.tq-udp) th:nth-child(3),.tq-report table.tq-table:not(.tq-udp) th:nth-child(7),.tq-report table.tq-table:not(.tq-udp) th:nth-child(11),.tq-report table.tq-table:not(.tq-udp) td:nth-child(3),.tq-report table.tq-table:not(.tq-udp) td:nth-child(7),.tq-report table.tq-table:not(.tq-udp) td:nth-child(11){text-align:center !important;}
