@@ -1,11 +1,12 @@
 ---
 title: 艾云德国9929实测：200港币年付，三网到底稳不稳？
 date: 2026-12-22 20:50:00
-updated: 2026-12-22 22:35:00
+updated: 2026-12-22 22:38:00
 tags: [德国VPS, VPS测评, 9929, NodeQuality, TcpQuality]
 categories: [VPS测评]
 keywords: 艾云, 破云, BreaCloud, 法兰克福VPS, DE9929, 9929, VPS测评, TcpQuality, NodeQuality
 description: 艾云 BreaCloud 法兰克福 DE9929 实测：1 核 2G、20G、750G/月，HK$200 年付。联通和移动回程更完整，上海电信走 163 并出现晚高峰丢包。
+cover: https://image.kytx.top/file/520blog/艾云德国9929实测/封面-艾云德国9929-贴纸版.webp
 toc: true
 ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20G、750G/月；联通和移动回程更完整，上海电信走 163 并有晚高峰丢包,这是一台便宜的 9929 线路机，不是三网无差别精品出口"
 ---
