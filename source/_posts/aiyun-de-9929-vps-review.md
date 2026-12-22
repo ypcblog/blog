@@ -41,7 +41,9 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 
 ## 二、系统、CPU、内存与磁盘 I/O
 
-<details><summary>展开：系统、CPU、内存与磁盘 I/O</summary><p><strong>系统、CPU 与虚拟化</strong></p><table><tr><th>项目</th><th>实测</th></tr><tr><td>CPU</td><td>Intel Xeon Gold 6138 @ 2.00GHz，1 vCPU / 1 线程</td></tr><tr><td>指令集</td><td>AES-NI、AVX2、SSE4.1/4.2 可见</td></tr><tr><td>内存 / Swap</td><td>1965 MiB / 2947 MiB Swap</td></tr><tr><td>磁盘</td><td>20GB；ROTA=1 只作虚拟盘旁证，不能单独判定机械盘</td></tr><tr><td>拥塞控制</td><td><code>bbr</code> + <code>fq</code></td></tr><tr><td>Steal</td><td>基线采样为 0%</td></tr></table><p><strong>CPU、内存与加密性能</strong></p><table><tr><th>测试</th><th>结果</th></tr><tr><td>Sysbench CPU</td><td>742.90 events/s</td></tr><tr><td>Geekbench 5</td><td><a href="https://browser.geekbench.com/v5/cpu/24933033">单核 471 / 多核 472</a></td></tr><tr><td>OpenSSL</td><td>AES-128-GCM 2509.9 MB/s；ChaCha20-Poly1305 1526.7 MB/s</td></tr><tr><td>NodeQuality 内存</td><td>读取 17738.8 MB/s，写入 13654.7 MB/s，延迟 329ns</td></tr></table><p><strong>磁盘 I/O</strong></p><table><tr><th>测试</th><th>读</th><th>写</th><th>合计 IOPS</th></tr><tr><td>fio 4K 随机混合</td><td>75.30 MB/s</td><td>75.38 MB/s</td><td>36,786</td></tr><tr><td>fio 64K 随机混合</td><td>713.69 MB/s</td><td>711.64 MB/s</td><td>21,749</td></tr><tr><td>fio 1M 随机混合</td><td>1386.36 MB/s</td><td>1384.39 MB/s</td><td>2,642</td></tr><tr><td>dd 512MiB 直接 I/O</td><td colspan="3">写 2.0 GB/s，读 3.3 GB/s</td></tr></table><p>磁盘短测不错，但 1 核 CPU 很弱：建站、Docker、小数据库没问题，不适合编译或重型数据库。</p><p><strong>NodeQuality 硬件质量体检报告（原报告内容）</strong></p><p><strong>测试时间：</strong>2026-12-22 20:01:25 CST</p><style>
+<details><summary>展开：系统、CPU、内存与磁盘 I/O</summary><p><strong>系统、CPU 与虚拟化</strong></p><table><tr><th>项目</th><th>实测</th></tr><tr><td>CPU</td><td>Intel Xeon Gold 6138 @ 2.00GHz，1 vCPU / 1 线程</td></tr><tr><td>指令集</td><td>AES-NI、AVX2、SSE4.1/4.2 可见</td></tr><tr><td>内存 / Swap</td><td>1965 MiB / 2947 MiB Swap</td></tr><tr><td>磁盘</td><td>20GB；ROTA=1 只作虚拟盘旁证，不能单独判定机械盘</td></tr><tr><td>拥塞控制</td><td><code>bbr</code> + <code>fq</code></td></tr><tr><td>Steal</td><td>基线采样为 0%</td></tr></table><p><strong>CPU、内存与加密性能</strong></p><table><tr><th>测试</th><th>结果</th></tr><tr><td>Sysbench CPU</td><td>742.90 events/s</td></tr><tr><td>Geekbench 5</td><td><a href="https://browser.geekbench.com/v5/cpu/24933033">单核 471 / 多核 472</a></td></tr><tr><td>OpenSSL</td><td>AES-128-GCM 2509.9 MB/s；ChaCha20-Poly1305 1526.7 MB/s</td></tr><tr><td>NodeQuality 内存</td><td>读取 17738.8 MB/s，写入 13654.7 MB/s，延迟 329ns</td></tr></table><p><strong>磁盘 I/O</strong></p><table><tr><th>测试</th><th>读</th><th>写</th><th>合计 IOPS</th></tr><tr><td>fio 4K 随机混合</td><td>75.30 MB/s</td><td>75.38 MB/s</td><td>36,786</td></tr><tr><td>fio 64K 随机混合</td><td>713.69 MB/s</td><td>711.64 MB/s</td><td>21,749</td></tr><tr><td>fio 1M 随机混合</td><td>1386.36 MB/s</td><td>1384.39 MB/s</td><td>2,642</td></tr><tr><td>dd 512MiB 直接 I/O</td><td colspan="3">写 2.0 GB/s，读 3.3 GB/s</td></tr></table><p>磁盘短测不错，但 1 核 CPU 很弱：建站、Docker、小数据库没问题，不适合编译或重型数据库。</p><p><strong>NodeQuality 硬件质量体检报告（原报告内容）</strong></p><p><strong>测试时间：</strong>2026-12-22 20:01:25 CST</p>
+
+<style>
 .nq-report{margin:16px auto;padding:16px 18px;background:#1b1b2b;border:1px solid #2a2a40;border-radius:10px;overflow-x:auto;width:fit-content;max-width:100%;box-sizing:border-box;}
 .nq-report pre{margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;color:#c0caf5 !important;font-family:"DejaVu Sans Mono","SFMono-Regular",Consolas,monospace !important;font-size:13px !important;line-height:1.38 !important;white-space:pre !important;overflow:visible !important;box-shadow:none !important;min-height:0 !important;text-align:left !important;}
 .nq-report code{background:transparent !important;padding:0 !important;color:inherit !important;border:0 !important;}
@@ -65,7 +67,9 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 .tq-report table.tq-table:not(.tq-udp) th:nth-child(4),.tq-report table.tq-table:not(.tq-udp) th:nth-child(8),.tq-report table.tq-table:not(.tq-udp) th:nth-child(12),.tq-report table.tq-table:not(.tq-udp) td:nth-child(4),.tq-report table.tq-table:not(.tq-udp) td:nth-child(8),.tq-report table.tq-table:not(.tq-udp) td:nth-child(12){text-align:center !important;padding-left:0 !important;padding-right:0 !important;}
 .tq-report table.tq-table:not(.tq-udp) th:nth-child(5),.tq-report table.tq-table:not(.tq-udp) th:nth-child(9),.tq-report table.tq-table:not(.tq-udp) td:nth-child(5),.tq-report table.tq-table:not(.tq-udp) td:nth-child(9){padding-left:2px !important;padding-right:22px !important;text-align:center !important;}
 .tq-report .green{color:#87d88d !important;}.tq-report .yellow{color:#d8b96f !important;}.tq-report .red{color:#dc646d !important;}.tq-report .dim{color:#d8d2b8 !important;}.tq-report .cyan{color:#75b8a6 !important;}.tq-report .sep{color:#8d887b !important;}
-</style><div class="nq-report"><pre>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+</style>
+
+<div class="nq-report"><pre>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                           <span style="font-weight:700">硬件质量体检报告：</span><span style="color:#7dcfff;font-weight:700">82.139.*.*</span>
                     <span style="text-decoration:underline">https://github.com/xykt/HardwareQuality</span>
                     bash &lt;(curl -sL https://Check.Place) -H
@@ -113,7 +117,9 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 <span style="color:#7dcfff">排名：    </span><span style="color:#9ece6a;font-weight:700">  1.1%          1.6%           N/A          2.2%          7.7%   </span>
 ================================================================================
 <span style="font-style:italic">今日硬件检测量：644；总检测量：275893。感谢使用xy系列脚本！ </span>
-<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/hardware/2Y6MG1LSW.svg</span></pre></div><p><a href="https://nodequality.com/r/NtO63m3lBDUcLrKllbZkaQbX41wJKiDG">NodeQuality 原始报告</a></p></details>
+<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/hardware/2Y6MG1LSW.svg</span></pre></div>
+
+<p><a href="https://nodequality.com/r/NtO63m3lBDUcLrKllbZkaQbX41wJKiDG">NodeQuality 原始报告</a></p></details>
 
 ## 三、网络线路与三网实测
 
@@ -157,7 +163,8 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 
 ## 四、IP 质量、解锁与端口
 
-<details><summary>展开：IP 质量、解锁与端口</summary><ul><li>IPv4：AS152672 Aiyun (HK) Network；IPv6：AS197213 91TELECOM LTD。双栈均定位法兰克福，但 ASN 不同。</li><li>IPv4 为德国机房 IP；IP2Location 3、Scamalytics 0、ipapi 0.00%、AbuseIPDB 0，423 项有效记录中黑名单 0。</li><li>ChatGPT、YouTube、TikTok、Amazon Prime Video 通过；Netflix 仅自制，Disney+ 和 Reddit 未通过。Claude、Gemini、Grok 未测。</li><li>本机到 Gmail、QQ、163 的 TCP 25 握手成功；这只说明端口可连接，不代表邮件一定能正常投递。</li></ul><p><strong>NodeQuality IP 质量体检报告（原报告内容）</strong></p><p><strong>测试时间：</strong>2026-12-22 20:06:29 CST</p><div class="nq-report"><pre>########################################################################
+<details><summary>展开：IP 质量、解锁与端口</summary><ul><li>IPv4：AS152672 Aiyun (HK) Network；IPv6：AS197213 91TELECOM LTD。双栈均定位法兰克福，但 ASN 不同。</li><li>IPv4 为德国机房 IP；IP2Location 3、Scamalytics 0、ipapi 0.00%、AbuseIPDB 0，423 项有效记录中黑名单 0。</li><li>ChatGPT、YouTube、TikTok、Amazon Prime Video 通过；Netflix 仅自制，Disney+ 和 Reddit 未通过。Claude、Gemini、Grok 未测。</li><li>本机到 Gmail、QQ、163 的 TCP 25 握手成功；这只说明端口可连接，不代表邮件一定能正常投递。</li></ul><p><strong>NodeQuality IP 质量体检报告（原报告内容）</strong></p><p><strong>测试时间：</strong>2026-12-22 20:06:29 CST</p>
+<div class="nq-report"><pre>########################################################################
                        <span style="font-weight:700">IP质量体检报告：</span><span style="color:#7dcfff;font-weight:700">82.139.*.*</span>
                    <span style="text-decoration:underline">https://github.com/xykt/IPQuality</span>
                 bash &lt;(curl -sL https://Check.Place) -I
@@ -203,7 +210,9 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 <span style="color:#7dcfff">IP地址黑名单数据库：  </span><span style="color:#7dcfff">有效 </span><span style="color:#7dcfff;font-weight:700">423   </span><span style="color:#9ece6a">正常 </span><span style="color:#9ece6a;font-weight:700">421   </span><span style="color:#e0af68">已标记 </span><span style="color:#e0af68;font-weight:700">2   </span><span style="color:#f7768e">黑名单 </span><span style="color:#f7768e;font-weight:700">0</span>
 ========================================================================
 <span style="font-style:italic">今日IP检测量：3499；总检测量：2808902。感谢使用xy系列脚本！ </span>
-<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/ip/2XLGOS45I.svg</span></pre></div><p><a href="https://nodequality.com/r/NtO63m3lBDUcLrKllbZkaQbX41wJKiDG">NodeQuality IP 原始报告</a></p></details>
+<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/ip/2XLGOS45I.svg</span></pre></div>
+
+<p><a href="https://nodequality.com/r/NtO63m3lBDUcLrKllbZkaQbX41wJKiDG">NodeQuality IP 原始报告</a></p></details>
 
 ## 五、评分与适合谁
 
