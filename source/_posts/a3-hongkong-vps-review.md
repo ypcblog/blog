@@ -162,14 +162,14 @@ curl -o /dev/null -w '%{speed_download} B/s\n' 'https://speed.cloudflare.com/__d
 <summary>九、NodeQuality / TcpQuality 结果图</summary>
 
 <p><strong>NodeQuality 硬件 + IP 质量完整报告：</strong></p>
-![NodeQuality 硬件与 IP 质量报告](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png)
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png" alt="NodeQuality 硬件与 IP 质量报告" style="max-width:100%;height:auto;"></p>
 
 <p><strong>TcpQuality IPv4 回程：</strong></p>
-![TcpQuality IPv4 回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图二-TcpQuality-IPv4回程.png)
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图二-TcpQuality-IPv4回程.png" alt="TcpQuality IPv4 回程" style="max-width:100%;height:auto;"></p>
 
 <p><strong>TcpQuality IPv4 大包回程 / UDP 回程：</strong></p>
-![TcpQuality IPv4 大包回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图三-TcpQuality-IPv4大包回程.png)
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图三-TcpQuality-IPv4大包回程.png" alt="TcpQuality IPv4 大包回程" style="max-width:100%;height:auto;"></p>
 
-![TcpQuality UDP 回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图四-TcpQuality-UDP回程.png)
+<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图四-TcpQuality-UDP回程.png" alt="TcpQuality UDP 回程" style="max-width:100%;height:auto;"></p>
 
 </details>
