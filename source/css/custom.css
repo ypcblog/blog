@@ -255,3 +255,17 @@ body.ptag-open { overflow: hidden; }
 .vps-plan td:first-child, .vps-plan th:first-child { width: 34%; white-space: nowrap; }
 .vps-plan th { font-weight: 700; }
 #article-container table th { font-weight: 700; }
+
+/* VPS 省流总结：机型勾选表 + 三网指标表 */
+.vps-kind { width: 100%; max-width: 480px; margin: 18px auto 14px; }
+.vps-kind th, .vps-kind td { text-align: center; padding: 0.45rem 0.6rem; }
+.vps-kind .yes { color: #0f9f6e; font-weight: 700; font-size: 18px; }
+.vps-kind .no { color: #94a3b8; font-weight: 700; }
+[data-theme="dark"] .vps-kind .yes { color: #34d399; }
+[data-theme="dark"] .vps-kind .no { color: #64748b; }
+.vps-sum { width: 100%; max-width: 700px; margin: 14px auto; }
+.vps-sum th, .vps-sum td { text-align: center; padding: 0.45rem 0.6rem; }
+.vps-sum td:last-child { text-align: left; }
+.vps-sum td:first-child { white-space: nowrap; }
+.vps-sum .score { color: #d97706; font-weight: 700; }
+[data-theme="dark"] .vps-sum .score { color: #fbbf24; }

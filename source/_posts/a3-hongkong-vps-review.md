@@ -28,16 +28,22 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <tr><td>优惠码</td><td>无</td></tr>
 </table>
 
-测试时间是 2026-12-22 上午 09:03–10:59 CST，属于闲时，**没有覆盖晚高峰 20:00–23:00**。这轮测试补跑了 NodeQuality 和 TcpQuality；NodeQuality 里跳过 BGP/回程段（bgp.tools 对脚本 UA 有验证码限制，nexttrace 并发重试会卡很久），线路部分交给 TcpQuality。测试 IP 已打码为 `154.19.43.*`。
+## 省流总结
 
-## 先说结论
+<table class="vps-kind">
+<tr><th>性能机</th><th>线路机</th><th>落地机</th><th>普通机</th></tr>
+<tr><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+</table>
 
-- **CPU 和磁盘能打**：NodeQuality 硬件综合 64674 分（排名 28.8%）；Sysbench 单核 3102 / 多核 11912，Geekbench 5 单核 884 / 多核 2942；4K 随机 Q1 约 5.8k 读 / 3.9k 写，1M 顺序约 1.6–2.6GB/s。
-- **香港本地与国际出口很轻快**：ping 1.1.1.1 约 0.8ms，Cloudflare 50MB 下载 117–188MB/s；香港本地访问腾讯、百度在几毫秒级。
-- **三网严重偏科**：TcpQuality 里联通 4837 最好，31 省多数 0% 丢包、延迟 104–225ms；电信 163 很差，30 个省重传 28–52%，只有陕西 0%（但 222ms），青海 failed；移动 31 个省全部 failed，IPv4 回程基本不通。
-- **IP 质量不错**：广播香港 IP，AS210634 苏州易松；多数据库风险评分低；TikTok/Disney+/Netflix/YouTube/Amazon 解锁，Reddit 受约束，ChatGPT 仅 APP；本地 25 端口出站可用。
-- **适合**：联通用户、香港本地服务、API、国际业务；**不适合**：电信/移动用户做低延迟主力，或者冲着“三网优化/CN2/CMIN2”来的人。
-- **没覆盖**：晚高峰、IPv6 回程、NodeQuality 的 NetQuality/回程段。
+**为什么是性能机：**
+
+<table class="vps-sum">
+<tr><th>维度</th><th>实测</th></tr>
+<tr><td>CPU</td><td>4 核 EPYC 7C13；Sysbench 单核 <span class="score">3102</span> / 多核 <span class="score">11912</span>，Geekbench 5 单核 <span class="score">884</span> / 多核 <span class="score">2942</span></td></tr>
+<tr><td>内存</td><td>12GB RAM（8G 免费升杯）；Sysbench 读取 <span class="score">24,837MB/s</span></td></tr>
+<tr><td>硬盘</td><td>240GB SSD；4K 随机 <span class="score">5.8k</span> 读 / <span class="score">3.9k</span> 写 IOPS，1M 顺序 <span class="score">1.6–2.6GB/s</span></td></tr>
+<tr><td>适用场景</td><td>Docker / 建站 / 数据库 / 香港本地与海外业务等</td></tr>
+</table>
 
 ## 一、测试信息
 
@@ -119,6 +125,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </style>
 
 <p><strong>NodeQuality 硬件质量体检报告（原报告内容）</strong></p>
+<p><strong>测试时间：</strong>2026-12-22 09:03–10:59 CST（闲时）</p>
 <div class="nq-report"><pre>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                           <span style="font-weight:700">硬件质量体检报告：</span><span style="color:#7dcfff;font-weight:700">154.19.*.*</span>
                     <span style="text-decoration:underline">https://github.com/xykt/HardwareQuality</span>
@@ -185,6 +192,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </table>
 <p><strong>TcpQuality 完整报告</strong></p>
 <p><strong>TcpQuality · IPv4 回程</strong></p>
+<p><strong>测试时间：</strong>2026-12-22 09:03–10:59 CST（闲时）</p>
 <div class="tq-report">
 <div class="tq-title">TcpQuality--最贴近你上网的综合体验</div>
 <div class="tq-meta">GitHub项目链接 | 特价VPS补货TG频道：ibsgss | 感谢 Zstatic CDN 节点</div>
@@ -232,6 +240,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </ul>
 
 <p><strong>NodeQuality IP 质量体检报告（原报告内容）</strong></p>
+<p><strong>测试时间：</strong>2026-12-22 09:03–10:59 CST（闲时）</p>
 <div class="nq-report"><pre>########################################################################
                        <span style="font-weight:700">IP质量体检报告：</span><span style="color:#7dcfff;font-weight:700">154.19.*.*</span>
                    <span style="text-decoration:underline">https://github.com/xykt/IPQuality</span>
