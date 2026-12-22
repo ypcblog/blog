@@ -39,7 +39,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 
 <table class="vps-sum">
 <tr><th>维度</th><th>实测</th></tr>
-<tr><td>CPU</td><td>4 核 EPYC 7C13；Sysbench 单核 <span class="score">3102</span> / 多核 <span class="score">11912</span>，Geekbench 5 单核 <span class="score">884</span> / 多核 <span class="score">2942</span></td></tr>
+<tr><td>CPU</td><td>4 核 EPYC 7C13；Sysbench 单核 <span class="score">3102</span> / 多核 <span class="score">11912</span>，<br>Geekbench 5 单核 <span class="score">884</span> / 多核 <span class="score">2942</span></td></tr>
 <tr><td>内存</td><td>12GB RAM（8G 免费升杯）；Sysbench 读取 <span class="score">24,837MB/s</span></td></tr>
 <tr><td>硬盘</td><td>240GB SSD；4K 随机 <span class="score">5.8k</span> 读 / <span class="score">3.9k</span> 写 IOPS，1M 顺序 <span class="score">1.6–2.6GB/s</span></td></tr>
 <tr><td>适用场景</td><td>Docker / 建站 / 数据库 / 香港本地与海外业务等</td></tr>

@@ -250,7 +250,7 @@ body.ptag-open { overflow: hidden; }
 }
 
 /* VPS 套餐表（文章开头） */
-.vps-plan { width: 100%; max-width: 420px; margin: 18px auto; }
+.vps-plan { width: 100%; max-width: 560px; margin: 18px auto; }
 .vps-plan th, .vps-plan td { text-align: center; padding: 0.45rem 0.6rem; }
 .vps-plan td:first-child, .vps-plan th:first-child { width: 34%; white-space: nowrap; }
 .vps-plan th { font-weight: 700; }
@@ -263,9 +263,19 @@ body.ptag-open { overflow: hidden; }
 .vps-kind .no { color: #94a3b8; font-weight: 700; }
 [data-theme="dark"] .vps-kind .yes { color: #34d399; }
 [data-theme="dark"] .vps-kind .no { color: #64748b; }
-.vps-sum { width: 100%; max-width: 700px; margin: 14px auto; }
+.vps-sum { width: 100%; max-width: 860px; margin: 14px auto; }
 .vps-sum th, .vps-sum td { text-align: center; padding: 0.45rem 0.6rem; }
 .vps-sum td:last-child { text-align: left; }
 .vps-sum td:first-child { white-space: nowrap; }
 .vps-sum .score { color: #d97706; font-weight: 700; }
 [data-theme="dark"] .vps-sum .score { color: #fbbf24; }
+
+/* 正文小标题：收一点字号与行高，别和正文拉太开 */
+#article-container h2 { font-size: 26px; line-height: 1.4; }
+#article-container h3 { font-size: 23px; line-height: 1.45; }
+
+/* 正文中文略放大一点；表格边框改成黑色（深色模式用浅灰） */
+#article-container { font-size: 20px; }
+#article-container table th, #article-container table td { border-color: #000000; }
+[data-theme="dark"] #article-container table th,
+[data-theme="dark"] #article-container table td { border-color: #d7dce5; }
