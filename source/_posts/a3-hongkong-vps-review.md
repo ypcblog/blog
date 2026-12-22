@@ -100,6 +100,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 .tq-report .tq-table th{color:#75b8a6 !important;font-weight:400 !important;text-align:right;padding:1px 5px !important;border:0 !important;background:transparent !important;white-space:nowrap;}
 .tq-report .tq-table td{text-align:right;padding:1px 5px !important;border:0 !important;background:transparent !important;white-space:nowrap;color:#d8d2b8;}
 .tq-report .tq-table th:first-child,.tq-report .tq-table td:first-child{text-align:left;}
+.tq-report table.tq-table:not(.tq-udp) th:nth-child(3),.tq-report table.tq-table:not(.tq-udp) th:nth-child(7),.tq-report table.tq-table:not(.tq-udp) th:nth-child(11),.tq-report table.tq-table:not(.tq-udp) td:nth-child(3),.tq-report table.tq-table:not(.tq-udp) td:nth-child(7),.tq-report table.tq-table:not(.tq-udp) td:nth-child(11){text-align:center !important;}
 .tq-report .green{color:#87d88d !important;}.tq-report .yellow{color:#d8b96f !important;}.tq-report .red{color:#dc646d !important;}.tq-report .dim{color:#d8d2b8 !important;}.tq-report .cyan{color:#75b8a6 !important;}.tq-report .sep{color:#8d887b !important;}
 </style>
 
