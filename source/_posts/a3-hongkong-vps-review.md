@@ -82,7 +82,7 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4k–17k IOPS、1M 能到 1.6–2.6GB/s，实际不是机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题。建站、Docker、小数据库都可以。</p>
 
 <style>
-.nq-report{margin:16px 0;padding:16px 18px;background:#1b1b2b;border:1px solid #2a2a40;border-radius:10px;overflow-x:auto;}
+.nq-report{margin:16px 0;padding:16px 18px;background:#1b1b2b;border:1px solid #2a2a40;border-radius:10px;overflow-x:auto;width:fit-content;max-width:100%;box-sizing:border-box;}
 .nq-report pre{margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;color:#c0caf5 !important;font-family:"DejaVu Sans Mono","SFMono-Regular",Consolas,monospace !important;font-size:13px !important;line-height:1.38 !important;white-space:pre !important;overflow:visible !important;box-shadow:none !important;min-height:0 !important;text-align:left !important;}
 .nq-report code{background:transparent !important;padding:0 !important;color:inherit !important;border:0 !important;}
 .nq-report span{font-family:inherit;}
