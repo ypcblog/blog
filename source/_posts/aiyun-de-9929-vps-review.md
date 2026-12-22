@@ -1,7 +1,7 @@
 ---
 title: 艾云德国9929实测：200港币年付，三网到底稳不稳？
 date: 2026-12-22 20:50:00
-updated: 2026-12-22 20:50:00
+updated: 2026-12-22 22:35:00
 tags: [德国VPS, VPS测评, 9929, NodeQuality, TcpQuality]
 categories: [VPS测评]
 keywords: 艾云, 破云, BreaCloud, 法兰克福VPS, DE9929, 9929, VPS测评, TcpQuality, NodeQuality
@@ -219,3 +219,33 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 ## 五、评分与适合谁
 
 <details><summary>展开：评分与适合谁</summary><table><tr><th>维度</th><th>分数</th><th>依据</th></tr><tr><td>三网线路</td><td>3.5/5</td><td>联通、移动更完整；上海电信 163 且晚高峰丢包</td></tr><tr><td>端口/国际互联</td><td>3.5/5</td><td>Hetzner 88.47MB/s，部分测试端超时</td></tr><tr><td>IP/解锁</td><td>4/5</td><td>低风险、0 黑名单；流媒体有局限</td></tr><tr><td>CPU/加密</td><td>3/5</td><td>有 AES-NI，但单核 Geekbench 471</td></tr><tr><td>磁盘/性价比</td><td>4/5</td><td>4K 混合 36,786 IOPS，HK$200/年，容量 20GB</td></tr><tr><td>商家透明度</td><td>3/5</td><td>有运营主体和状态页；常见文档路径实际显示 404</td></tr></table><p><strong>适合：</strong>个人博客、轻量 API、Docker 小服务、开发机、跳板机，以及联通/移动方向业务。</p><p><strong>不适合：</strong>上海电信低延迟业务、游戏加速、高并发计算、大流量中转、重型数据库。</p><p><strong>最终建议：</strong>HK$200/年可以留，但要把它当“便宜的德国 9929 线路机”，别把 1Gbps 理解成中国三网稳定满速。条款还限制公众代理、商业 VPN、P2P 和持续压测；购买后一天内退款要走财务工单。</p></details>
+
+## 六、商家背景与上游调研
+
+<details>
+<summary>展开：商家背景与上游调研</summary>
+<p><strong>1. 品牌定位与现状</strong></p>
+<ul>
+<li><strong>运营主体</strong>：破云 BreaCloud 页脚写明 <code>Operated by Aiyun (HK) Network Technology Limited</code>；旧站 iaclouds.com 的条款落款是「香港艾雲網絡科技有限公司」。关联的 AS142111 持有人为 Zhejiang Aiyun Network Technology Co Ltd（浙江艾云网络科技有限公司）。</li>
+<li><strong>时间线</strong>：iaclouds.com 于 2020-07-04 注册；2026-09-01 旧站公告称艾云与 CNFaster 一并并入新品牌「破云」，启用新域名 brea.cloud（该域名 2026-08-20 注册）；2026-11-11 双十一在 TG 通知频道 @aiyunnetworkchannel 放出 DE9929 限量 40 台（1C2G / 20G / 750G / 1Gbps / 200 HKD 年付），本篇即这一档。以上日期均为 RDAP / 页面读取日期 2026-12-22。</li>
+<li><strong>品牌与产品</strong>：官网称 39 个集群节点，地区覆盖法兰克福、洛杉矶、伦敦、巴黎、西雅图、纽约、芝加哥、马来西亚等；线路宣传包括 DE 9929、洛杉矶 CN2 GIA / 4837 等。本篇的 DE9929 是法兰克福 9929 特价档。</li>
+<li><strong>支持渠道</strong>：下单页工单、TG 通知频道（含补货/活动公告）、站内公告与知识库。常见路径 <code>/about</code>、<code>/tos</code>、<code>/terms</code>、<code>/refund</code>、<code>/sla</code>、<code>/lg</code> 返回 HTTP 200 但页面显示 404；条款实际在结算页的「服务条款 / 使用政策」弹窗里。</li>
+</ul>
+
+<p><strong>2. 合规与风控</strong></p>
+<ul>
+<li>服务条款 8.6：购买后 1 天内可向财务提工单申请无理由退款（支付手续费不退；每账户 / 每支付账户最多 3 次，余额充值不退）；8.8：IP 被大陆屏蔽、游戏业务等不适用无理由退款；10.4：超出月流量会暂停，未用流量不结转；10.6：促销档若被认定高价转卖，可降配、调高续费价，情节严重可终止且不退款；11.1：只保证「尽力而为」，额外 SLA 另议。使用政策禁止公众 / 商业代理、P2P、挖矿、持续压测等。</li>
+<li>状态页 <code>/status</code> 能看到各节点 30 天可用率，但 6 个常见文档路径实际是 404 页面（HTTP 200 只是 SPA 外壳）。</li>
+<li>旧站公告页顶部还挂着一条「安全事件：因遭到黑客入侵，艾云大部分数据被加密」（页面日期 2026-09-01）；第三方目录 One VPS（2026-12-21）把 BreaCloud 标为「谨慎入手」，提到近 30 天有事故 / 纠纷报告，NodeSeek 也有 2026-10～12 月的异常和售后争议帖。</li>
+</ul>
+
+<p><strong>3. 上游 ASN 与母鸡还原</strong></p>
+<ul>
+<li><strong>本机 IP 归属</strong>：IPv4 属于 AS152672 <code>AIYUN-AS-AP</code>（Aiyun (HK) Network Technology Limited）；IPv6 属于 AS197213 <code>91TELECOM LTD</code>。PeeringDB 上 AS152672 的登记名就是 Aiyun (HK) Network；2026-12-22 读取时记了 100 个 IPv4 / 20 个 IPv6 前缀、20–50Gbps 流量、开放 peering 策略。</li>
+<li><strong>上游</strong>：RIPEstat 2026-12-22 的 AS152672 邻居里（left）有 AS142111（浙江艾云）、AS174（Cogent）、AS197213（91TELECOM）、AS63023（GTHost）；AS197213 的上游有 AS10099（China Unicom Global）、AS174（Cogent）、AS203446（Smartnet Germany）、AS9002（RETN）。没有发现官网宣传里所有线路都直连；9929 是运营商回程在各地落地的结果。</li>
+<li><strong>母鸡平台</strong>：NodeQuality 硬件报告显示 SeaBIOS rel-1.17.0（QEMU 预构建）、Intel 82371SB PIIX3 + 440FX 芯片组、Virtio 网卡，KVM 里能看到 VT-x / AMD-V（嵌套虚拟化开着），CPU 为 Xeon Gold 6138——和 QEMU / KVM 标准虚拟硬件一致，和商家 DE9929 的 1C2G 档相符。</li>
+</ul>
+
+<p><strong>4. 结论</strong></p>
+<p>不是「无名 reseller」：有香港公司 Aiyun (HK) Network Technology Limited、关联的浙江艾云网络科技有限公司和自有 AS152672，PeeringDB / RIPEstat 都可查。风险点是品牌与域名都很新：brea.cloud 2026-08 才注册，2026-09 才从 iaclouds.com 并入改名；旧站公告挂过数据被加密的黑客事件，第三方目录与社区近期也有事故 / 售后争议。实操上把它当「便宜年付、别放核心数据」的德国 9929 线路机，先小额试、重要数据自备备份。</p>
+</details>
