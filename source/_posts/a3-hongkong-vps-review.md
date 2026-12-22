@@ -81,100 +81,61 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </table>
 <p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4k–17k IOPS、1M 能到 1.6–2.6GB/s，实际不是机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题。建站、Docker、小数据库都可以。</p>
 
+<style>
+.nq-report{margin:16px 0;padding:16px 18px;background:#1b1b2b;border:1px solid #2a2a40;border-radius:10px;overflow-x:auto;}
+.nq-report pre{margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important;color:#c0caf5 !important;font-family:"DejaVu Sans Mono","SFMono-Regular",Consolas,monospace !important;font-size:13px !important;line-height:1.38 !important;white-space:pre !important;overflow:visible !important;box-shadow:none !important;min-height:0 !important;text-align:left !important;}
+.nq-report code{background:transparent !important;padding:0 !important;color:inherit !important;border:0 !important;}
+.nq-report span{font-family:inherit;}
+</style>
+
 <p><strong>NodeQuality 硬件质量体检报告（原报告内容）</strong></p>
-<pre><code>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-                          硬件质量体检报告：154.19.*.*
-
-                    https://github.com/xykt/HardwareQuality
-
+<div class="nq-report"><pre>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                          <span style="font-weight:700">硬件质量体检报告：</span><span style="color:#7dcfff;font-weight:700">154.19.*.*</span>
+                    <span style="text-decoration:underline">https://github.com/xykt/HardwareQuality</span>
                     bash &lt;(curl -sL https://Check.Place) -H
-
             报告时间：2026-12-22 10:49:08 CST  脚本版本：v2026-12-12
-
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
 一、操作系统信息
-
-容器/虚拟化：          KVM 虚拟机
-
-架构：                 x86_64
-
-操作系统/内核：        Debian GNU/Linux 12 (bookworm) 6.12.38+deb13-cloud-amd64
-
-运行时间：             19 天 17 小时 14 分钟
-
-负载：                 0.22, 0.34, 0.54
-
-进程：                 3 用户，120 进程，18/171 活跃/总服务
-
-区域设置：             C, UTF-8, Etc/UTC UTC +0000
-
+<span style="color:#7dcfff">容器/虚拟化：          </span><span style="color:#9ece6a">KVM 虚拟机</span>
+<span style="color:#7dcfff">架构：                 </span><span style="color:#9ece6a">x86_64</span>
+<span style="color:#7dcfff">操作系统/内核：        </span><span style="color:#9ece6a">Debian GNU/Linux 12 (bookworm) 6.12.38+deb13-cloud-amd64</span>
+<span style="color:#7dcfff">运行时间：             </span><span style="color:#9ece6a">19 天 17 小时 14 分钟</span>
+<span style="color:#7dcfff">负载：                 </span><span style="color:#9ece6a">0.22</span><span style="color:#9ece6a">, 0.34</span><span style="color:#9ece6a">, 0.54</span>
+<span style="color:#7dcfff">进程：                 </span><span style="color:#9ece6a">3 用户，120 进程，18/171 活跃/总服务</span>
+<span style="color:#7dcfff">区域设置：             </span><span style="color:#9ece6a">C, UTF-8, Etc/UTC UTC +0000</span>
 二、主板信息
-
-BIOS：    SeaBIOS, 版本1.16.0-4.module+el8.8.0+664+0a3d6c83
-
-芯片组：  Intel 82371SB PIIX3 ISA [Natoma/Triton II]
-
-          Intel 440FX - 82441FX PMC [Natoma]
-
-网卡：    Red Hat, Inc. Virtio network device
-
+<span style="color:#7dcfff">BIOS：    </span><span style="color:#9ece6a">SeaBIOS, 版本1.16.0-4.module+el8.8.0+664+0a3d6c83</span>
+<span style="color:#7dcfff">芯片组：  </span><span style="color:#9ece6a">Intel 82371SB PIIX3 ISA [Natoma/Triton II]</span>
+          <span style="color:#9ece6a">Intel 440FX - 82441FX PMC [Natoma]</span>
+<span style="color:#7dcfff">网卡：    </span><span style="color:#9ece6a">Red Hat, Inc. Virtio network device</span>
 三、CPU测评
-
-CPU：     AMD EPYC 7C13 64-Core Processor 步进1 (25代) 32/64-bit
-
-           ╚═ 4核心, 4线程, 1996.232MHz, 利用率3%
-
-缓存：    L1d 128 KiB, L1i 128 KiB, L2 2 MiB, L3 1 GiB
-
-指令集：   ✔ VT-x/AMD-V    ✔ AES-NI    ✔ AVX2    ✔ BMI1/2    ✔ EPT/NPT
-
-Sysbench：单线程 3102.25     多线程 11912.89
-
-GB5基准： J1900 N5105 N100 6700K 9900K 5900X 12900K 14900K 7713 7995WX
-
-GB5单核：     |884
-
-GB5多核：               |2942
-
-详细结果：https://browser.geekbench.com/v5/cpu/24932032
-
+<span style="color:#7dcfff">CPU：     </span><span style="color:#1b1b2b;background:#c0caf5;font-weight:700;text-decoration:underline">AMD EPYC 7C13 64-Core Processor 步进1 (25代) 32/64-bit</span>
+          <span style="color:#1b1b2b;background:#c0caf5;font-weight:700"> ╚═ 4核心, 4线程, 1996.232MHz, 利用率3%</span><span style="background:#c0caf5">               </span>
+<span style="color:#7dcfff">缓存：    </span><span style="color:#9ece6a">L1d 128 KiB, L1i 128 KiB, L2 2 MiB, L3 1 GiB</span>
+<span style="color:#7dcfff">指令集：  </span><span style="background:#4f9d45"> ✔ VT-x/AMD-V </span>  <span style="background:#4f9d45"> ✔ AES-NI </span>  <span style="background:#4f9d45"> ✔ AVX2 </span>  <span style="background:#4f9d45"> ✔ BMI1/2 </span>  <span style="background:#4f9d45"> ✔ EPT/NPT </span>
+<span style="color:#7dcfff">Sysbench：</span><span style="color:#9ece6a">单线程 3102.25     多线程 11912.89</span>
+<span style="color:#7dcfff">GB5基准： </span><span style="background:#c53b53;font-style:italic">J1900 N5105 N100 670</span><span style="background:#d9822b;font-style:italic">0K 9900K 5900X 12900</span><span style="background:#4f9d45;font-style:italic">K 14900K 7713 7995WX</span>
+<span style="color:#7dcfff">GB5单核： </span><span style="background:#c53b53">    </span><span style="color:#c0caf5;background:#c53b53;font-weight:700">|</span><span style="color:#f7768e;font-weight:700">884</span>
+<span style="color:#7dcfff">GB5多核： </span><span style="background:#c53b53">              </span><span style="color:#c0caf5;background:#c53b53;font-weight:700">|</span><span style="color:#f7768e;font-weight:700">2942</span>
+<span style="color:#7dcfff">详细结果：</span><span style="color:#9ece6a;text-decoration:underline">https://browser.geekbench.com/v5/cpu/24932032</span>
 五、内存测评
-
-内存：    总容量 11.7 GB,  已用 0.9 GB(8%),  可用 10.8 GB(92%)
-
-交换：    总容量 2.0 GB,  已用 0.0 GB(1%),  可用 2.0 GB(99%)
-
-超开指标： ✘ 气球回收     ✘ KSM 复用
-
-Sysbench：读取 24837.0 MB/s    写入 17690.0 MB/s    延迟 15438 ns
-
+<span style="color:#7dcfff">内存：    </span><span style="color:#1b1b2b;background:#c0caf5;font-weight:700;text-decoration:underline">总容量 11.7 GB,  已用 0.9 GB(8%),  可用 10.8 GB(92%)</span>
+<span style="color:#7dcfff">交换：    </span><span style="color:#9ece6a">总容量 2.0 GB,  已用 0.0 GB(1%),  可用 2.0 GB(99%)</span>
+<span style="color:#7dcfff">超开指标：</span><span style="background:#4f9d45"> ✘ 气球回收 </span>   <span style="background:#4f9d45"> ✘ KSM 复用 </span>
+<span style="color:#7dcfff">Sysbench：</span><span style="color:#e0af68">读取 24837.0 MB/s</span>    <span style="color:#e0af68">写入 17690.0 MB/s</span>    <span style="color:#f7768e">延迟 15438 ns</span>
 六、硬盘测评
-
-硬盘：    数量 1,  总容量 237G,  已用容量 33G(13%),  可用容量 194G(87%)
-
-测试设备：vda1(/r**t/v******t/n*2) -&gt; DISK
-
-Fio测试： RND4K/Q1    IOPS||RND4K/Q32   IOPS||SEQ1M/Q1    IOPS||SEQ1M/Q8    IOPS
-
-读取：    22.6MB/s    5.8k||58.0MB/s     15k||1649MB/s    1.6k||1553MB/s    1.6k
-
-写入：    15.4MB/s    3.9k||64.5MB/s     17k||1528MB/s    1.5k||2639MB/s    2.6k
-
+<span style="color:#7dcfff">硬盘：    </span><span style="color:#1b1b2b;background:#c0caf5;font-weight:700;text-decoration:underline">数量 1,  总容量 237G,  已用容量 33G(13%),  可用容量 194G(87%)</span>
+<span style="color:#7dcfff">测试设备：</span><span style="color:#9ece6a">vda1(/r**t/v******t/n*2) -&gt; DISK</span>
+<span style="color:#7dcfff">Fio测试： RND4K/Q1    IOPS||RND4K/Q32   IOPS||SEQ1M/Q1    IOPS||SEQ1M/Q8    IOPS</span>
+<span style="color:#7dcfff">读取：    </span><span style="background:#d9822b">22.6M</span><span style="color:#e0af68">B/s    5.8k</span><span style="color:#7dcfff">||</span><span style="background:#d9822b">58.0MB/</span><span style="color:#e0af68">s     15k</span><span style="color:#7dcfff">||</span><span style="background:#4f9d45">1649MB/s    1</span><span style="color:#9ece6a">.6k</span><span style="color:#7dcfff">||</span><span style="background:#d9822b">1553MB/s    1</span><span style="color:#e0af68">.6k</span>
+<span style="color:#7dcfff">写入：    </span><span style="background:#d9822b">15.4M</span><span style="color:#e0af68">B/s    3.9k</span><span style="color:#7dcfff">||</span><span style="background:#d9822b">64.5MB/</span><span style="color:#e0af68">s     17k</span><span style="color:#7dcfff">||</span><span style="background:#4f9d45">1528MB/s    1</span><span style="color:#9ece6a">.5k</span><span style="color:#7dcfff">||</span><span style="background:#4f9d45">2639MB/s    2.</span><span style="color:#9ece6a">6k</span>
 七、HQ硬件加权评分
-
-项目：      总 分          CPU           GPU          内 存         硬 盘
-
-分数：      64674    =    32744    +     N/A     +    22952    +    8978
-
-排名：      28.8%         35.4%          N/A          22.7%         30.0%
-
+<span style="color:#7dcfff">项目：      总 分          CPU           GPU          内 存         硬 盘  </span>
+<span style="color:#7dcfff">分数：    </span><span style="color:#c0caf5;background:#3b8b9a;font-weight:700">  64674  </span>  <span style="color:#7dcfff;font-weight:700">=</span>  <span style="color:#c0caf5;background:#3b8b9a;font-weight:700">  32744  </span>  <span style="color:#7dcfff;font-weight:700">+</span>  <span style="color:#c0caf5;background:#3b8b9a;font-weight:700">   N/A   </span>  <span style="color:#7dcfff;font-weight:700">+</span>  <span style="color:#c0caf5;background:#3b8b9a;font-weight:700">  22952  </span>  <span style="color:#7dcfff;font-weight:700">+</span>  <span style="color:#c0caf5;background:#3b8b9a;font-weight:700">  8978   </span>
+<span style="color:#7dcfff">排名：    </span><span style="color:#9ece6a;font-weight:700">  28.8%         35.4%          N/A          22.7%         30.0%  </span>
 ================================================================================
-
-今日硬件检测量：128；总检测量：275377。感谢使用xy系列脚本！
-
-报告链接：https://Report.Check.Place/hardware/2C8S26TCB.svg</code></pre>
+<span style="font-style:italic">今日硬件检测量：128；总检测量：275377。感谢使用xy系列脚本！ </span>
+<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/hardware/2C8S26TCB.svg</span></pre></div>
 <p>NodeQuality 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code></p>
 </details>
 
@@ -223,101 +184,54 @@ Fio测试： RND4K/Q1    IOPS||RND4K/Q32   IOPS||SEQ1M/Q1    IOPS||SEQ1M/Q8    I
 </ul>
 
 <p><strong>NodeQuality IP 质量体检报告（原报告内容）</strong></p>
-<pre><code>########################################################################
-
-                       IP质量体检报告：154.19.*.*
-
-                   https://github.com/xykt/IPQuality
-
+<div class="nq-report"><pre>########################################################################
+                       <span style="font-weight:700">IP质量体检报告：</span><span style="color:#7dcfff;font-weight:700">154.19.*.*</span>
+                   <span style="text-decoration:underline">https://github.com/xykt/IPQuality</span>
                 bash &lt;(curl -sL https://Check.Place) -I
-
         报告时间：2026-12-22 10:53:24 CST  脚本版本：v2026-12-12
-
 ########################################################################
-
-一、基础信息（Maxmind 数据库）
-
-自治系统号：            AS210634
-
-组织：                  Suzhou Yesong Information Technology Co., Ltd.
-
-坐标：                  114°9′57″E, 22°15′28″N
-
-地图：                  https://check.place/22.2578,114.1657,15,cn
-
-城市：                  N/A
-
-使用地：                [HK]香港, [AS]亚洲
-
-注册地：                [US]美国
-
-时区：                  Asia/Hong_Kong
-
-IP类型：                 广播IP
-
+一、基础信息（<span style="font-style:italic">Maxmind 数据库</span>）
+<span style="color:#7dcfff">自治系统号：            </span><span style="color:#9ece6a">AS210634</span>
+<span style="color:#7dcfff">组织：                  </span><span style="color:#9ece6a">Suzhou Yesong Information Technology Co., Ltd.</span>
+<span style="color:#7dcfff">坐标：                  </span><span style="color:#9ece6a">114°9′57″E, 22°15′28″N</span>
+<span style="color:#7dcfff">地图：                  </span><span style="color:#9ece6a;text-decoration:underline">https://check.place/22.2578,114.1657,15,cn</span>
+<span style="color:#7dcfff">城市：                  </span><span style="color:#9ece6a">N/A</span>
+<span style="color:#7dcfff">使用地：                </span><span style="color:#9ece6a">[HK]香港</span><span style="color:#9ece6a">, [AS]亚洲</span>
+<span style="color:#7dcfff">注册地：                </span><span style="color:#9ece6a">[US]美国</span>
+<span style="color:#7dcfff">时区：                  </span><span style="color:#9ece6a">Asia/Hong_Kong</span>
+<span style="color:#7dcfff">IP类型：                </span><span style="color:#c0caf5;background:#c53b53;font-weight:700"> 广播IP </span>
 二、IP类型属性
-
-数据库：      IPinfo    ipregistry    ipapi    IP2Location   AbuseIPDB
-
-使用类型：     机房        机房        商业        机房        机房
-
-公司类型：     机房        家宽        机房        机房
-
+<span style="color:#7dcfff">数据库：   </span><span style="color:#7dcfff;font-style:italic">   IPinfo    ipregistry    ipapi    IP2Location   AbuseIPDB </span>
+<span style="color:#7dcfff">使用类型： </span>   <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>      <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>      <span style="color:#c0caf5;background:#d9822b;font-weight:700"> 商业 </span>      <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>      <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>   
+<span style="color:#7dcfff">公司类型： </span>   <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>      <span style="color:#c0caf5;background:#4f9d45;font-weight:700"> 家宽 </span>      <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>      <span style="color:#c0caf5;background:#c53b53;font-weight:700"> 机房 </span>   
 三、风险评分
-
-风险等级：      极低         低       中等       高         极高
-
-IP2Location：   3|低风险
-
-Scamalytics：  0|低风险
-
-ipapi：    0.00%|极低风险
-
-AbuseIPDB：    0|低风险
-
-DB-IP：         |低风险
-
+<span style="color:#7dcfff">风险等级：      </span><span style="color:#c0caf5;background:#4f9d45;font-style:italic">极低         低 </span><span style="color:#c0caf5;background:#d9822b;font-style:italic">      中等      </span><span style="color:#c0caf5;background:#c53b53;font-style:italic"> 高         极高</span>
+<span style="color:#7dcfff">IP2Location：</span><span style="color:#c0caf5;font-weight:700">   </span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">3|</span><span style="color:#9ece6a;font-weight:700">低风险</span>
+<span style="color:#7dcfff">Scamalytics：</span><span style="color:#c0caf5;font-weight:700">  0</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">|</span><span style="color:#9ece6a;font-weight:700">低风险</span>
+<span style="color:#7dcfff">ipapi：</span><span style="color:#c0caf5;font-weight:700">    0.00%</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">|</span><span style="color:#9ece6a;font-weight:700">极低风险</span>
+<span style="color:#7dcfff">AbuseIPDB：</span><span style="color:#c0caf5;font-weight:700">    0</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">|</span><span style="color:#9ece6a;font-weight:700">低风险</span>
+<span style="color:#7dcfff">DB-IP：</span><span style="color:#c0caf5;font-weight:700">         </span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">|</span><span style="color:#9ece6a;font-weight:700">低风险</span>
 四、风险因子
-
-库： IP2Location ipapi ipregistry DBIP Scamalytics ipdata IPinfo IPWHOIS
-
-地区：    [HK]    [HK]    [CN]    [HK]    [HK]    [HK]    [HK]    [HK]
-
-代理：     否      否      否      否      否      否      否      否
-
-Tor：      否      否      否      无      否      否      否      否
-
-VPN：      否      否      否      无      否      无      否      否
-
-服务器：   是      是      是      无      否      否      是      是
-
-滥用：     否      否      否      无      否      否      无      无
-
-机器人：   否      否      无      否      否      无      无      无
-
+<span style="color:#7dcfff">库： </span><span style="color:#7dcfff;font-style:italic">IP2Location ipapi ipregistry DBIP Scamalytics ipdata IPinfo IPWHOIS</span>
+<span style="color:#7dcfff">地区：  </span>  <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[CN]</span>    <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[HK]</span>    <span style="color:#9ece6a">[HK]</span>
+<span style="color:#7dcfff">代理：  </span>  <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>
+<span style="color:#7dcfff">Tor：   </span>  <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>
+<span style="color:#7dcfff">VPN：   </span>  <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>
+<span style="color:#7dcfff">服务器：</span>  <span style="color:#f7768e;font-weight:700"> 是 </span>    <span style="color:#f7768e;font-weight:700"> 是 </span>    <span style="color:#f7768e;font-weight:700"> 是 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#f7768e;font-weight:700"> 是 </span>    <span style="color:#f7768e;font-weight:700"> 是 </span>
+<span style="color:#7dcfff">滥用：  </span>  <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>
+<span style="color:#7dcfff">机器人：</span>  <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 否 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>    <span style="color:#9ece6a;font-weight:700"> 无 </span>
 五、流媒体及AI服务解锁检测
-
-服务商：  TikTok   Disney+  Netflix Youtube  AmazonPV  Reddit   ChatGPT
-
-状态：     解锁     解锁     解锁     解锁     解锁    受约束    仅APP
-
-地区：    [ALISG]   [HK]     [HK]     [US]     [HK]     [HK]     [HK]
-
-方式：     原生     原生     原生     原生     原生     原生     原生
-
+<span style="color:#7dcfff">服务商： </span><span style="color:#7dcfff;font-style:italic"> TikTok   Disney+  Netflix Youtube  AmazonPV  Reddit   ChatGPT </span>
+<span style="color:#7dcfff">状态：    </span><span style="color:#c0caf5;background:#4f9d45"> 解锁 </span>   <span style="color:#c0caf5;background:#4f9d45"> 解锁 </span>   <span style="color:#c0caf5;background:#4f9d45"> 解锁 </span>   <span style="color:#c0caf5;background:#4f9d45"> 解锁 </span>   <span style="color:#c0caf5;background:#4f9d45"> 解锁 </span>  <span style="color:#c0caf5;background:#d9822b"> 受约束 </span>  <span style="color:#c0caf5;background:#d9822b"> 仅APP </span> 
+<span style="color:#7dcfff">地区：   </span><span style="color:#9ece6a"> [ALISG]   [HK]     [HK]     [US]     [HK]     [HK]     [HK]   </span>
+<span style="color:#7dcfff">方式：    </span><span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>   <span style="color:#c0caf5;background:#4f9d45"> 原生 </span>  
 六、邮局连通性及黑名单检测
-
-本地25端口出站：可用
-
-通信：-Gmail+Outlook+Yahoo+Apple-QQ+MailRU+AOL-GMX-MailCOM+163-Sohu+Sina
-
-IP地址黑名单数据库：  有效 423   正常 418   已标记 3   黑名单 2
-
+<span style="color:#7dcfff">本地25端口出站：</span><span style="color:#9ece6a">可用</span>
+<span style="color:#7dcfff">通信：</span><span style="color:#1b1b2b">-</span><span style="color:#c0caf5;background:#c53b53;font-weight:700">Gmail</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">Outlook</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">Yahoo</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">Apple</span><span style="color:#1b1b2b">-</span><span style="color:#c0caf5;background:#c53b53;font-weight:700">QQ</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">MailRU</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">AOL</span><span style="color:#1b1b2b">-</span><span style="color:#c0caf5;background:#c53b53;font-weight:700">GMX</span><span style="color:#1b1b2b">-</span><span style="color:#c0caf5;background:#c53b53;font-weight:700">MailCOM</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">163</span><span style="color:#1b1b2b">-</span><span style="color:#c0caf5;background:#c53b53;font-weight:700">Sohu</span><span style="color:#1b1b2b">+</span><span style="color:#c0caf5;background:#4f9d45;font-weight:700">Sina</span>
+<span style="color:#7dcfff">IP地址黑名单数据库：  </span><span style="color:#7dcfff">有效 </span><span style="color:#7dcfff;font-weight:700">423   </span><span style="color:#9ece6a">正常 </span><span style="color:#9ece6a;font-weight:700">418   </span><span style="color:#e0af68">已标记 </span><span style="color:#e0af68;font-weight:700">3   </span><span style="color:#f7768e">黑名单 </span><span style="color:#f7768e;font-weight:700">2</span>
 ========================================================================
-
-今日IP检测量：1054；总检测量：2806442。感谢使用xy系列脚本！
-
-报告链接：https://Report.Check.Place/ip/1EC5V3DI7.svg</code></pre>
+<span style="font-style:italic">今日IP检测量：1054；总检测量：2806442。感谢使用xy系列脚本！ </span>
+<span style="font-style:italic">报告链接：</span><span style="font-style:italic;text-decoration:underline">https://Report.Check.Place/ip/1EC5V3DI7.svg</span></pre></div>
 <p>NodeQuality IP 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code>（IP 质量部分）</p>
 </details>
 
