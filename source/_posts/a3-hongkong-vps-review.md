@@ -81,8 +81,16 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 </table>
 <p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4k–17k IOPS、1M 能到 1.6–2.6GB/s，实际不是机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题。建站、Docker、小数据库都可以。</p>
 
-<p><strong>NodeQuality 硬件与 IP 质量完整报告：</strong></p>
-<p><img src="https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png" alt="NodeQuality 硬件与 IP 质量报告" style="max-width:100%;height:auto;"></p>
+<p><strong>NodeQuality 硬件质量体检报告</strong></p>
+<table>
+<tr><th>项目</th><th>NodeQuality 实测</th></tr>
+<tr><td>系统 / 虚拟化</td><td>KVM 虚拟机；Debian GNU/Linux 12 (bookworm) 测试环境，内核 6.12.38+deb13-cloud-amd64；运行 19 天 17 小时</td></tr>
+<tr><td>CPU</td><td>AMD EPYC 7C13，4 核 4 线程，1996.232MHz；VT-x/AMD-V、AES-NI、AVX2、BMI1/2、EPT/NPT</td></tr>
+<tr><td>CPU 跑分</td><td>Sysbench 单线程 3102.25 / 多线程 11912.89；Geekbench 5 单核 884 / 多核 2942</td></tr>
+<tr><td>内存 / Swap</td><td>11.7GB / 2.0GB；Sysbench 读取 24,837.0MB/s，写入 17,690.0MB/s，延迟 15,438ns</td></tr>
+<tr><td>硬盘</td><td>237G，已用 33G，可用 194G；FIO RND4K Q1 读 22.6MB/s（5.8k IOPS）/ 写 15.4MB/s（3.9k）；RND4K Q32 读 58.0MB/s（15k）/ 写 64.5MB/s（17k）；SEQ1M Q8 读 1553MB/s / 写 2639MB/s</td></tr>
+<tr><td>硬件加权评分</td><td>64674 分，排名 28.8%（CPU 32744 / 内存 22952 / 硬盘 8978）</td></tr>
+</table>
 <p>NodeQuality 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code></p>
 </details>
 
@@ -129,6 +137,19 @@ ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随�
 <li>流媒体解锁：TikTok（ALISG）、Disney+（HK）、Netflix（HK）、YouTube（US）、Amazon Prime Video（HK）解锁；Reddit 受约束；ChatGPT 仅 APP（HK）。</li>
 <li>25 端口：本地出站可用；邮件连通性测试中 Gmail/Outlook/Yahoo/Apple/QQ/163 等部分可用、部分不通；IP 黑名单数据库 423 项有效记录中 418 正常、3 标记、2 黑名单。</li>
 </ul>
+
+<p><strong>NodeQuality IP 质量体检报告</strong></p>
+<table>
+<tr><th>项目</th><th>NodeQuality 实测</th></tr>
+<tr><td>ASN / 组织</td><td>AS210634 Suzhou Yesong Information Technology Co., Ltd.</td></tr>
+<tr><td>IP 类型</td><td>使用地香港、注册地美国；广播 IP</td></tr>
+<tr><td>风险评分</td><td>IP2Location 3（低）；Scamalytics 0（低）；ipapi 0.00%；AbuseIPDB 0；DB-IP 低</td></tr>
+<tr><td>风险因子</td><td>未被标记代理 / Tor；部分数据库标记为服务器</td></tr>
+<tr><td>流媒体 / AI</td><td>TikTok 解锁（ALISG，原生）；Disney+ 解锁（HK，原生）；Netflix 解锁（HK，原生）；YouTube 解锁（US，原生）；Amazon Prime Video 解锁（HK，原生）；Reddit 受约束（HK）；ChatGPT 仅 APP（HK，原生）</td></tr>
+<tr><td>邮件 / 端口</td><td>本地 25 端口出站可用；Gmail/Outlook/Yahoo/Apple/QQ/163 等部分通、部分不通</td></tr>
+<tr><td>黑名单</td><td>有效 423，正常 418，已标记 3，黑名单 2</td></tr>
+</table>
+<p>NodeQuality IP 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code>（IP 质量部分）</p>
 </details>
 
 ## 五、评分与适合谁
