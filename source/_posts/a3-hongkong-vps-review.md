@@ -1,39 +1,41 @@
 ---
-title: A3 香港 VPS 实测：4 核 EPYC，磁盘能打但国内线路偏绕
+title: VPS.Town HKG-A3 实测：4 核 EPYC，磁盘能打但三网偏科
 date: 2026-12-22 09:45:00
-updated:
-tags: [香港VPS, VPS测评, EPYC, 网络测试]
+updated: 2026-12-22 11:10:00
+tags: [香港VPS, VPS测评, EPYC, VPS.Town, 网络测试]
 categories: [VPS测评]
-keywords: A3 香港 VPS, EPYC 7C13, 香港服务器测评, FIO 磁盘测试, 三网回程, CN2, CMIN2
-description: 实测 A3 香港机：4 核 EPYC 7C13、12GB 内存、240GB 磁盘，CPU/磁盘/香港本地网络表现不错，但国内方向延迟高、绕路明显，不是 CN2/CMIN2 优化线路。
+keywords: VPS.Town, HKG-A3, VDS.4H8G.标准型.HKG-A3, EPYC 7C13, 香港服务器测评, TcpQuality, NodeQuality
+description: VPS.Town HKG-A3 实测：4 核 EPYC 7C13、12GB 内存、240GB 磁盘，年付 424 元；CPU/磁盘/香港本地网络不错，但 TcpQuality 显示联通很好、电信高重传、移动全部 failed。
 cover:
 toc: true
-ai: "A3 香港机实测：4 核 EPYC、12GB 内存，4K 随机约 4 千 IOPS，香港本地与国际出口很轻快,但电信/部分国内方向绕到 160–188ms，和 CN2、CMIN2 优化线路有明显差距"
+ai: "VPS.Town HKG-A3 实测：4 核 EPYC、12GB 内存、240GB 磁盘，4K 随机约 4–6 千 IOPS，年付 424 元；TcpQuality 显示联通回程很好，但电信 163 多数省份重传 28–52%，移动 31 省全部 failed，不是三网均衡线路"
 ---
 
-这台 A3 香港机是日常在跑服务的机器，我按模块做了一轮实测：4 核 EPYC 7C13、12GB 内存、240GB 磁盘，Debian 13，IPv4/IPv6 双栈。测试时间是 2026-12-22 上午 09:03–09:35 CST，属于闲时，**没有覆盖晚高峰 20:00–23:00**。
+这台 A3 是 VPS.Town 的 HKG-A3，套餐为 VDS.4H8G.标准型.HKG-A3：4 核 EPYC 7C13、12GB 内存（8G 免费升杯）、240GB 磁盘、3Gbps 共享带宽、4TB 月流量（双向计费），**年付 424 元，无优惠码**（约 35.3 元/月）。测试时间是 2026-12-22 上午 09:03–10:59 CST，属于闲时，**没有覆盖晚高峰 20:00–23:00**。
 
-需要先说清楚：这台机器的商家、套餐和续费价格没有提供，所以本文只按实测配置和表现写，不拿价格硬算性价比。测试 IP 已打码为 `154.19.43.*`。
+这轮测试补跑了 **NodeQuality** 和 **TcpQuality**；NodeQuality 里跳过 BGP/回程段（bgp.tools 对脚本 UA 有验证码限制，nexttrace 并发重试会卡很久），线路部分交给 TcpQuality。测试 IP 已打码为 `154.19.43.*`。
 
 ## 先说结论
 
-- **CPU 和磁盘是强项**：AMD EPYC 7C13，4 vCPU，单线程 sysbench 约 3124 events/s；4K 随机读写约 4,000 IOPS，1M 读写约 365–381MiB/s，AES-NI 正常开启。
-- **香港本地与国际出口很轻快**：ping 1.1.1.1 约 0.8ms，Cloudflare 50MB 下载实测 117–188MB/s；香港本地访问腾讯、百度也在几毫秒级。
-- **国内方向不是优化线路**：163、淘宝方向约 187ms；189.cn 连接 1.5s、首字 3.9s；10086 直接超时；电信骨干 202.97.1.1 平均约 161ms。mtr 看到走 NTT（AS2914）转 AS4134，不是 CN2 GIA / CMIN2 那种直连回程。
-- **适合**：香港本地业务、API、轻量 Docker、国际中转；**不适合**：对大陆电信/联通/移动低延迟有要求的场景，或者冲着“三网优化”“CN2/CMIN2”来的用途。
-- **没测到的部分**：流媒体/AI 解锁、晚高峰表现、完整 NetQuality 报告（脚本在 BGP 查询阶段跑了 240 秒超时）。这些不写成结论。
+- **CPU 和磁盘能打**：NodeQuality 硬件综合 64674 分（排名 28.8%）；Sysbench 单核 3102 / 多核 11912，Geekbench 5 单核 884 / 多核 2942；4K 随机 Q1 约 5.8k 读 / 3.9k 写，1M 顺序约 1.6–2.6GB/s。
+- **香港本地与国际出口很轻快**：ping 1.1.1.1 约 0.8ms，Cloudflare 50MB 下载 117–188MB/s；香港本地访问腾讯、百度在几毫秒级。
+- **三网严重偏科**：TcpQuality 里联通 4837 最好，31 省多数 0% 丢包、延迟 104–225ms；电信 163 很差，30 个省重传 28–52%，只有陕西 0%（但 222ms），青海 failed；移动 31 个省全部 failed，IPv4 回程基本不通。
+- **IP 质量不错**：广播香港 IP，AS210634 苏州易松；多数据库风险评分低；TikTok/Disney+/Netflix/YouTube/Amazon 解锁，Reddit 受约束，ChatGPT 仅 APP；本地 25 端口出站可用。
+- **适合**：联通用户、香港本地服务、API、国际业务；**不适合**：电信/移动用户做低延迟主力，或者冲着“三网优化/CN2/CMIN2”来的人。
+- **没覆盖**：晚高峰、IPv6 回程、NodeQuality 的 NetQuality/回程段。
 
 <details>
-<summary>一、测试信息与测试限制</summary>
+<summary>一、测试信息与套餐</summary>
 <table>
 <tr><th>项目</th><th>实测信息</th></tr>
-<tr><td>测试对象</td><td>A3 香港测试机（IPv4 已打码为 154.19.43.*）</td></tr>
-<tr><td>测试时间</td><td>2026-12-22 09:03–09:35 CST（闲时）</td></tr>
-<tr><td>系统</td><td>Debian GNU/Linux 13 (trixie)，内核 6.12.38+deb13-cloud-amd64</td></tr>
-<tr><td>虚拟化</td><td>KVM / full，vCPU 4 核</td></tr>
-<tr><td>配置</td><td>AMD EPYC 7C13、12GB RAM、2GB Swap、240GB virtio 盘</td></tr>
-<tr><td>网络</td><td>IPv4 + IPv6，BBR 已开启，25 端口可连外网 SMTP</td></tr>
-<tr><td>未覆盖</td><td>晚高峰 20:00–23:00、流媒体/AI 解锁、NetQuality 完整报告</td></tr>
+<tr><td>商家 / 机房</td><td>VPS.Town · HKG-A3（香港）</td></tr>
+<tr><td>套餐</td><td>VDS.4H8G.标准型.HKG-A3</td></tr>
+<tr><td>配置</td><td>4 vCPU AMD EPYC 7C13、12GB RAM（8G 免费升杯）、240GB 磁盘、3Gbps 共享、4TB/月双向流量</td></tr>
+<tr><td>价格 / 优惠码</td><td>年付 424 元（约 35.3 元/月）；无优惠码</td></tr>
+<tr><td>测试时间</td><td>2026-12-22 09:03–10:59 CST（闲时）</td></tr>
+<tr><td>系统</td><td>Debian GNU/Linux 13 (trixie)，内核 6.12.38+deb13-cloud-amd64；KVM</td></tr>
+<tr><td>网络</td><td>IPv4 + IPv6，BBR 已开启</td></tr>
+<tr><td>未覆盖</td><td>晚高峰 20:00–23:00、IPv6 回程</td></tr>
 </table>
 </details>
 
@@ -41,13 +43,13 @@ ai: "A3 香港机实测：4 核 EPYC、12GB 内存，4K 随机约 4 千 IOPS，�
 <summary>二、系统、CPU 与虚拟化</summary>
 <table>
 <tr><th>项目</th><th>实测</th></tr>
-<tr><td>CPU</td><td>AMD EPYC 7C13 64-Core Processor，4 vCPU，BogoMIPS 3992.46</td></tr>
-<tr><td>虚拟化</td><td>KVM / full，Hypervisor vendor: KVM</td></tr>
-<tr><td>CPU 指令集</td><td>aes、avx、avx2、sse4_1、sse4_2 均可见</td></tr>
-<tr><td>内存 / Swap</td><td>11,967MiB / 2,047MiB（Swap 已启用，不是 0 Swap）</td></tr>
-<tr><td>磁盘</td><td><code>/dev/vda</code> 240GB，挂载 <code>/</code>，可用 196GB；<code>ROTA=1</code>（virtio 下该标记不能单独当机械盘结论）</td></tr>
+<tr><td>CPU</td><td>AMD EPYC 7C13 64-Core Processor，4 vCPU</td></tr>
+<tr><td>虚拟化</td><td>KVM / full，Virtio 网卡</td></tr>
+<tr><td>CPU 指令集</td><td>AES-NI、AVX2、BMI1/2、VT-x/AMD-V、EPT/NPT 均可见</td></tr>
+<tr><td>内存 / Swap</td><td>11.7GiB 可用量级 / 2GB Swap（已启用）</td></tr>
+<tr><td>磁盘</td><td><code>/dev/vda</code> 240GB，可用 194GB；<code>ROTA=1</code> 为 virtio 标识，不能单独当机械盘结论</td></tr>
 <tr><td>拥塞控制</td><td><code>bbr</code></td></tr>
-<tr><td>负载 / Steal</td><td>load 0.00，vmstat 采样 <code>st=0</code>，未看到明显抢占</td></tr>
+<tr><td>负载 / Steal</td><td>load 0.22–0.54，vmstat 采样 <code>st=0</code></td></tr>
 </table>
 </details>
 
@@ -55,56 +57,60 @@ ai: "A3 香港机实测：4 核 EPYC、12GB 内存，4K 随机约 4 千 IOPS，�
 <summary>三、CPU、内存与加密性能</summary>
 <table>
 <tr><th>测试</th><th>结果</th></tr>
-<tr><td>sysbench CPU（单线程 10s）</td><td>3124.46 events/s，总 31254 events，95th 0.35ms</td></tr>
-<tr><td>sysbench 内存带宽</td><td>15,755.29 MiB/s（1M block，10GiB transferred）</td></tr>
+<tr><td>Sysbench CPU（单线程）</td><td>本机 3124 events/s；NodeQuality 单核 3102 / 多核 11912</td></tr>
+<tr><td>Geekbench 5</td><td>单核 884 / 多核 2942</td></tr>
+<tr><td>NodeQuality 硬件综合</td><td>64674 分，排名 28.8%</td></tr>
+<tr><td>Sysbench 内存带宽</td><td>本机 15,755MiB/s；NodeQuality 读取 24,837MB/s、写入 17,690MB/s</td></tr>
 <tr><td>OpenSSL AES-128-GCM（16KB）</td><td>约 3,472.6 MB/s</td></tr>
 <tr><td>OpenSSL ChaCha20-Poly1305（16KB）</td><td>约 2,001.6 MB/s</td></tr>
 </table>
-<p>CPU 有 AES-NI，AES-GCM 实测明显快于 ChaCha20；这台机器不需要为了加密性能特意切 ChaCha20。4 核 EPYC 7C13 的单核和内存带宽对香港轻量业务、API、Docker 和中等并发是够用的。</p>
+<p>CPU 有 AES-NI，AES-GCM 实测明显快于 ChaCha20；不需要为了加密性能特意切 ChaCha20。4 核 EPYC 7C13 的单核和内存带宽对香港轻量业务、API、Docker 够用。</p>
 </details>
 
 <details>
 <summary>四、磁盘 I/O</summary>
 <table>
 <tr><th>测试</th><th>读</th><th>写</th></tr>
-<tr><td>4K 随机混合（50/50，iodepth=16）</td><td>4017 IOPS / 15.7MiB/s</td><td>4024 IOPS / 15.7MiB/s</td></tr>
-<tr><td>64K 随机混合</td><td>2046 IOPS / 128MiB/s</td><td>2045 IOPS / 128MiB/s</td></tr>
-<tr><td>1M 随机混合</td><td>364 IOPS / 365MiB/s</td><td>380 IOPS / 381MiB/s</td></tr>
-<tr><td>dd 顺序写（256MB，fdatasync）</td><td>-</td><td>235 MB/s</td></tr>
-<tr><td>dd 顺序读（256MB，iflag=direct）</td><td>5.5 GB/s</td><td>-</td></tr>
+<tr><td>本机 fio 4K 随机混合（50/50）</td><td>4017 IOPS / 15.7MiB/s</td><td>4024 IOPS / 15.7MiB/s</td></tr>
+<tr><td>本机 fio 64K 随机混合</td><td>2046 IOPS / 128MiB/s</td><td>2045 IOPS / 128MiB/s</td></tr>
+<tr><td>本机 fio 1M 随机混合</td><td>364 IOPS / 365MiB/s</td><td>380 IOPS / 381MiB/s</td></tr>
+<tr><td>NodeQuality FIO 4K Q1</td><td>22.6MB/s / 5.8k IOPS</td><td>15.4MB/s / 3.9k IOPS</td></tr>
+<tr><td>NodeQuality FIO 4K Q32</td><td>58.0MB/s / 15k IOPS</td><td>64.5MB/s / 17k IOPS</td></tr>
+<tr><td>NodeQuality FIO 1M Q8</td><td>1553MB/s / 1.6k IOPS</td><td>2639MB/s / 2.6k IOPS</td></tr>
 </table>
-<p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4 千 IOPS、1M 能到 380MiB/s，实际不是拖后腿的机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题，不能按 <code>ROTA=1</code> 直接判 HDD。建站、Docker、小数据库都可以，但测试盘不是生产盘，重 IO 场景仍建议另挂云盘。</p>
+<p><code>ROTA=1</code> 看起来像机械盘，但 4K 能到 4k–17k IOPS、1M 能到 1.6–2.6GB/s，实际不是机械盘表现；这里更像 virtio 虚拟磁盘的属性显示问题。建站、Docker、小数据库都可以。</p>
 </details>
 
 <details>
-<summary>五、网络线路与三网延迟</summary>
+<summary>五、网络线路与三网实测</summary>
 <table>
 <tr><th>目标</th><th>结果</th></tr>
 <tr><td>ping 1.1.1.1</td><td>avg 0.809ms，0% loss</td></tr>
 <tr><td>ping 8.8.8.8</td><td>avg 0.885ms，0% loss</td></tr>
 <tr><td>ping 119.29.29.29</td><td>avg 2.509ms，0% loss</td></tr>
-<tr><td>ping 223.5.5.5</td><td>avg 858.2ms，20% loss</td></tr>
-<tr><td>ping 202.97.1.1</td><td>avg 161.8ms，40% loss</td></tr>
+<tr><td>ping 202.97.1.1</td><td>avg 161.8ms，40% loss（ICMP 探测）</td></tr>
 <tr><td>ping www.qq.com / www.baidu.com</td><td>2.27ms / 0.60ms</td></tr>
 <tr><td>ping www.163.com / www.taobao.com</td><td>187.2ms / 187.8ms</td></tr>
-<tr><td>curl https://www.baidu.com</td><td>connect 4.8ms，TTFB 30.3ms</td></tr>
-<tr><td>curl https://www.10010.com</td><td>connect 7.4ms，TTFB 185ms</td></tr>
-<tr><td>curl https://www.taobao.com</td><td>connect 627ms，TTFB 6.0s</td></tr>
-<tr><td>curl https://www.189.cn</td><td>connect 1.53s，TTFB 3.90s，HTTP 412</td></tr>
-<tr><td>curl https://www.10086.cn</td><td>15 秒超时</td></tr>
 <tr><td>Cloudflare 50MB 下载</td><td>117.6MB/s、188.1MB/s</td></tr>
 </table>
-<p>mtr 的 IPv4 路径里，访问 www.189.cn 经过 AS51847 → NTT（AS2914，新加坡节点）→ AS4134（202.97.66.30，约 130ms）→ 36.99.250.116（约 156ms）；访问 www.10010.com 则经过 AS749 / AS139341 方向。路径和延迟都说明：这台机的国内方向不是直连优化，部分目标绕得比较远。</p>
-<p>说明：ping 的 40% loss / 20% loss 很可能是中间节点 ICMP 限速，不等于业务丢包；但 163/淘宝约 187ms、189.cn 和 10086 的 HTTP 超时是实际连接体验。完整 NetQuality 因 BGP 查询阶段超时没生成报告，因此上面只列原始 ping / mtr / curl 结果。</p>
+<p><strong>TcpQuality IPv4 回程</strong>（统计 93 项：零丢包 26、1–20% 6、&gt;20% 61）：</p>
+<table>
+<tr><th>运营商</th><th>表现</th></tr>
+<tr><td>联通</td><td>31 省全部正常回程；多数 0% 丢包，江苏/浙江/河南/湖北/湖南 4%，江西 12%；延迟约 104–225ms</td></tr>
+<tr><td>电信</td><td>30 个省重传 28–52%；陕西 0% 但延迟 222ms；青海 failed；延迟约 146–222ms</td></tr>
+<tr><td>移动</td><td>31 个省全部 failed（-1ms / 100%），当前 IPv4 回程基本不可用</td></tr>
+</table>
+<p>mtr 的 IPv4 路径里，访问 www.189.cn 经过 AS51847 → NTT（AS2914，新加坡节点）→ AS4134（202.97.66.30，约 130ms）→ 36.99.250.116（约 156ms）；结论是：<strong>联通方向能看，电信/移动不是优化线路。</strong></p>
 </details>
 
 <details>
-<summary>六、IP、端口与解锁情况</summary>
+<summary>六、IP 质量、解锁与端口</summary>
 <ul>
-<li>IPv4：154.19.43.*，ipinfo 显示香港，AS210634 YSTRONTEK NETWORKS。</li>
-<li>IPv6：2a14:67c1:a040:1::e74，ipwho.is 显示香港，AS213404 YesongIT-HKG-A（Suzhou Yesong Information Technology）。</li>
-<li>25 端口：测试机到 smtp.gmail.com、smtp.qq.com、smtp.163.com 的 25 端口均可连接。</li>
-<li>流媒体/AI 解锁：本次没有逐项测试，不把“IP 干净”“原生解锁”写成结论。</li>
+<li>IPv4：154.19.43.*，香港，AS210634 Suzhou Yesong Information Technology；IP 类型为广播 IP。</li>
+<li>IPv6：2a14:67c1:a040:1::e74，ipwho.is 显示香港，AS213404 YesongIT-HKG-A。</li>
+<li>风险评分：IP2Location 3（低）、Scamalytics 0、ipapi 0.00%、AbuseIPDB 0、DB-IP 低；未被标记代理/Tor。</li>
+<li>流媒体解锁：TikTok（ALISG）、Disney+（HK）、Netflix（HK）、YouTube（US）、Amazon Prime Video（HK）解锁；Reddit 受约束；ChatGPT 仅 APP（HK）。</li>
+<li>25 端口：本地出站可用；邮件连通性测试中 Gmail/Outlook/Yahoo/Apple/QQ/163 等部分可用、部分不通；IP 黑名单数据库 423 项有效记录中 418 正常、3 标记、2 黑名单。</li>
 </ul>
 </details>
 
@@ -112,16 +118,17 @@ ai: "A3 香港机实测：4 核 EPYC、12GB 内存，4K 随机约 4 千 IOPS，�
 <summary>七、评分与适合谁</summary>
 <table>
 <tr><th>维度</th><th>分数</th><th>依据</th></tr>
-<tr><td>CPU / 加密</td><td>4.5 / 5</td><td>EPYC 7C13 四核，单线程 3124 events/s，AES-NI 正常，AES-GCM 约 3.47GB/s</td></tr>
-<tr><td>内存</td><td>4.5 / 5</td><td>12GB 内存 + 2GB Swap，内存带宽约 15.7GiB/s</td></tr>
-<tr><td>磁盘</td><td>4.0 / 5</td><td>4K 约 4,000 IOPS，1M 约 380MiB/s；ROTA=1 但实测为 SSD 级表现</td></tr>
-<tr><td>香港本地 / 国际</td><td>4.5 / 5</td><td>1.1.1.1 0.8ms，Cloudflare 50MB 117–188MB/s，QQ/百度低延迟</td></tr>
-<tr><td>大陆方向线路</td><td>2.5 / 5</td><td>163/淘宝约 187ms，189.cn TTFB 3.9s，10086 超时；不是 CN2/CMIN2 优化</td></tr>
-<tr><td>IP / 端口</td><td>3.5 / 5</td><td>IPv4/IPv6 双栈，25 端口开放；流媒体/AI 未测</td></tr>
-<tr><td>商家透明度 / 性价比</td><td>—</td><td>本次未提供商家、套餐与续费价格，不评分</td></tr>
+<tr><td>CPU / 加密</td><td>4.5 / 5</td><td>EPYC 7C13 四核，Sysbench 单核 3102，GB5 单核 884，AES-NI 正常</td></tr>
+<tr><td>内存</td><td>4.5 / 5</td><td>12GB 内存 + 2GB Swap，内存读取约 24.8GB/s</td></tr>
+<tr><td>磁盘</td><td>4.5 / 5</td><td>4K Q32 约 15k/17k IOPS，1M 约 1.6–2.6GB/s</td></tr>
+<tr><td>香港本地 / 国际</td><td>4.5 / 5</td><td>1.1.1.1 0.8ms，Cloudflare 50MB 117–188MB/s</td></tr>
+<tr><td>大陆联通方向</td><td>4.5 / 5</td><td>TcpQuality 31 省多数 0% 丢包，104–225ms</td></tr>
+<tr><td>大陆电信 / 移动</td><td>1.0 / 5</td><td>电信 30 省重传 28–52%，移动 31 省全 failed</td></tr>
+<tr><td>IP / 解锁</td><td>4.0 / 5</td><td>风险评分低，主流流媒体解锁；Reddit 受约束，ChatGPT 仅 APP</td></tr>
+<tr><td>商家 / 性价比</td><td>4.0 / 5</td><td>VPS.Town 香港 HKG-A3，年付 424 元，无优惠码；4C12G/240G/4TB 这个价不算贵</td></tr>
 </table>
-<p><strong>适合：</strong>香港本地服务、API、Docker、国际业务、对香港本地延迟敏感的转发。</p>
-<p><strong>不适合：</strong>需要大陆三网低延迟、CN2 GIA/CMIN2/9929 优化线路，或者要求流媒体/AI 原生解锁的场景。买之前应先确认价格、流量是否双向计费、晚高峰回程质量。</p>
+<p><strong>适合：</strong>联通用户、香港本地服务、API、Docker、国际业务。</p>
+<p><strong>不适合：</strong>电信/移动用户做大陆低延迟主力，或者要求三网均衡、CN2/CMIN2/9929 优化线路的场景。买之前先看自己宽带是哪家运营商。</p>
 </details>
 
 <details>
@@ -138,14 +145,31 @@ openssl speed -evp chacha20-poly1305 -seconds 3
 
 # 磁盘（限时，文件已删除）
 fio --name=rand4k --filename=/var/tmp/fio.bin --size=512M --rw=randrw --rwmixread=50 --bs=4k --iodepth=16 --numjobs=1 --runtime=8 --time_based --group_reporting
-fio --name=rand64k --filename=/var/tmp/fio.bin --size=512M --rw=randrw --rwmixread=50 --bs=64k --iodepth=16 --numjobs=1 --runtime=8 --time_based --group_reporting
-fio --name=rand1m --filename=/var/tmp/fio.bin --size=512M --rw=randrw --rwmixread=50 --bs=1M --iodepth=8 --numjobs=1 --runtime=8 --time_based --group_reporting
+
+# NodeQuality：跳过 BGP/回程段（y/y/n/n）
+printf "y\ny\nn\nn\n" | TERM=xterm bash /tmp/nodequality.sh -4
+# TcpQuality
+TERM=xterm bash /tmp/tcpquality.sh -v4
 
 # 网络
 ping -4 -c 10 1.1.1.1
-ping -4 -c 10 www.163.com
 mtr -4 -rwz -c 5 -m 16 www.189.cn
-curl -4 -o /dev/null -m 15 -w 'connect=%{time_connect} ttfb=%{time_starttransfer} total=%{time_total}\n' https://www.taobao.com
 curl -o /dev/null -w '%{speed_download} B/s\n' 'https://speed.cloudflare.com/__down?bytes=50000000'</code></pre>
-<p>原始输出保存在测试机的 <code>/root/vps-test/</code>，包含 sysbench、openssl、fio、mtr 和网络请求记录。</p>
+<p>原始输出在测试机 <code>/root/vps-test/</code>；NodeQuality 报告：<code>https://nodequality.com/r/qDdBCCv5RG4YjZoRjYjTW8rct3EF7vtp</code>；TcpQuality 报告：<code>https://tcpquality.ibsgss.uk/r/51RwVskg0U</code>。</p>
+</details>
+
+<details>
+<summary>九、NodeQuality / TcpQuality 结果图</summary>
+
+<p><strong>NodeQuality 硬件 + IP 质量完整报告：</strong></p>
+![NodeQuality 硬件与 IP 质量报告](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图一-NodeQuality报告.png)
+
+<p><strong>TcpQuality IPv4 回程：</strong></p>
+![TcpQuality IPv4 回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图二-TcpQuality-IPv4回程.png)
+
+<p><strong>TcpQuality IPv4 大包回程 / UDP 回程：</strong></p>
+![TcpQuality IPv4 大包回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图三-TcpQuality-IPv4大包回程.png)
+
+![TcpQuality UDP 回程](https://image.kytx.top/file/520blog/VPS-Town-HKG-A3实测/图四-TcpQuality-UDP回程.png)
+
 </details>
