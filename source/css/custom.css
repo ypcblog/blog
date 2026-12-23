@@ -356,3 +356,8 @@ table.vps-net .score { color: #d97706; font-weight: 700; }
 #article-container .netq .netq-r:nth-of-type(8):checked ~ .netq-card .netq-tabs .netq-tab:nth-child(8) { background: var(--nq-line); color: #f0f6fc; }
 #article-container .netq .netq-r:nth-of-type(9):checked ~ .netq-card .netq-tabs .netq-tab:nth-child(9) { background: var(--nq-line); color: #f0f6fc; }
 #article-container .netq .netq-r:nth-of-type(10):checked ~ .netq-card .netq-tabs .netq-tab:nth-child(10) { background: var(--nq-line); color: #f0f6fc; }
+
+/* 三网/教育网表：数据组左对齐；运营商表头左缘对齐该列主线路值起点（短 4 字 / 长 10099->9929） */
+#article-container .netq .netq-tri thead th:not(:first-child) { text-align: left; }
+#article-container .netq .netq-tri thead th.netq-th--short { padding-left: calc(8px + 7.2ch); }
+#article-container .netq .netq-tri thead th.netq-th--long { padding-left: calc(8px + 0.3ch); }
