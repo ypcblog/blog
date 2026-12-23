@@ -319,9 +319,10 @@ table.vps-net .score { color: #d97706; font-weight: 700; }
 #article-container .netq .netq-table thead th { color: #7fe3ff; font-weight: 700; font-size: 0.72rem; }
 #article-container .netq .netq-table tbody th { color: var(--nq-c); font-weight: 700; }
 #article-container .netq .netq-route { color: #f0f6fc; font-weight: 700; margin-right: 0.4em; }
-#article-container .netq .netq-fields { display: inline-grid; grid-template-columns: 11.2ch 5.8ch 4.9ch; column-gap: 0.28em; align-items: baseline; justify-items: start; text-align: left; }
+#article-container .netq .netq-fields { display: inline-grid; grid-template-columns: 11.2ch 5.5ch 4.2ch; column-gap: 0.65em; align-items: baseline; justify-items: start; text-align: left; }
 #article-container .netq .netq-fields .netq-route,
 #article-container .netq .netq-fields .netq-v { margin-right: 0; }
+#article-container .netq .netq-fields .netq-route { justify-self: end; }
 #article-container .netq .netq-v { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 0.35em; }
 #article-container .netq .netq-g { color: var(--nq-g); }
 #article-container .netq .netq-y { color: var(--nq-y); }

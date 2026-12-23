@@ -34,9 +34,9 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 
 **为什么是线路机：**
 
-<table class="vps-net"><tr><th>维度</th><th>电信</th><th>联通</th><th>移动</th></tr><tr><td>去程</td><td>163</td><td>9929</td><td>CMI</td></tr><tr><td>回程</td><td>9929（上海 163）</td><td>9929</td><td>9929</td></tr><tr><td>丢包率</td><td>均值 <span class="score">0.5%</span> · 最高 8%</td><td>均值 <span class="score">1.4%</span> · 最高 8%</td><td>均值 <span class="score">1.7%</span> · 最高 16%</td></tr></table>
+<table class="vps-net"><tr><th>维度</th><th>电信</th><th>联通</th><th>移动</th></tr><tr><td>去程</td><td>163</td><td>9929</td><td>CMI</td></tr><tr><td>回程</td><td>9929（上海 163）</td><td>9929</td><td>9929</td></tr><tr><td>丢包率（闲时）</td><td>均值 <span class="score">0.4%</span> · 最高 12%</td><td>均值 0% · 最高 0%</td><td>均值 0% · 最高 0%</td></tr><tr><td>丢包率（晚高峰）</td><td>均值 <span class="score">0.5%</span> · 最高 8%</td><td>均值 <span class="score">1.4%</span> · 最高 8%</td><td>均值 <span class="score">1.7%</span> · 最高 16%</td></tr></table>
 
-<p class="vps-net-note">去程按同上游德区 9929 公开实测（MeowVPS，2026-08-12，Professional-SUPERQ）；回程与丢包为本机 2026-12-22 20:14 晚高峰 31 省 IPv4 回程实测（均值为 31 省算术平均，最高为单省最大值）。</p>
+<p class="vps-net-note">去程为 2026-12-23 用 Globalping 中国电信/联通/移动探针 traceroute 实测（电信 163→RETN；联通 4837 入口→9929/CUG；移动 CMI→RETN）。丢包率为 31 省 IPv4 回程的省均值 / 单省最高：闲时 2026-12-23 17:47，晚高峰 2026-12-22 20:14。</p>
 
 ## 一、测试信息
 
