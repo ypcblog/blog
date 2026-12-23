@@ -1222,7 +1222,7 @@ dynamicEffect:
 inject:
   head:
     # 自定义css
-    - <link rel="stylesheet" href="/css/custom.css?v=20261223f">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261223g">
 
   bottom:
     # 自定义js
