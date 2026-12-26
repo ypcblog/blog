@@ -1,7 +1,7 @@
 ---
 title: 艾云德国9929实测：200港币年付，三网到底稳不稳？
 date: 2026-12-22 20:50:00
-updated: 2026-12-22 22:38:00
+updated: 2026-12-23 21:51:00
 tags: [德国VPS, VPS测评, 9929, NodeQuality, TcpQuality]
 categories: [VPS测评]
 keywords: 艾云, 破云, BreaCloud, 法兰克福VPS, DE9929, 9929, VPS测评, TcpQuality, NodeQuality
