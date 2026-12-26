@@ -129,7 +129,7 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 ## 三、网络线路与三网实测
 
 <details><summary>展开：网络线路与三网实测</summary>
-<p>这台是便宜的 9929 线路机，不是三网无差别精品：联通、移动回程更完整，上海电信回程落到 163；下方 10 个 Tab 是 2026-12-23 17:47 CST 闲时 TcpQuality --all 一轮实测，晚高峰复核数据见本模块末尾。</p>
+<p></p>
 <section class="netq" aria-label="TCP 回程质量">
 <input class="netq-r" type="radio" name="netq-aiyun" id="netq-aiyun-0" checked>
 <input class="netq-r" type="radio" name="netq-aiyun" id="netq-aiyun-1">
@@ -142,7 +142,7 @@ ai: "艾云 BreaCloud 法兰克福 DE9929 实测：HK$200 年付，1 核 2G、20
 <input class="netq-r" type="radio" name="netq-aiyun" id="netq-aiyun-8">
 <input class="netq-r" type="radio" name="netq-aiyun" id="netq-aiyun-9">
 <div class="netq-card">
-<div class="netq-bar"><div class="netq-head"><span class="netq-title">TCP 回程质量</span><span class="netq-time">2026-12-23 17:47:52 CST</span></div>
+<div class="netq-bar"><div class="netq-head"><span class="netq-title">TCP 回程质量（闲时）</span><span class="netq-time">2026-12-23 17:47:52 CST</span></div>
 <div class="netq-tabs" role="tablist">
 <label class="netq-tab" for="netq-aiyun-0">IPv4回程</label>
 <label class="netq-tab" for="netq-aiyun-1">IPv4大包回程</label>
