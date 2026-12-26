@@ -1,52 +1,24 @@
 /* ==========================================================================
- * MeowVPS Fusion — 七大板块一站式深色终端融合样式（100% CSP style-src 'self' 无内联样式）
- * 延续 MeowVPS 清爽浅色外框 + .ipq .term (#0f1419 / #161c23 / #56c2d6) 标志性终端视觉
+ * agentblog (www.520blog.top) — 全维 IP 检测六大板块深色报告面板样式（100% CSP style-src 'self' 无内联样式）
+ * 外层采用 AnZhiYu #f7f9fe / #ffffff / #425AEF 博客文章卡片，内层采用 #0d1117 / #161b22 / #39c5d6 报告代码块
  * ========================================================================== */
 
-.mw-logo-tag {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 7px;
-  border-radius: 6px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  vertical-align: middle;
-  background: var(--qs-brand-soft);
-  color: var(--qs-brand);
-  border: 1px solid rgba(79, 70, 229, 0.25);
-}
-
-.tools-menu.tools-menu-wide {
-  min-width: 540px;
-}
-
-.ip-lookup-container.fusion-container {
-  max-width: 1160px;
-}
-
-.fusion-container .qs {
-  max-width: 980px;
-  margin-bottom: 1.25rem;
-}
-
-.fusion-container .ipq {
-  max-width: 1140px;
-}
-
+.ip-lookup-container.fusion-container,
+.fusion-container .qs,
+.fusion-container .ipq,
 .fusion-container .ipq-note,
 .fusion-container .ipq-proxy-banner,
 .fusion-container .ipq-share {
-  max-width: 1140px;
+  max-width: 100%;
 }
 
 /* ==================== 双栈本机出口快捷条 ==================== */
 .dual-stack-bar {
-  margin-top: 10px;
-  padding: 7px 12px;
+  margin-top: 12px;
+  padding: 8px 14px;
   border-radius: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
+  background: var(--az-second-bg);
+  border: 1px solid var(--az-border);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -94,18 +66,18 @@
   font-weight: 700;
 }
 
-/* ==================== 吸顶七大板块终端锚点导航栏 ==================== */
+/* ==================== 吸顶总览与六大板块终端导航栏 ==================== */
 .sec-anchor-nav {
   position: sticky;
-  top: 78px;
+  top: 68px;
   z-index: 44;
-  max-width: 1140px;
+  max-width: 100%;
   margin: 0 auto 14px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: rgba(15, 20, 25, 0.94);
-  border: 1px solid #26303c;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(13, 17, 23, 0.95);
+  border: 1px solid #30363d;
+  box-shadow: 0 10px 26px rgba(13, 17, 23, 0.2);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -155,12 +127,12 @@
 .sec-pill.is-active {
   color: #ffffff;
   font-weight: 700;
-  background: rgba(79, 70, 229, 0.28);
-  border-color: rgba(107, 126, 255, 0.55);
+  background: #425aef;
+  border-color: #5d73f5;
 }
 
 .sec-pill.is-active .sec-num {
-  color: #7ee787;
+  color: #ffffff;
 }
 
 .sec-anchor-tools {

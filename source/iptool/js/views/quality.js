@@ -1,19 +1,18 @@
 /**
- * quality.js — MeowVPS Fusion 单页一站式全维终端检测工作台
- * 吸顶 6 板块锚点导航 + 统一 MeowVPS 深色终端风面板：
- *   01 · IP 信息（11+ 多源归属、RDAP 原生/广播校准、6 段纯净度刻度、8 库类型对照）
+ * quality.js — agentblog (www.520blog.top) 单页一站式全维终端检测工作台
+ * 吸顶总览与 6 大模块切换导航 + 博客文章嵌入式深色终端风面板：
+ *   01 · IP 信息（11+ 多源归属、RDAP 原生/广播校准、6 段纯净度刻度、多库类型对照）
  *   02 · 风险监测（4 维风险投票卡、8 源风险评分条、12 库 × 8 维风险因子矩阵、黑名单）
  *   03 · BGP 拓扑（RIPE Stat 5 列交互式 SVG 上游骨干拓扑图，支持节点下钻切换）
  *   04 · ASN 拓扑（双向星型上下游邻居互联 SVG 拓扑图）
- *   05 · AI 可用性评估（16 大主流 AI 服务 · 炫彩品牌小块块矩阵）
- *   06 · 平台可用性评估（6 大核心场景炫彩块 + 19 个全球平台小块块矩阵）
+ *   05 · AI 可用性评估（16 大主流 AI 服务分组评估矩阵）
+ *   06 · 平台可用性评估（4 大业务类别 19 个全球平台评估矩阵）
  */
 import { apiGet, apiPost, errorMessage, resolveApiUrl } from '../lib/api.js';
 import { esc, countryName, flagEmoji } from '../lib/format.js';
 import { toast, copyWithToast } from '../lib/ui.js';
-import { getHistory, addHistory } from '../lib/store.js';
 import { looksLikeProxy, trimQuery } from '../lib/input.js';
-import { historyEntryFor, buildExport, exportFilename } from '../lib/meow.js';
+import { buildExport, exportFilename } from '../lib/meow.js';
 import { AI_SERVICES, PLATFORMS, indexTrace, normalizeHost } from '../lib/servicelists.js';
 import { scrollToSection } from '../app.js';
 import {
@@ -519,7 +518,7 @@ function renderMasterTerminalHtml(state) {
       <div class="term">
         <div class="tbar">
           <span class="dots" aria-hidden="true"><i class="dot dot-r"></i><i class="dot dot-y"></i><i class="dot dot-g"></i></span>
-          <span class="tbar-title" data-role="term-title">MeowVPS ${isAll ? '全维终端检测报告' : `模块视图 [${esc(curNum)} ${esc(curLabel)}]`} · ${esc(shownIp)}</span>
+          <span class="tbar-title" data-role="term-title">www.520blog.top · ${isAll ? '全维 IP 检测报告' : `模块视图 [${esc(curNum)} ${esc(curLabel)}]`} · ${esc(shownIp)}</span>
           <div class="tbar-actions">${actionBtns}</div>
         </div>
         <div class="tbody">
@@ -695,8 +694,8 @@ function renderMasterTerminalHtml(state) {
           </section>
 
           <div class="foot">
-            <span>${esc(timePrefix)}：${esc(formatUtc8(q.checkedAt))} · MeowVPS Fusion</span>
-            <span>自动打码截图 · 代理凭据零留存 · 严格本地隐私保护</span>
+            <span>${esc(timePrefix)}：${esc(formatUtc8(q.checkedAt))} · agentblog (www.520blog.top)</span>
+            <span>自动打码截图 · 代理凭据零留存 · 严格隐私保护</span>
           </div>
         </div>
       </div>
@@ -730,11 +729,11 @@ function downloadMaskedScreenshot(quality, state = {}) {
   const mono = '13px "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei", monospace';
   const monoBold = 'bold 13.5px "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei", monospace';
 
-  g.fillStyle = '#0f1419';
+  g.fillStyle = '#0d1117';
   g.fillRect(0, 0, W, H);
-  g.fillStyle = '#161c23';
+  g.fillStyle = '#161b22';
   g.fillRect(0, 0, W, 38);
-  g.strokeStyle = '#232a33';
+  g.strokeStyle = '#30363d';
   g.lineWidth = 1;
   g.strokeRect(0.5, 0.5, W - 1, H - 1);
 
@@ -745,8 +744,8 @@ function downloadMaskedScreenshot(quality, state = {}) {
     g.fill();
   }
   g.font = mono;
-  g.fillStyle = '#7d8794';
-  g.fillText(`MeowVPS Fusion 全维检测报告 · ${maskedIp}（已自动打码）`, 72, 24);
+  g.fillStyle = '#8b949e';
+  g.fillText(`www.520blog.top · agentblog 全维 IP 检测报告 · ${maskedIp}（已自动打码）`, 72, 24);
 
   g.font = 'bold 15.5px "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei", monospace';
   g.fillStyle = '#f1f4f8';
@@ -873,8 +872,8 @@ function downloadMaskedScreenshot(quality, state = {}) {
 
   drawRule(H - 42);
   g.font = '12px "JetBrains Mono", Consolas, monospace';
-  g.fillStyle = '#7d8794';
-  g.fillText(`报告时间：${formatUtc8(q.checkedAt)} · MeowVPS Fusion · 自动打码导出`, 24, H - 18);
+  g.fillStyle = '#8b949e';
+  g.fillText(`报告时间：${formatUtc8(q.checkedAt)} · agentblog (www.520blog.top) · 自动打码导出`, 24, H - 18);
 
   canvas.toBlob((blob) => {
     if (!blob) {
@@ -884,7 +883,7 @@ function downloadMaskedScreenshot(quality, state = {}) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `meowvps-fusion-${maskedIp.replace(/[^a-zA-Z0-9._-]/g, '_')}.png`;
+    a.download = `520blog-ipcheck-${maskedIp.replace(/[^a-zA-Z0-9._-]/g, '_')}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -933,12 +932,15 @@ async function detectVisitorDualStack(signal) {
 
 /* ==================== 主视图入口 ==================== */
 export default async function renderQuality(root, ctx) {
-  const recent = getHistory().slice(0, 4);
-
   root.innerHTML = `
     <div class="ip-lookup-container fusion-container">
       <section class="qs" data-qs="d">
-        <h1>IP质量 & 全维网络拓扑检测</h1>
+        <div class="az-post-meta">
+          <span class="az-cat-pill">agentblog · 在线检测</span>
+          <span class="az-meta-dot">·</span>
+          <span>多源风控情报 · BGP/ASN 路由拓扑 · AI 与流媒体可用性</span>
+        </div>
+        <h1>IP 质量 &amp; 全维网络拓扑检测</h1>
         <form id="ip-search-form" class="search-section" autocomplete="off" novalidate>
           <label class="qs-field" for="ipInput">
             <svg class="qs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -946,14 +948,13 @@ export default async function renderQuality(root, ctx) {
               placeholder="输入 IPv4 / IPv6 / 域名 / AS13335 或 用户名:密码@IP:端口"
               aria-label="输入 IP、域名、ASN 或代理格式">
           </label>
-          <button type="submit" id="searchBtn" class="search-btn">Query</button>
+          <button type="submit" id="searchBtn" class="search-btn">开始检测</button>
           <button type="button" id="proxyCheckBtn" class="proxy-check-btn proxy-check-disabled" disabled>代理检测</button>
         </form>
-        <p class="qs-hint">一站式覆盖：<b>IP信息 · 风险监测 · BGP拓扑 · ASN拓扑 · AI可用性评估 · 平台可用性评估</b></p>
+        <p class="qs-hint">一站式覆盖：<code>01 IP信息</code> <code>02 风险监测</code> <code>03 BGP拓扑</code> <code>04 ASN拓扑</code> <code>05 AI可用性</code> <code>06 平台可用性</code></p>
         <div class="qs-quick">
-          <span>示例：</span>
+          <span>快速示例：</span>
           ${QUICK_EXAMPLES.map((ex) => `<button type="button" class="qs-pill" data-fill="${esc(ex)}">${esc(ex)}</button>`).join('')}
-          ${recent.length ? `<span>· 最近：</span>${recent.map((h) => `<button type="button" class="qs-pill" data-query="${esc(h.query)}">${esc(h.query)}</button>`).join('')}` : ''}
         </div>
         <div id="dualStackBar" class="dual-stack-bar" hidden></div>
       </section>
@@ -1107,7 +1108,7 @@ export default async function renderQuality(root, ctx) {
       const isMasked = Boolean(state.hideIp || state.quality.masked);
       const rawIp = state.quality.ip || state.quality.query?.ip || '—';
       const shownIp = isMasked ? maskIpDisplay(rawIp) : rawIp;
-      titleEl.textContent = `MeowVPS ${isAll ? '全维终端检测报告' : `模块视图 [${num} ${label}]`} · ${shownIp}`;
+      titleEl.textContent = `www.520blog.top · ${isAll ? '全维 IP 检测报告' : `模块视图 [${num} ${label}]`} · ${shownIp}`;
     }
 
     if (scroll && resultEl.firstElementChild) {
@@ -1123,7 +1124,7 @@ export default async function renderQuality(root, ctx) {
     syncActiveTabUi({ scroll });
   }
 
-  window.addEventListener('meow:switch-sec', (e) => {
+  window.addEventListener('iptool:switch-sec', (e) => {
     const nextSec = e.detail?.secId || 'all';
     setActiveTab(nextSec, { scroll: true });
   }, { signal: ctx.signal });
@@ -1417,8 +1418,6 @@ export default async function renderQuality(root, ctx) {
         state.proxyMeta = null;
         refreshReportDom();
         hydrateSecondaryModules(res.quality, seq);
-        const histEntry = historyEntryFor(res.quality, 'ip');
-        if (histEntry) addHistory(histEntry);
         ctx.syncQueryState?.(raw, '');
         const nextHash = `#/?q=${encodeURIComponent(raw)}`;
         if (location.hash !== nextHash && !ctx.targetSec) {
@@ -1536,7 +1535,7 @@ export default async function renderQuality(root, ctx) {
         const jsonUrl = resolveApiUrl(res.jsonUrl).startsWith('http')
           ? resolveApiUrl(res.jsonUrl)
           : `${location.origin}${resolveApiUrl(res.jsonUrl)}`;
-        const mdEmbed = `[MeowVPS 全维检测报告 ${maskIpDisplay(state.quality.ip)}](${pageUrl})`;
+        const mdEmbed = `[agentblog IP 检测报告 ${maskIpDisplay(state.quality.ip)}](${pageUrl})`;
         shareEl.innerHTML = `
           <div class="hd">
             <div>只读打码分享链接<small>（IP、BGP 前缀与主机名已在服务端不可逆打码）</small></div>

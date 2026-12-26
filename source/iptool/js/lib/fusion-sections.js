@@ -1,10 +1,10 @@
 /**
- * fusion-sections.js — MeowVPS Fusion 六大板块终端化渲染引擎（零内联样式 / 100% CSP 安全）
+ * fusion-sections.js — agentblog (www.520blog.top) 六大板块终端化渲染引擎（零内联样式 / 100% CSP 安全）
  * - 03 · BGP 拓扑：5 列上游骨干路由路径 SVG 图
  * - 04 · ASN 拓扑：双向星型/三栏上下游邻居互联 SVG 拓扑图
- * - 05 · AI 可用性评估：16 项主流 AI 服务矩阵 + 到各网站的实时延迟显示
- * - 06 · 平台可用性评估：6 大场景仪表 + 19 项全球平台矩阵 + 到各网站的实时延迟显示
- * - 数据源 API Key 可视化对接弹窗（对应原站“需登录”商业数据库自助免费/付费 Key 对接）
+ * - 05 · AI 可用性评估：16 项主流 AI 服务分组评估矩阵
+ * - 06 · 平台可用性评估：4 大业务分类 19 项全球主流平台评估矩阵
+ * - 数据源 API Key 可视化对接弹窗
  */
 import { esc, countryName, flagEmoji } from './format.js';
 import { resolveAssetUrl } from './api.js';
@@ -282,7 +282,7 @@ export function renderRiskOverviewCards(quality) {
 }
 
 /* =========================================================================
- * 03 · BGP 拓扑（MeowVPS 深色终端风 5 列上游骨干路径 SVG 图）
+ * 03 · BGP 拓扑（深色终端风 5 列上游骨干路径 SVG 图）
  * ========================================================================= */
 export function renderBgpTerminalSection(asnData, originInfo = {}, { loading = false, error = '' } = {}) {
   const asn = Number(asnData?.asn || originInfo.asn || 0);
@@ -686,7 +686,7 @@ export function renderAsnTopologySection(asnData, rdapAsn, quality, { loading = 
 }
 
 /* =========================================================================
- * 辅助：把 MeowVPS quality 转换为 servicelists.js 的报告摘要 & 延迟格式化
+ * 辅助：把 quality 报告转换为 servicelists.js 的评估摘要
  * ========================================================================= */
 export function buildSummaryFromQuality(quality) {
   if (!quality || typeof quality !== 'object') return null;
@@ -1047,7 +1047,7 @@ export function renderApiKeysModalInner(configured = {}) {
     <form id="apiKeysForm" class="keys-modal-body" autocomplete="off">
       <div class="keys-note">
         <b>为什么原站会显示「需登录」？</b> 因为 ipregistry、ipdata、AbuseIPDB、IPQS、MaxMind Insights 等接口有每日免费额度或按次计费，原站为防游客刷爆配额做了登录拦截。<br>
-        在本项目中后端已内置全部官方直连接口：点击下方各平台<b>「免费申请 Key ↗」</b>注册后粘贴保存，即可<b>免重启热生效</b>（仅保存在你本机 <code>meowvps-fusion/.env</code>）。
+        在本项目中后端已内置全部官方直连接口：点击下方各平台<b>「免费申请 Key ↗」</b>注册后粘贴保存，即可<b>免重启热生效</b>（仅保存在服务端本地 <code>.env</code>）。
       </div>
       <div class="keys-grid">
         ${PROVIDER_KEY_SPECS.map((spec) => {
@@ -1298,7 +1298,7 @@ export function buildCopyReportText(state = {}, targetSec = 'all') {
     'sec-platform': buildSec06,
   };
 
-  const headLine = `=== MeowVPS Fusion 检测报告 · ${shownIp} ===`;
+  const headLine = `=== agentblog (www.520blog.top) IP 检测报告 · ${shownIp} ===`;
   if (targetSec && targetSec !== 'all' && builders[targetSec]) {
     return `${headLine}\n${builders[targetSec]()}`;
   }

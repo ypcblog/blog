@@ -1,5 +1,5 @@
-// meowvps/public/js/lib/meow.js — IP 质量台 MeowVPS 风格的展示层工具（原创实现）
-// MeowVPS 风格 IP 质量查询：纯数据整理 / 评分环 / 11 源字段对照 / 分享链接 / 导出辅助。
+// agentblog (www.520blog.top) — IP 质量与多源数据整理工具（原创实现）
+// 纯数据整理 / 评分环 / 11 源字段对照 / 分享链接 / 导出辅助。
 // 本文件不触碰 DOM，可在 Node 中直接导入做纯函数验证；所有动态文本由视图层 esc() 输出。
 
 import { trimQuery, looksLikeProxy } from './input.js';
@@ -1569,14 +1569,14 @@ export function historyEntryFor(n) {
 /** 构建导出 JSON（不含代理凭据；分享快照只含服务端打码后的数据）。 */
 export function buildExport(n) {
   if (!n || typeof n !== 'object') {
-    return { tool: 'meowvps', feature: 'quality', exportedAt: new Date().toISOString() };
+    return { tool: 'agentblog-iptool', site: 'https://www.520blog.top/iptool/', feature: 'quality', exportedAt: new Date().toISOString() };
   }
   const mode = n.mode || 'query';
   const out = {
-    tool: 'meowvps',
+    tool: 'agentblog-iptool',
+    site: 'https://www.520blog.top/iptool/',
     feature: 'quality',
-    style: 'MeowVPS-inspired',
-    schema: 'meowvps.quality.export.v1',
+    schema: 'agentblog.iptool.export.v1',
     exportedAt: new Date().toISOString(),
     mode,
   };
@@ -1623,7 +1623,10 @@ export function buildExport(n) {
 }
 
 /** 生成导出文件名（安全字符）。 */
-export function exportFilename(n, prefix = 'ip-quality') {
+export function exportFilename(n, prefix = '520blog-ipcheck') {
+  const safePrefix = !prefix || prefix === 'ip' || prefix === 'proxy' || prefix === 'share'
+    ? '520blog-ipcheck'
+    : prefix;
   const baseRaw = String(
     n?.ip || n?.proxy?.host || n?.share?.id || n?.query?.raw || n?.query?.display || 'result',
   );
@@ -1631,5 +1634,5 @@ export function exportFilename(n, prefix = 'ip-quality') {
   const d = new Date();
   const pad = (x) => String(x).padStart(2, '0');
   const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-  return `${prefix}-${base}-${stamp}.json`;
+  return `${safePrefix}-${base}-${stamp}.json`;
 }
