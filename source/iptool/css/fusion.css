@@ -1,0 +1,1003 @@
+/* ==========================================================================
+ * MeowVPS Fusion — 七大板块一站式深色终端融合样式（100% CSP style-src 'self' 无内联样式）
+ * 延续 MeowVPS 清爽浅色外框 + .ipq .term (#0f1419 / #161c23 / #56c2d6) 标志性终端视觉
+ * ========================================================================== */
+
+.mw-logo-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  background: var(--qs-brand-soft);
+  color: var(--qs-brand);
+  border: 1px solid rgba(79, 70, 229, 0.25);
+}
+
+.tools-menu.tools-menu-wide {
+  min-width: 540px;
+}
+
+.ip-lookup-container.fusion-container {
+  max-width: 1160px;
+}
+
+.fusion-container .qs {
+  max-width: 980px;
+  margin-bottom: 1.25rem;
+}
+
+.fusion-container .ipq {
+  max-width: 1140px;
+}
+
+.fusion-container .ipq-note,
+.fusion-container .ipq-proxy-banner,
+.fusion-container .ipq-share {
+  max-width: 1140px;
+}
+
+/* ==================== 双栈本机出口快捷条 ==================== */
+.dual-stack-bar {
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  color: var(--qs-muted);
+}
+
+.dual-stack-bar[hidden] {
+  display: none;
+}
+
+.ds-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--qs-brand-soft);
+  color: var(--qs-brand);
+}
+
+.ds-ip-btn {
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: rgb(var(--black));
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ds-ip-btn:hover,
+.ds-ip-btn.is-current {
+  border-color: var(--qs-brand);
+  color: var(--qs-brand);
+  font-weight: 700;
+}
+
+/* ==================== 吸顶七大板块终端锚点导航栏 ==================== */
+.sec-anchor-nav {
+  position: sticky;
+  top: 78px;
+  z-index: 44;
+  max-width: 1140px;
+  margin: 0 auto 14px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(15, 20, 25, 0.94);
+  border: 1px solid #26303c;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sec-anchor-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sec-anchor-links::-webkit-scrollbar {
+  display: none;
+}
+
+.sec-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9aa5b4;
+  font: 12.5px/1.35 var(--mono);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sec-pill .sec-num {
+  color: #56c2d6;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.sec-pill:hover {
+  color: #f1f4f8;
+  background: rgba(86, 194, 214, 0.08);
+}
+
+.sec-pill.is-active {
+  color: #ffffff;
+  font-weight: 700;
+  background: rgba(79, 70, 229, 0.28);
+  border-color: rgba(107, 126, 255, 0.55);
+}
+
+.sec-pill.is-active .sec-num {
+  color: #7ee787;
+}
+
+.sec-anchor-tools {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sec-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #303946;
+  background: #171e27;
+  color: #d7dde5;
+  font: 12px/1.35 var(--mono);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sec-tool-btn:hover {
+  border-color: #56c2d6;
+  color: #ffffff;
+}
+
+.sec-tool-btn.is-on {
+  border-color: #3fb950;
+  color: #7ee787;
+  background: rgba(63, 185, 80, 0.14);
+}
+
+.sec-tool-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ==================== 终端锚点章节通用布局 ==================== */
+.f-sec {
+  scroll-margin-top: 144px;
+}
+
+.f-sec[hidden],
+.ipq .rule[hidden] {
+  display: none !important;
+}
+
+.f-sec-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sec-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sec-copy-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.f-sec-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 4px 0 10px;
+}
+
+.f-sec-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--t-title);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.f-sec-idx {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: rgba(86, 194, 214, 0.14);
+  border: 1px solid rgba(86, 194, 214, 0.35);
+  color: var(--t-key);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.f-sec-sub {
+  color: var(--t-dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.f-sec-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 终端小胶囊按钮（用于筛选 / 刷新 / 切换 ASN） */
+.t-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid #2e3744;
+  background: #151b23;
+  color: var(--t-dim);
+  font: 12px/1.45 var(--mono);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.t-chip:hover {
+  border-color: var(--t-key);
+  color: var(--t-title);
+}
+
+.t-chip.is-active {
+  background: rgba(86, 194, 214, 0.16);
+  border-color: var(--t-key);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.t-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 1px solid #354152;
+  background: #1a222c;
+  color: var(--t-fg);
+  font: 12px/1.45 var(--mono);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.t-btn:hover:not(:disabled) {
+  border-color: var(--t-key);
+  color: #ffffff;
+}
+
+.t-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.t-link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--t-key);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(86, 194, 214, 0.45);
+  cursor: pointer;
+}
+
+.t-link-btn:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+/* ==================== 01 · IP 信息增强：6 段纯净度刻度轨 & 多源归属共识 ==================== */
+.score-track-box {
+  margin: 10px 0 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #141a22;
+  border: 1px solid #242d38;
+}
+
+.score-track-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.score-big {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.score-track-bar {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin: 6px 0 4px;
+}
+
+.st-seg {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.st-s1 { width: 30%; background: #cf222e; }
+.st-s2 { width: 20%; background: #d97706; }
+.st-s3 { width: 20%; background: #d29922; }
+.st-s4 { width: 10%; background: #65a30d; }
+.st-s5 { width: 10%; background: #2ea043; }
+.st-s6 { width: 10%; background: #1a7f37; }
+
+.score-pin {
+  position: absolute;
+  top: -3px;
+  width: 6px;
+  height: 16px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #0f1419, 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+.score-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--t-dim);
+}
+
+.consensus-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--t-rule);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cons-cell {
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #141a22;
+  border: 1px solid #222a35;
+}
+
+.cons-k {
+  font-size: 11.5px;
+  color: var(--t-dim);
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cons-v {
+  margin-top: 2px;
+  font-weight: 700;
+  color: var(--t-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 02 · 风险监测：4 维风险投票终端卡 ==================== */
+.rv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rv-card {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #141a22;
+  border: 1px solid #232b36;
+}
+
+.rv-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #26303d;
+  font-weight: 700;
+  color: var(--t-title);
+  font-size: 12.5px;
+}
+
+.rv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.rv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rv-sub-title {
+  margin: 12px 0 6px;
+  color: var(--t-key);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+/* ==================== 03 · BGP 拓扑（5 列深色终端 SVG 路径图） ==================== */
+.t-bgp-panel {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #131921;
+  border: 1px solid #232c37;
+}
+
+.t-bgp-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.t-bgp-cols-hd {
+  min-width: 860px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #26303c;
+  font-size: 11.5px;
+}
+
+.t-bgp-cols-hd b {
+  display: block;
+  color: var(--t-key);
+}
+
+.t-bgp-cols-hd small {
+  color: var(--t-dim);
+  font-size: 11px;
+}
+
+.t-bgp-svg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+
+.t-bgp-svg .bgp-node {
+  cursor: pointer;
+}
+
+.t-bgp-svg .bgp-node:hover rect {
+  filter: brightness(1.22);
+}
+
+.t-bgp-legend {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--t-dim);
+}
+
+.t-legend-items {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.t-leg-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.t-leg-origin { background: #2ea043; }
+.t-leg-transit { background: #56c2d6; }
+.t-leg-tier1 { background: #6b7eff; }
+
+/* ==================== 04 · ASN 拓扑（双向星型互联 SVG 拓扑图） ==================== */
+.asn-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background: #141a22;
+  border: 1px solid #232c37;
+  font-size: 12px;
+}
+
+.asn-meta-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.t-asn-cols-hd {
+  min-width: 860px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #26303c;
+  font-size: 11.5px;
+}
+
+.t-asn-cols-hd > div:nth-child(2) {
+  text-align: center;
+}
+
+.t-asn-cols-hd > div:nth-child(3) {
+  text-align: right;
+}
+
+.t-asn-cols-hd b {
+  display: block;
+  color: var(--t-key);
+}
+
+.t-asn-cols-hd small {
+  color: var(--t-dim);
+  font-size: 11px;
+}
+
+.t-leg-down {
+  background: #d29922;
+}
+
+/* ==================== 05 & 06 · 清爽分组三列简约卡片（低视觉疲劳 · 清晰层级） ==================== */
+.t-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.t-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eval-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eval-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.eval-group-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 4px;
+  border-bottom: 1px dashed #222b36;
+}
+
+.eval-group-title {
+  color: #93c5db;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.eval-group-cnt {
+  color: #6b7787;
+  font-size: 11.5px;
+}
+
+.eval-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.eval-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #141a22;
+  border: 1px solid #222b36;
+  cursor: default;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.eval-tile:hover {
+  background: #18202b;
+  border-color: #313f50;
+}
+
+.et-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.et-icon-wrap {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.et-icon-wrap.is-fallback {
+  background: #1b2430;
+  border-color: #293545;
+}
+
+.et-ico {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.et-ico[hidden],
+.et-mark[hidden] {
+  display: none;
+}
+
+.et-mark {
+  color: #9db4ce;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.et-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.et-score {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.et-score.is-good { color: #57d178; }
+.et-score.is-warn { color: #e3b341; }
+.et-score.is-bad { color: #f47067; }
+
+.et-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.et-name {
+  color: #eef3f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.et-sub {
+  color: #6e7b8b;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.et-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.et-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.et-status.is-good {
+  color: #57d178;
+  background: rgba(46, 160, 67, 0.12);
+  border: 1px solid rgba(63, 185, 80, 0.25);
+}
+
+.et-status.is-warn {
+  color: #e3b341;
+  background: rgba(210, 153, 34, 0.12);
+  border: 1px solid rgba(210, 153, 34, 0.26);
+}
+
+.et-status.is-bad {
+  color: #f47067;
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid rgba(248, 81, 73, 0.26);
+}
+
+/* ==================== 数据源 API Key 可视化配置弹窗 ==================== */
+
+.keys-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(10, 14, 20, 0.66);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px 14px;
+}
+
+.keys-modal-overlay[hidden] {
+  display: none;
+}
+
+.keys-modal {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #0f1419;
+  color: #d7dde5;
+  border: 1px solid #2b3542;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  font: 13px/1.6 var(--mono);
+}
+
+.keys-modal-hd {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 13px 18px;
+  background: #161c23;
+  border-bottom: 1px solid #26303c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.keys-modal-hd strong {
+  color: #f1f4f8;
+  font-size: 14px;
+}
+
+.keys-modal-body {
+  padding: 14px 18px 18px;
+}
+
+.keys-note {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #141c25;
+  border: 1px solid #263344;
+  color: #9bb0c7;
+  font-size: 12px;
+}
+
+.keys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key-field {
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: #141a22;
+  border: 1px solid #232c38;
+}
+
+.key-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.key-field-top b {
+  color: #56c2d6;
+}
+
+.key-field-top a {
+  color: #8b97ff;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.key-field input {
+  width: 100%;
+  height: 33px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid #2d3846;
+  background: #0c1015;
+  color: #f1f4f8;
+  font: 12px/1 var(--mono);
+}
+
+.key-field input:focus {
+  outline: none;
+  border-color: #56c2d6;
+}
+
+.key-quota {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #7d8794;
+}
+
+.keys-modal-ft {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #283240;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.t-empty-box {
+  padding: 18px 14px;
+  border-radius: 6px;
+  background: #141a22;
+  border: 1px dashed #2a3442;
+  color: var(--t-dim);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .keys-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 980px) {
+  .rv-grid,
+  .eval-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .asn-overview-grid,
+  .asn-nei-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sec-anchor-nav {
+    top: 64px;
+    flex-wrap: wrap;
+  }
+  .consensus-row,
+  .rv-grid,
+  .eval-tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CSP-safe 百分比左偏移工具类（0..100%，供纯净度刻度指针定位，零内联 style） */
+.pct-l-0{left:0%}.pct-l-1{left:1%}.pct-l-2{left:2%}.pct-l-3{left:3%}.pct-l-4{left:4%}
+.pct-l-5{left:5%}.pct-l-6{left:6%}.pct-l-7{left:7%}.pct-l-8{left:8%}.pct-l-9{left:9%}
+.pct-l-10{left:10%}.pct-l-11{left:11%}.pct-l-12{left:12%}.pct-l-13{left:13%}.pct-l-14{left:14%}
+.pct-l-15{left:15%}.pct-l-16{left:16%}.pct-l-17{left:17%}.pct-l-18{left:18%}.pct-l-19{left:19%}
+.pct-l-20{left:20%}.pct-l-21{left:21%}.pct-l-22{left:22%}.pct-l-23{left:23%}.pct-l-24{left:24%}
+.pct-l-25{left:25%}.pct-l-26{left:26%}.pct-l-27{left:27%}.pct-l-28{left:28%}.pct-l-29{left:29%}
+.pct-l-30{left:30%}.pct-l-31{left:31%}.pct-l-32{left:32%}.pct-l-33{left:33%}.pct-l-34{left:34%}
+.pct-l-35{left:35%}.pct-l-36{left:36%}.pct-l-37{left:37%}.pct-l-38{left:38%}.pct-l-39{left:39%}
+.pct-l-40{left:40%}.pct-l-41{left:41%}.pct-l-42{left:42%}.pct-l-43{left:43%}.pct-l-44{left:44%}
+.pct-l-45{left:45%}.pct-l-46{left:46%}.pct-l-47{left:47%}.pct-l-48{left:48%}.pct-l-49{left:49%}
+.pct-l-50{left:50%}.pct-l-51{left:51%}.pct-l-52{left:52%}.pct-l-53{left:53%}.pct-l-54{left:54%}
+.pct-l-55{left:55%}.pct-l-56{left:56%}.pct-l-57{left:57%}.pct-l-58{left:58%}.pct-l-59{left:59%}
+.pct-l-60{left:60%}.pct-l-61{left:61%}.pct-l-62{left:62%}.pct-l-63{left:63%}.pct-l-64{left:64%}
+.pct-l-65{left:65%}.pct-l-66{left:66%}.pct-l-67{left:67%}.pct-l-68{left:68%}.pct-l-69{left:69%}
+.pct-l-70{left:70%}.pct-l-71{left:71%}.pct-l-72{left:72%}.pct-l-73{left:73%}.pct-l-74{left:74%}
+.pct-l-75{left:75%}.pct-l-76{left:76%}.pct-l-77{left:77%}.pct-l-78{left:78%}.pct-l-79{left:79%}
+.pct-l-80{left:80%}.pct-l-81{left:81%}.pct-l-82{left:82%}.pct-l-83{left:83%}.pct-l-84{left:84%}
+.pct-l-85{left:85%}.pct-l-86{left:86%}.pct-l-87{left:87%}.pct-l-88{left:88%}.pct-l-89{left:89%}
+.pct-l-90{left:90%}.pct-l-91{left:91%}.pct-l-92{left:92%}.pct-l-93{left:93%}.pct-l-94{left:94%}
+.pct-l-95{left:95%}.pct-l-96{left:96%}.pct-l-97{left:97%}.pct-l-98{left:98%}.pct-l-99{left:99%}
+.pct-l-100{left:100%}

@@ -1,0 +1,361 @@
+/* IP 质量台 · 查询历史页（history.js）专用样式
+   共享设计令牌与基础组件（card / btn / badge / alert / empty / skeleton / page-head / chip）
+   来自 app.css；这里只补充历史页独有的布局、列表与危险操作按钮。 */
+
+.view-history {
+  display: block;
+}
+
+.hist-head {
+  margin-bottom: 16px;
+}
+
+.hist-head-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.hist-sections {
+  display: grid;
+  gap: 16px;
+}
+
+.hist-card {
+  overflow: hidden;
+}
+
+.hist-hd {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.hist-hd-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.hist-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.hist-count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hist-sub {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.hist-sub code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+}
+
+.hist-hd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hist-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hist-confirm-bar,
+.hist-server-alert {
+  margin: 0;
+}
+
+.hist-server-alert-body {
+  min-width: 0;
+}
+
+.hist-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hist-alert-hint {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.hist-stale-note {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.hist-loading,
+.hist-updating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.hist-updating {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* ---------- 列表 ---------- */
+.hist-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hist-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+
+.hist-item:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.hist-item:last-child {
+  padding-bottom: 2px;
+}
+
+.hist-main {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hist-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hist-query {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.hist-kind,
+.hist-score {
+  flex: 0 0 auto;
+}
+
+.hist-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hist-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hist-meta-ip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+}
+
+.hist-time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hist-actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hist-requery {
+  text-decoration: none;
+}
+
+.hist-norequery {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: help;
+}
+
+/* ---------- 空态 / 骨架 ---------- */
+.empty.hist-empty {
+  padding: 26px 12px;
+}
+
+.hist-empty-title {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hist-empty-sub {
+  max-width: 540px;
+  margin: 2px auto 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.hist-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hist-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hist-sk-badge {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.hist-sk-lines {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hist-skeleton-row .skeleton + .skeleton,
+.hist-sk-lines .skeleton + .skeleton {
+  margin-top: 0;
+}
+
+.hist-sk-line {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.hist-sk-line-short {
+  width: 48%;
+}
+
+.hist-footnote {
+  margin: 2px 2px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ---------- 危险操作按钮（历史页专用） ---------- */
+.tool-btn-danger {
+  color: var(--bad);
+}
+
+.tool-btn-danger:hover:not(:disabled),
+.tool-btn-danger:focus-visible {
+  border-color: var(--bad-border);
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.tool-btn-danger-solid {
+  border-color: transparent;
+  background: var(--bad);
+  color: #1b0a10;
+  font-weight: 700;
+}
+
+.tool-btn-danger-solid:hover:not(:disabled),
+.tool-btn-danger-solid:focus-visible {
+  border-color: transparent;
+  background: #ff8fa0;
+  color: #1b0a10;
+}
+
+[data-theme='light'] .tool-btn-danger-solid {
+  color: #fff;
+}
+
+[data-theme='light'] .tool-btn-danger-solid:hover:not(:disabled),
+[data-theme='light'] .tool-btn-danger-solid:focus-visible {
+  background: #e11d48;
+  color: #fff;
+}
+
+.hist-actions .btn,
+.hist-hd-actions .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .hist-hd {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hist-hd-actions {
+    width: 100%;
+  }
+
+  .hist-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hist-actions {
+    justify-content: flex-start;
+  }
+
+  .hist-head-chips {
+    gap: 6px;
+  }
+}

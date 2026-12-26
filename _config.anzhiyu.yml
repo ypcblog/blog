@@ -3,6 +3,7 @@ menu:
     隧道: /archives/ || anzhiyu-icon-box-archive
     分类: /categories/ || anzhiyu-icon-shapes
     标签: /tags/ || anzhiyu-icon-tags
+  iptool: /iptool/ || anzhiyu-icon-shapes
   关于:
     关于本人: /about/ || anzhiyu-icon-paper-plane
 
@@ -22,6 +23,9 @@ nav:
           icon: /img/favicon.ico
     - title: 项目
       item:
+        - name: IPTool 检测
+          link: /iptool/
+          icon: /img/favicon.ico
         - name: 本站源码
           link: https://github.com/ypcblog/blog
           icon: /img/favicon.ico
@@ -975,8 +979,8 @@ icons:
 pjax:
   enable: true
   exclude:
-    # - xxxx
-    # - xxxx
+    - /iptool/
+    - /iptool/index.html
 
 # Inject the css and script (aplayer/meting)
 aplayerInject:
